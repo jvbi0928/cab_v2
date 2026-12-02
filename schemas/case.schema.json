@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ClothBenchAgent Case Schema",
+  "type": "object",
+  "required": [
+    "case_name",
+    "task_id",
+    "task_type",
+    "mode",
+    "solver",
+    "scene",
+    "input_labels",
+    "required_outputs",
+    "allowed_agent_actions",
+    "forbidden_physical_modifications",
+    "required_telemetry",
+    "required_benchmark_artifacts",
+    "success_criteria",
+    "failure_conditions",
+    "human_review_checkpoints",
+    "agent_output_label",
+    "completeness",
+    "telemetry_coverage",
+    "instrumentation_summary",
+    "before_after_metric_audit",
+    "action_trace_examples",
+    "human_review_outcomes"
+  ],
+  "properties": {
+    "case_name": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "task_type": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    },
+    "solver": {
+      "type": "string"
+    },
+    "scene": {
+      "type": "string"
+    },
+    "input_labels": {
+      "type": "array"
+    },
+    "required_outputs": {
+      "type": "array"
+    },
+    "allowed_agent_actions": {
+      "type": "array"
+    },
+    "forbidden_physical_modifications": {
+      "type": "array"
+    },
+    "required_telemetry": {
+      "type": "array"
+    },
+    "required_benchmark_artifacts": {
+      "type": "array"
+    },
+    "success_criteria": {
+      "type": "array"
+    },
+    "failure_conditions": {
+      "type": "array"
+    },
+    "human_review_checkpoints": {
+      "type": "array"
+    },
+    "agent_output_label": {
+      "type": "string"
+    },
+    "completeness": {
+      "type": "object"
+    },
+    "telemetry_coverage": {
+      "type": "object"
+    },
+    "instrumentation_summary": {
+      "type": "object"
+    },
+    "solver_capability": {
+      "type": "object"
+    },
+    "canonical_scene_spec": {
+      "type": "object"
+    },
+    "scene_mapping": {
+      "type": "array"
+    },
+    "preflight_check": {
+      "type": "array"
+    },
+    "execution_provenance": {
+      "type": "object"
+    },
+    "claim_gate": {
+      "type": "array"
+    },
+    "before_after_metric_audit": {
+      "type": "array"
+    },
+    "action_trace_examples": {
+      "type": "array"
+    },
+    "human_review_outcomes": {
+      "type": "array"
+    }
+  }
+}

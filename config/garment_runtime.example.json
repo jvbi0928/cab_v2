@@ -1,0 +1,10 @@
+{
+  "schema_version": "paper-garment-runtime-v3",
+  "garmentcode_repository": "/absolute/path/to/configured/pattern-component",
+  "geometry_python": "/absolute/path/to/geometry-environment/bin/python",
+  "native_python": "/absolute/path/to/native-environment/bin/python",
+  "native_repository": "/absolute/path/to/configured/solver",
+  "native_build": "/absolute/path/to/verified/solver-build",
+  "seam_reader": "/absolute/path/to/verified/seam-reader-build",
+  "body_asset_package": "/absolute/path/to/local_assets/humans/default_adult_v1/manifest.json"
+}

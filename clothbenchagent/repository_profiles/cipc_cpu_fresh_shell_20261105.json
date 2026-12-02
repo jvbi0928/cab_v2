@@ -1,0 +1,1013 @@
+{
+  "schema_version": "repository-profile-v1",
+  "profile_id": "cipc.cpu_fresh_shell_20261105",
+  "profile_version": "1.0.0",
+  "definition_status": "confirmed",
+  "repository": {
+    "repository_id": "codim_ipc",
+    "display_name": "Codim-IPC source-bound fresh-process OIPC hinge shell port",
+    "source_root": "repository",
+    "version_identity": {
+      "kind": "source_manifest",
+      "value": "7af8b62628cbc458327593c7b0f070ac45252b8c33c68746afa99efc760c48d7",
+      "scope": "Identity of the unchanged 110-source native BASE tree. Three isolated header overrides are separately pinned by source references, overlay build manifest and exact binary; this is not a hash of a merged source tree.",
+      "dirty_state": "not_available",
+      "file_count": 110,
+      "manifest_artifact_id": "base_source_inventory",
+      "records_key": "source_hashes",
+      "path_mode": "absolute_under_repository",
+      "limitations": [
+        "The source directory has no Git metadata, so no commit or clean-worktree claim is made.",
+        "The build manifest is not a whole-repository manifest and excludes Python drivers and assets."
+      ]
+    },
+    "source_refs": [
+      "native_capture",
+      "runtime_snapshot",
+      "integrator_input",
+      "state_export"
+    ],
+    "limitations": [
+      "Only pure 3D double-precision OIPC hinge shells, fixed/free supports and gravity-only controlled bridge.",
+      "Fresh initial-state equivalence is not arbitrary checkpoint restoration or cross-version determinism."
+    ]
+  },
+  "source_refs": {
+    "native_capture": {
+      "root": "repository",
+      "path": "Library/FEM/Shell/CBA_OBSERVATION.h",
+      "sha256": "712876190e7307a02d4476140e1363c6be16a538a2fc9f6c0c31e98aca5b1a21",
+      "symbol": "CBA_Capture_Step",
+      "line": 25,
+      "context": "Stores completed-step convergence, time-step, residual, collision state and final IPC stencil data for later readback.",
+      "basis": "native_verified"
+    },
+    "driver_advance": {
+      "root": "repository",
+      "path": "Python/Drivers/FEMDiscreteShellBase.py",
+      "sha256": "cb55d470a0b102c2b648d63a868ab1bf223b8def8dd14bcf6a69fccb6d8ae364",
+      "symbol": "Advance_One_Step_IE_Hinge_EIPC",
+      "line": 395,
+      "context": "Reviewed Python driver path invokes the instrumented implicit-Euler shell step.",
+      "basis": "native_verified"
+    },
+    "framework_reader": {
+      "root": "framework",
+      "path": "clothbenchagent/native_cipc.py",
+      "sha256": "b07531ac49d0e6fbdf7a00b34343fdf7f2f5c2314917cb3ff9a08420e13642e6",
+      "symbol": "class CIPCRecorder",
+      "line": 290,
+      "context": "Native snapshots are rederived, including complete fresh-state and material evidence only for the pinned state port.",
+      "basis": "native_verified"
+    },
+    "framework_observation_adapter": {
+      "root": "framework",
+      "path": "clothbenchagent/scene_verifier/observations.py",
+      "sha256": "58a8d41e2395b47f996cbad67cc2f351a6ab6a806915f67ce04adc8bd0dd9fab",
+      "symbol": "def _cipc_frames",
+      "line": 104,
+      "context": "Binds observations to execution artifacts and verifies first native step against loaded input.",
+      "basis": "native_verified"
+    },
+    "runtime_snapshot": {
+      "root": "framework",
+      "path": "output/cipc_state_port_20261104_r02/overlay/FEM/Shell/DISCRETE_SHELL.h",
+      "sha256": "ec1ee1c5a484384e2be09f7499307843f5fc03961512b048bb1db2c56d1ebb24",
+      "symbol": "inline py::dict CBA_Runtime_Snapshot",
+      "line": 14,
+      "context": "Native runtime storage plus bindings for the separately audited input witness.",
+      "basis": "native_verified"
+    },
+    "integrator_input": {
+      "root": "framework",
+      "path": "output/cipc_state_port_20261104_r02/overlay/FEM/Shell/IMPLICIT_EULER.h",
+      "sha256": "07606eb5d81b45f4b54dac66cec6a47eaaf08e053c1be6662a4e39bb110c3419",
+      "symbol": "CBA_Record_Input(CBA_Shell_Input",
+      "line": 210,
+      "context": "Records actual solver operands before integration; lifetime counter increments even with observation disabled.",
+      "basis": "native_verified"
+    },
+    "state_export": {
+      "root": "framework",
+      "path": "native_patches/CBA_SHELL_STATE.h",
+      "sha256": "3aa4791e65787555179647e60207a4bcf08ccb9060930630a0b7be9d23f98bd8",
+      "symbol": "inline py::dict CBA_Shell_Input",
+      "line": 22,
+      "context": "Complete read-only initial integration inputs within the restricted pure-shell path.",
+      "basis": "native_verified"
+    },
+    "state_reader": {
+      "root": "framework",
+      "path": "clothbenchagent/cipc_state_port.py",
+      "sha256": "1a95c2868acef81a218c10dbeae1ac73a3b0bcc7816053428b87e94947846500",
+      "symbol": "def fresh_digest",
+      "line": 128,
+      "context": "Rejects used native process history; checks mass matrix and derives material extrema from native storage.",
+      "basis": "native_verified"
+    },
+    "scalar_bounds": {
+      "root": "framework",
+      "path": "clothbenchagent/contracts/scalar_samples.py",
+      "sha256": "7b06de9e05a917266386737c727d7601c48fd243278604c9321085fbc2ec4b42",
+      "symbol": "def scalar_bounds",
+      "line": 5,
+      "context": "Complete scalar extrema cannot hide a local outlier behind an average.",
+      "basis": "native_verified"
+    },
+    "bridge": {
+      "root": "framework",
+      "path": "clothbenchagent/cipc_shell_driver.py",
+      "sha256": "260f55112baea7fdf2d6ed8162580f95016a164d4bb51c7961ec0fb499d7f85c",
+      "symbol": "def run(",
+      "line": 159,
+      "context": "Controlled world-space shell path; opts into the state port by explicit registered identity.",
+      "basis": "native_verified"
+    },
+    "probe": {
+      "root": "framework",
+      "path": "tools/run_intent_native_probe.py",
+      "sha256": "311a518a26af05bb550ffd4092a87a74176bcbf396b9598b49b4b8b4f51888c5",
+      "symbol": "def protocol",
+      "line": 26,
+      "context": "Engineering-only protocol freezes expected values before native execution; not model-authored or scientific acceptance.",
+      "basis": "native_verified"
+    },
+    "observer_dispatch": {
+      "root": "framework",
+      "path": "clothbenchagent/scene_verifier/observer_registry.py",
+      "sha256": "3e0825e949c903f4e1209f0436771a6b928fc4322a0c7e68ed977a35e5544e96",
+      "symbol": "def _cipc_state_config",
+      "line": 27,
+      "context": "Explicit registered state-port dispatch; fixed whitelist and clean environment, no candidate-installed adapter.",
+      "basis": "source_derived"
+    }
+  },
+  "artifacts": {
+    "base_source_inventory": {
+      "root": "framework",
+      "path": "output/cipc_native_20260924_CQ3UqC/build/build_manifest.json",
+      "sha256": "2b6580b75fc6563ceb264ae5725003c4078bf2ca66fb0f18509720b571bd4336",
+      "media_type": "application/json",
+      "basis": "build",
+      "claim_scope": "Unchanged native base source inventory only; the effective overrides are pinned separately."
+    },
+    "build_manifest": {
+      "root": "framework",
+      "path": "output/cipc_state_port_20261104_r02/build/build_manifest.json",
+      "sha256": "d22b751b2419741633ab875b4aedf676d2df61a47610fc7d19fe6b6ef8ffcb6d",
+      "media_type": "application/json",
+      "basis": "build",
+      "claim_scope": "Exact base, overlay and dependency hashes, compilation flags and protected original binary."
+    },
+    "build_result": {
+      "root": "framework",
+      "path": "output/cipc_state_port_20261104_r02/build/build_result.json",
+      "sha256": "a02df881b40dc9578fc496a60d942e928ab6cee8a2d73c6783928a8fe716857d",
+      "media_type": "application/json",
+      "basis": "build",
+      "claim_scope": "Isolated build completed without changing native base or original binary."
+    },
+    "positive": {
+      "root": "framework",
+      "path": "output/intent_state_probe_20261104_r02/probe_result.json",
+      "sha256": "0469cf9b28fe0ca08916854a207f703b45b102142de9de387505275b9372118a",
+      "media_type": "application/json",
+      "basis": "native_run",
+      "claim_scope": "Three independent native phases passed the engineering protocol including fresh initial-state and material checks."
+    },
+    "evaluation": {
+      "root": "framework",
+      "path": "output/intent_state_probe_20261104_r02/evaluation.json",
+      "sha256": "4032515eb0955fda55a3b71636d2b245a0572f54eb820a76d7822def01553996",
+      "media_type": "application/json",
+      "basis": "native_run",
+      "claim_scope": "Per-check shared-harness results, not a cached candidate verdict."
+    },
+    "material_fault": {
+      "root": "framework",
+      "path": "output/intent_state_probe_20261104_native_material/probe_result.json",
+      "sha256": "1c41d70ea04d0f18e811fa2637dbfa2767fc6d37515c3d7816d1245a35e71fe2",
+      "media_type": "application/json",
+      "basis": "native_run",
+      "claim_scope": "Actual material altered while configuration and expected values stayed unchanged; correctly rejected."
+    },
+    "rest_fault": {
+      "root": "framework",
+      "path": "output/intent_state_probe_20261104_native_rest/probe_result.json",
+      "sha256": "a242374fb4538ab8cd24002a5db2b0a2f41b2bf1abdab0e7872faf7c20d31fac",
+      "media_type": "application/json",
+      "basis": "native_run",
+      "claim_scope": "Actual hinge rest angle changed without moving initial vertices; restart equivalence correctly failed."
+    },
+    "ipc_fault": {
+      "root": "framework",
+      "path": "output/intent_state_probe_20261104_native_ipc_offset/probe_result.json",
+      "sha256": "ce4c3d5b03cc0a2e6cb73382f0e29a8e49c35b6166118c717d50bab3aa48a027",
+      "media_type": "application/json",
+      "basis": "native_run",
+      "claim_scope": "Actual IPC offset changed while config stayed unchanged; correctly rejected."
+    },
+    "binary": {
+      "root": "framework",
+      "path": "output/cipc_state_port_20261104_r02/build/JGSL.cpython-310-x86_64-linux-gnu.so",
+      "sha256": "fd07a36dabfd76b9b5cba3137e24f7e7c4e4d5ac1d87b55556c7d316461e95f0",
+      "media_type": "application/x-sharedlib",
+      "basis": "build",
+      "claim_scope": "Audited native input/step readback binary."
+    },
+    "noninterference": {
+      "root": "framework",
+      "path": "output/intent_state_noninterference_20261104_r01/audit_result.json",
+      "sha256": "2d583541261b0c6d83a8899c47280eedfe16821ece86d1d290cfabf4f318efb8",
+      "media_type": "application/json",
+      "basis": "native_run",
+      "claim_scope": "Four exported frames match byte-for-byte between legacy binary, instrumented binary observation off and on. This is bounded diagnostic non-interference, not broad physical validation."
+    },
+    "loaded_raw": {
+      "root": "framework",
+      "path": "output/intent_state_probe_20261104_r02/loaded/observations/observations.jsonl",
+      "sha256": "ed1a5553f4f17aa1bb697a3073b7b82ec48915832c95f7d99715bd62f1ab0a92",
+      "media_type": "application/x-ndjson",
+      "basis": "native_run",
+      "claim_scope": "Raw native input and completed-step records; shared reader rederives evidence."
+    },
+    "probe_raw": {
+      "root": "framework",
+      "path": "output/intent_state_probe_20261104_r02/probe/observations/observations.jsonl",
+      "sha256": "f12c263f3d55a884bc4a3eecae69beafe57e9516734b2357a9d4f6b270515689",
+      "media_type": "application/x-ndjson",
+      "basis": "native_run",
+      "claim_scope": "Raw native input and completed-step records; shared reader rederives evidence."
+    },
+    "formal_raw": {
+      "root": "framework",
+      "path": "output/intent_state_probe_20261104_r02/formal/observations/observations.jsonl",
+      "sha256": "211a2f881819694a7e807d32f1c2c1384501b49d361eda5fd36871b3b0c4ec73",
+      "media_type": "application/x-ndjson",
+      "basis": "native_run",
+      "claim_scope": "Raw native input and completed-step records; shared reader rederives evidence."
+    }
+  },
+  "builds": {
+    "isolated_cpu_double": {
+      "status": "verified",
+      "backend": {
+        "requested": "cpu",
+        "actual": "cpu",
+        "precision": "double",
+        "state_owner": "Host-resident JGSL FEM.DiscreteShell state on the reviewed serial CPU build.",
+        "completion_boundary": "Synchronous return from OIPC Advance_One_Step_IE_Hinge; actual operands recorded at entry.",
+        "fallback_detection": "The build manifest and exact extension hash identify this CPU module; no GPU path is claimed by this profile."
+      },
+      "binary": {
+        "path_label": "isolated JGSL CPython 3.10 extension",
+        "sha256": "fd07a36dabfd76b9b5cba3137e24f7e7c4e4d5ac1d87b55556c7d316461e95f0"
+      },
+      "compiler": "g++ 9.4.0",
+      "runtime": "CPython 3.10.4; serial CPU dependency build",
+      "dependencies": [
+        "Exact dependency hashes are stored in build_manifest.",
+        "The isolated build reused the separately prepared successful dependency configuration."
+      ],
+      "source_refs": [
+        "integrator_input",
+        "state_export",
+        "state_reader",
+        "framework_reader",
+        "framework_observation_adapter",
+        "bridge"
+      ],
+      "validation_artifact_ids": [
+        "build_manifest",
+        "build_result",
+        "binary",
+        "positive",
+        "noninterference"
+      ],
+      "limitations": [
+        "Only this exact CPU extension and recorded environment were built and exercised.",
+        "Compilation success alone does not grant scene or metric acceptance."
+      ]
+    }
+  },
+  "interfaces": {
+    "fresh_initial_state": {
+      "category": "observation",
+      "status": "verified",
+      "meaning": "Same complete fresh initial integration input across stages.",
+      "native_binding": "CBA_Shell_Input / CBA_Input_Trace / CBA_Runtime_Snapshot",
+      "units": [
+        "1"
+      ],
+      "prerequisites": [
+        "Explicit cipc-ie-fresh-shell-state-v1 identity and exact isolated binary.",
+        "Fresh process, pure gravity-only fixed/free shell bridge."
+      ],
+      "sampling_stage": "initialization",
+      "source_refs": [
+        "integrator_input",
+        "state_export",
+        "state_reader",
+        "framework_reader",
+        "framework_observation_adapter",
+        "bridge"
+      ],
+      "validation_artifact_ids": [
+        "positive",
+        "evaluation",
+        "loaded_raw",
+        "probe_raw",
+        "formal_raw",
+        "material_fault",
+        "rest_fault",
+        "ipc_fault",
+        "noninterference"
+      ],
+      "supports_requirements": [
+        "Same complete fresh initial integration input across stages."
+      ],
+      "limitations": [
+        "Only pure 3D double-precision OIPC hinge shells, fixed/free supports and gravity-only controlled bridge.",
+        "Fresh initial-state equivalence is not arbitrary checkpoint restoration or cross-version determinism."
+      ]
+    },
+    "effective_material": {
+      "category": "material_loading",
+      "status": "verified",
+      "meaning": "Actual material/IPC quantities with complete per-node or per-element extrema.",
+      "native_binding": "CBA_Shell_Input / CBA_Input_Trace / CBA_Runtime_Snapshot",
+      "units": [
+        "kg/m3",
+        "Pa",
+        "m",
+        "1"
+      ],
+      "prerequisites": [
+        "Explicit cipc-ie-fresh-shell-state-v1 identity and exact isolated binary.",
+        "Fresh process, pure gravity-only fixed/free shell bridge."
+      ],
+      "sampling_stage": "completed_step",
+      "source_refs": [
+        "integrator_input",
+        "state_export",
+        "state_reader",
+        "framework_reader",
+        "framework_observation_adapter",
+        "bridge"
+      ],
+      "validation_artifact_ids": [
+        "positive",
+        "evaluation",
+        "loaded_raw",
+        "probe_raw",
+        "formal_raw",
+        "material_fault",
+        "rest_fault",
+        "ipc_fault",
+        "noninterference"
+      ],
+      "supports_requirements": [
+        "Actual material/IPC quantities with complete per-node or per-element extrema."
+      ],
+      "limitations": [
+        "Only pure 3D double-precision OIPC hinge shells, fixed/free supports and gravity-only controlled bridge.",
+        "Fresh initial-state equivalence is not arbitrary checkpoint restoration or cross-version determinism."
+      ]
+    },
+    "completed_steps": {
+      "category": "time_motion",
+      "status": "verified",
+      "meaning": "Native step clocks and first-step input consistency.",
+      "native_binding": "CBA_Shell_Input / CBA_Input_Trace / CBA_Runtime_Snapshot",
+      "units": [
+        "s"
+      ],
+      "prerequisites": [
+        "Explicit cipc-ie-fresh-shell-state-v1 identity and exact isolated binary.",
+        "Fresh process, pure gravity-only fixed/free shell bridge."
+      ],
+      "sampling_stage": "completed_step",
+      "source_refs": [
+        "integrator_input",
+        "state_export",
+        "state_reader",
+        "framework_reader",
+        "framework_observation_adapter",
+        "bridge"
+      ],
+      "validation_artifact_ids": [
+        "positive",
+        "evaluation",
+        "loaded_raw",
+        "probe_raw",
+        "formal_raw",
+        "material_fault",
+        "rest_fault",
+        "ipc_fault",
+        "noninterference"
+      ],
+      "supports_requirements": [
+        "Native step clocks and first-step input consistency."
+      ],
+      "limitations": [
+        "Only pure 3D double-precision OIPC hinge shells, fixed/free supports and gravity-only controlled bridge.",
+        "Fresh initial-state equivalence is not arbitrary checkpoint restoration or cross-version determinism."
+      ]
+    }
+  },
+  "native_examples": {},
+  "metrics": {
+    "initial_state": {
+      "metric_version": "1.0.0",
+      "status": "verified",
+      "quantity_kind": "state",
+      "unit": "1",
+      "object_scope": "component",
+      "sampling_stage": "initialization",
+      "prerequisites": [
+        "Explicit cipc-ie-fresh-shell-state-v1 identity and exact isolated binary.",
+        "Fresh process, pure gravity-only fixed/free shell bridge."
+      ],
+      "meaning": "Source-bound hash of complete fresh initial inputs; native lifetime counter zero required.",
+      "reader_id": "cipc_native_jsonl",
+      "observation_kind": "execution_state",
+      "check_use": "predicate_evidence",
+      "supported_predicates": [
+        "execution.stage_policy@1.0"
+      ],
+      "source_refs": [
+        "integrator_input",
+        "state_export",
+        "state_reader",
+        "framework_reader",
+        "framework_observation_adapter",
+        "bridge"
+      ],
+      "validation_artifact_ids": [
+        "positive",
+        "evaluation",
+        "loaded_raw",
+        "probe_raw",
+        "formal_raw",
+        "material_fault",
+        "rest_fault",
+        "ipc_fault",
+        "noninterference"
+      ],
+      "limitations": [
+        "Only pure 3D double-precision OIPC hinge shells, fixed/free supports and gravity-only controlled bridge.",
+        "Fresh initial-state equivalence is not arbitrary checkpoint restoration or cross-version determinism."
+      ]
+    },
+    "density": {
+      "metric_version": "1.0.0",
+      "status": "verified",
+      "quantity_kind": "other",
+      "unit": "kg/m3",
+      "object_scope": "component",
+      "sampling_stage": "completed_step",
+      "prerequisites": [
+        "Explicit cipc-ie-fresh-shell-state-v1 identity and exact isolated binary.",
+        "Fresh process, pure gravity-only fixed/free shell bridge."
+      ],
+      "meaning": "Actual native density extrema, not requested config.",
+      "reader_id": "cipc_native_jsonl",
+      "observation_kind": "effective_parameter",
+      "check_use": "predicate_evidence",
+      "supported_predicates": [
+        "physics.parameter_range@1.0",
+        "evidence.effective_quantities@1.0"
+      ],
+      "source_refs": [
+        "integrator_input",
+        "state_export",
+        "state_reader",
+        "framework_reader",
+        "framework_observation_adapter",
+        "bridge"
+      ],
+      "validation_artifact_ids": [
+        "positive",
+        "evaluation",
+        "loaded_raw",
+        "probe_raw",
+        "formal_raw",
+        "material_fault",
+        "rest_fault",
+        "ipc_fault",
+        "noninterference"
+      ],
+      "limitations": [
+        "Only pure 3D double-precision OIPC hinge shells, fixed/free supports and gravity-only controlled bridge.",
+        "Fresh initial-state equivalence is not arbitrary checkpoint restoration or cross-version determinism."
+      ]
+    },
+    "youngs_modulus": {
+      "metric_version": "1.0.0",
+      "status": "verified",
+      "quantity_kind": "other",
+      "unit": "Pa",
+      "object_scope": "component",
+      "sampling_stage": "completed_step",
+      "prerequisites": [
+        "Explicit cipc-ie-fresh-shell-state-v1 identity and exact isolated binary.",
+        "Fresh process, pure gravity-only fixed/free shell bridge."
+      ],
+      "meaning": "Actual native youngs_modulus extrema, not requested config.",
+      "reader_id": "cipc_native_jsonl",
+      "observation_kind": "effective_parameter",
+      "check_use": "predicate_evidence",
+      "supported_predicates": [
+        "physics.parameter_range@1.0",
+        "evidence.effective_quantities@1.0"
+      ],
+      "source_refs": [
+        "integrator_input",
+        "state_export",
+        "state_reader",
+        "framework_reader",
+        "framework_observation_adapter",
+        "bridge"
+      ],
+      "validation_artifact_ids": [
+        "positive",
+        "evaluation",
+        "loaded_raw",
+        "probe_raw",
+        "formal_raw",
+        "material_fault",
+        "rest_fault",
+        "ipc_fault",
+        "noninterference"
+      ],
+      "limitations": [
+        "Only pure 3D double-precision OIPC hinge shells, fixed/free supports and gravity-only controlled bridge.",
+        "Fresh initial-state equivalence is not arbitrary checkpoint restoration or cross-version determinism."
+      ]
+    },
+    "poisson_ratio": {
+      "metric_version": "1.0.0",
+      "status": "verified",
+      "quantity_kind": "other",
+      "unit": "1",
+      "object_scope": "component",
+      "sampling_stage": "completed_step",
+      "prerequisites": [
+        "Explicit cipc-ie-fresh-shell-state-v1 identity and exact isolated binary.",
+        "Fresh process, pure gravity-only fixed/free shell bridge."
+      ],
+      "meaning": "Actual native poisson_ratio extrema, not requested config.",
+      "reader_id": "cipc_native_jsonl",
+      "observation_kind": "effective_parameter",
+      "check_use": "predicate_evidence",
+      "supported_predicates": [
+        "physics.parameter_range@1.0",
+        "evidence.effective_quantities@1.0"
+      ],
+      "source_refs": [
+        "integrator_input",
+        "state_export",
+        "state_reader",
+        "framework_reader",
+        "framework_observation_adapter",
+        "bridge"
+      ],
+      "validation_artifact_ids": [
+        "positive",
+        "evaluation",
+        "loaded_raw",
+        "probe_raw",
+        "formal_raw",
+        "material_fault",
+        "rest_fault",
+        "ipc_fault",
+        "noninterference"
+      ],
+      "limitations": [
+        "Only pure 3D double-precision OIPC hinge shells, fixed/free supports and gravity-only controlled bridge.",
+        "Fresh initial-state equivalence is not arbitrary checkpoint restoration or cross-version determinism."
+      ]
+    },
+    "thickness": {
+      "metric_version": "1.0.0",
+      "status": "verified",
+      "quantity_kind": "other",
+      "unit": "m",
+      "object_scope": "component",
+      "sampling_stage": "completed_step",
+      "prerequisites": [
+        "Explicit cipc-ie-fresh-shell-state-v1 identity and exact isolated binary.",
+        "Fresh process, pure gravity-only fixed/free shell bridge."
+      ],
+      "meaning": "Actual native thickness extrema, not requested config.",
+      "reader_id": "cipc_native_jsonl",
+      "observation_kind": "effective_parameter",
+      "check_use": "predicate_evidence",
+      "supported_predicates": [
+        "physics.parameter_range@1.0",
+        "evidence.effective_quantities@1.0"
+      ],
+      "source_refs": [
+        "integrator_input",
+        "state_export",
+        "state_reader",
+        "framework_reader",
+        "framework_observation_adapter",
+        "bridge"
+      ],
+      "validation_artifact_ids": [
+        "positive",
+        "evaluation",
+        "loaded_raw",
+        "probe_raw",
+        "formal_raw",
+        "material_fault",
+        "rest_fault",
+        "ipc_fault",
+        "noninterference"
+      ],
+      "limitations": [
+        "Only pure 3D double-precision OIPC hinge shells, fixed/free supports and gravity-only controlled bridge.",
+        "Fresh initial-state equivalence is not arbitrary checkpoint restoration or cross-version determinism."
+      ]
+    },
+    "bending_multiplier": {
+      "metric_version": "1.0.0",
+      "status": "verified",
+      "quantity_kind": "other",
+      "unit": "1",
+      "object_scope": "component",
+      "sampling_stage": "completed_step",
+      "prerequisites": [
+        "Explicit cipc-ie-fresh-shell-state-v1 identity and exact isolated binary.",
+        "Fresh process, pure gravity-only fixed/free shell bridge."
+      ],
+      "meaning": "Actual native bending_multiplier extrema, not requested config.",
+      "reader_id": "cipc_native_jsonl",
+      "observation_kind": "effective_parameter",
+      "check_use": "predicate_evidence",
+      "supported_predicates": [
+        "physics.parameter_range@1.0",
+        "evidence.effective_quantities@1.0"
+      ],
+      "source_refs": [
+        "integrator_input",
+        "state_export",
+        "state_reader",
+        "framework_reader",
+        "framework_observation_adapter",
+        "bridge"
+      ],
+      "validation_artifact_ids": [
+        "positive",
+        "evaluation",
+        "loaded_raw",
+        "probe_raw",
+        "formal_raw",
+        "material_fault",
+        "rest_fault",
+        "ipc_fault",
+        "noninterference"
+      ],
+      "limitations": [
+        "Only pure 3D double-precision OIPC hinge shells, fixed/free supports and gravity-only controlled bridge.",
+        "Fresh initial-state equivalence is not arbitrary checkpoint restoration or cross-version determinism."
+      ]
+    },
+    "strain_limit": {
+      "metric_version": "1.0.0",
+      "status": "verified",
+      "quantity_kind": "other",
+      "unit": "1",
+      "object_scope": "component",
+      "sampling_stage": "completed_step",
+      "prerequisites": [
+        "Explicit cipc-ie-fresh-shell-state-v1 identity and exact isolated binary.",
+        "Fresh process, pure gravity-only fixed/free shell bridge."
+      ],
+      "meaning": "Actual native strain_limit extrema, not requested config.",
+      "reader_id": "cipc_native_jsonl",
+      "observation_kind": "effective_parameter",
+      "check_use": "predicate_evidence",
+      "supported_predicates": [
+        "physics.parameter_range@1.0",
+        "evidence.effective_quantities@1.0"
+      ],
+      "source_refs": [
+        "integrator_input",
+        "state_export",
+        "state_reader",
+        "framework_reader",
+        "framework_observation_adapter",
+        "bridge"
+      ],
+      "validation_artifact_ids": [
+        "positive",
+        "evaluation",
+        "loaded_raw",
+        "probe_raw",
+        "formal_raw",
+        "material_fault",
+        "rest_fault",
+        "ipc_fault",
+        "noninterference"
+      ],
+      "limitations": [
+        "Only pure 3D double-precision OIPC hinge shells, fixed/free supports and gravity-only controlled bridge.",
+        "Fresh initial-state equivalence is not arbitrary checkpoint restoration or cross-version determinism."
+      ]
+    },
+    "ipc_thickness": {
+      "metric_version": "1.0.0",
+      "status": "verified",
+      "quantity_kind": "other",
+      "unit": "m",
+      "object_scope": "component",
+      "sampling_stage": "completed_step",
+      "prerequisites": [
+        "Explicit cipc-ie-fresh-shell-state-v1 identity and exact isolated binary.",
+        "Fresh process, pure gravity-only fixed/free shell bridge."
+      ],
+      "meaning": "Actual native ipc_thickness extrema, not requested config.",
+      "reader_id": "cipc_native_jsonl",
+      "observation_kind": "effective_parameter",
+      "check_use": "predicate_evidence",
+      "supported_predicates": [
+        "physics.parameter_range@1.0",
+        "evidence.effective_quantities@1.0"
+      ],
+      "source_refs": [
+        "integrator_input",
+        "state_export",
+        "state_reader",
+        "framework_reader",
+        "framework_observation_adapter",
+        "bridge"
+      ],
+      "validation_artifact_ids": [
+        "positive",
+        "evaluation",
+        "loaded_raw",
+        "probe_raw",
+        "formal_raw",
+        "material_fault",
+        "rest_fault",
+        "ipc_fault",
+        "noninterference"
+      ],
+      "limitations": [
+        "Only pure 3D double-precision OIPC hinge shells, fixed/free supports and gravity-only controlled bridge.",
+        "Fresh initial-state equivalence is not arbitrary checkpoint restoration or cross-version determinism."
+      ]
+    },
+    "ipc_offset": {
+      "metric_version": "1.0.0",
+      "status": "verified",
+      "quantity_kind": "other",
+      "unit": "m",
+      "object_scope": "component",
+      "sampling_stage": "completed_step",
+      "prerequisites": [
+        "Explicit cipc-ie-fresh-shell-state-v1 identity and exact isolated binary.",
+        "Fresh process, pure gravity-only fixed/free shell bridge."
+      ],
+      "meaning": "Actual native ipc_offset extrema, not requested config.",
+      "reader_id": "cipc_native_jsonl",
+      "observation_kind": "effective_parameter",
+      "check_use": "predicate_evidence",
+      "supported_predicates": [
+        "physics.parameter_range@1.0",
+        "evidence.effective_quantities@1.0"
+      ],
+      "source_refs": [
+        "integrator_input",
+        "state_export",
+        "state_reader",
+        "framework_reader",
+        "framework_observation_adapter",
+        "bridge"
+      ],
+      "validation_artifact_ids": [
+        "positive",
+        "evaluation",
+        "loaded_raw",
+        "probe_raw",
+        "formal_raw",
+        "material_fault",
+        "rest_fault",
+        "ipc_fault",
+        "noninterference"
+      ],
+      "limitations": [
+        "Only pure 3D double-precision OIPC hinge shells, fixed/free supports and gravity-only controlled bridge.",
+        "Fresh initial-state equivalence is not arbitrary checkpoint restoration or cross-version determinism."
+      ]
+    }
+  },
+  "observers": {
+    "cipc_shell_state_v1": {
+      "observer_version": "1.0.0",
+      "status": "verified",
+      "reader_id": "cipc_native_jsonl",
+      "repository_version_values": [
+        "7af8b62628cbc458327593c7b0f070ac45252b8c33c68746afa99efc760c48d7"
+      ],
+      "execution_modes": [
+        "cpu"
+      ],
+      "configuration_fields": {
+        "adapter": {
+          "type": "string",
+          "required": true,
+          "allowed_values": [
+            "cipc-shell-state-v1"
+          ],
+          "unit": null,
+          "meaning": "Selects the reviewed adapter identity; this profile does not itself authorize runtime dispatch."
+        },
+        "center_definition": {
+          "type": "string",
+          "required": true,
+          "allowed_values": [
+            "bbox_center"
+          ],
+          "unit": null,
+          "meaning": "Explicit definition used for normalized object-center observations."
+        },
+        "length_unit": {
+          "type": "string",
+          "required": true,
+          "allowed_values": [
+            "m"
+          ],
+          "unit": null,
+          "meaning": "Declared task-coordinate length unit accepted by this first adapter."
+        },
+        "effective_port": {
+          "type": "string",
+          "required": true,
+          "allowed_values": [
+            "cipc-ie-fresh-shell-state-v1"
+          ],
+          "unit": null,
+          "meaning": "Explicit source-bound bridge/observer port; profile data alone does not dispatch execution."
+        }
+      },
+      "output_artifacts": [
+        "observations/observations.jsonl with cipc-native-v1 records"
+      ],
+      "observation_kinds": [
+        "object_state",
+        "constraint",
+        "effective_parameter",
+        "metric",
+        "contact",
+        "position",
+        "bounds",
+        "vertex_positions",
+        "mesh_topology",
+        "constraint_dofs",
+        "numerical_state",
+        "effective_vector",
+        "execution_state"
+      ],
+      "authoritative_state": "Native FEM.DiscreteShell arrays and completed-step observation state returned by the hash-pinned JGSL module.",
+      "sampling_stage": "completed_step",
+      "completion_boundary": "Synchronous return from the reviewed native advance call followed by recorder capture.",
+      "readback": "In-process pybind snapshot copied into append-only JSONL, then strict execution-owned parsing.",
+      "source_refs": [
+        "integrator_input",
+        "state_export",
+        "state_reader",
+        "framework_reader",
+        "framework_observation_adapter",
+        "bridge",
+        "observer_dispatch"
+      ],
+      "validation_artifact_ids": [
+        "positive",
+        "evaluation",
+        "loaded_raw",
+        "probe_raw",
+        "formal_raw",
+        "material_fault",
+        "rest_fault",
+        "ipc_fault",
+        "noninterference"
+      ],
+      "limitations": [
+        "Only pure 3D double-precision OIPC hinge shells, fixed/free supports and gravity-only controlled bridge.",
+        "Fresh initial-state equivalence is not arbitrary checkpoint restoration or cross-version determinism."
+      ]
+    }
+  },
+  "readiness": {
+    "capability": {
+      "status": "partial",
+      "validated_scope": "Real three-object fresh-process native diagnostics and negative tests; not a complete autonomous text-to-simulation run.",
+      "source_refs": [
+        "integrator_input",
+        "state_export",
+        "state_reader",
+        "framework_reader",
+        "framework_observation_adapter",
+        "bridge"
+      ],
+      "validation_artifact_ids": [
+        "positive",
+        "evaluation",
+        "loaded_raw",
+        "probe_raw",
+        "formal_raw",
+        "material_fault",
+        "rest_fault",
+        "ipc_fault",
+        "noninterference"
+      ],
+      "gaps": [
+        "general_modes"
+      ]
+    },
+    "adaptation": {
+      "status": "partial",
+      "validated_scope": "Real three-object fresh-process native diagnostics and negative tests; not a complete autonomous text-to-simulation run.",
+      "source_refs": [
+        "integrator_input",
+        "state_export",
+        "state_reader",
+        "framework_reader",
+        "framework_observation_adapter",
+        "bridge"
+      ],
+      "validation_artifact_ids": [
+        "positive",
+        "evaluation",
+        "loaded_raw",
+        "probe_raw",
+        "formal_raw",
+        "material_fault",
+        "rest_fault",
+        "ipc_fault",
+        "noninterference"
+      ],
+      "gaps": [
+        "general_modes"
+      ]
+    },
+    "observation": {
+      "status": "partial",
+      "validated_scope": "Real three-object fresh-process native diagnostics and negative tests; not a complete autonomous text-to-simulation run.",
+      "source_refs": [
+        "integrator_input",
+        "state_export",
+        "state_reader",
+        "framework_reader",
+        "framework_observation_adapter",
+        "bridge"
+      ],
+      "validation_artifact_ids": [
+        "positive",
+        "evaluation",
+        "loaded_raw",
+        "probe_raw",
+        "formal_raw",
+        "material_fault",
+        "rest_fault",
+        "ipc_fault",
+        "noninterference"
+      ],
+      "gaps": [
+        "general_modes"
+      ]
+    }
+  },
+  "gaps": {
+    "general_modes": {
+      "area": "observation",
+      "status": "open",
+      "description": "No arbitrary checkpoint, moving-support, stitched, volume, wind, GPU, mixed-backend or universal material-law proof.",
+      "blocking_for": [
+        "Claims outside the restricted audited path"
+      ],
+      "source_refs": [
+        "integrator_input",
+        "state_export",
+        "state_reader",
+        "framework_reader",
+        "framework_observation_adapter",
+        "bridge"
+      ],
+      "artifact_refs": [
+        "positive",
+        "evaluation",
+        "loaded_raw",
+        "probe_raw",
+        "formal_raw",
+        "material_fault",
+        "rest_fault",
+        "ipc_fault",
+        "noninterference"
+      ]
+    }
+  }
+}

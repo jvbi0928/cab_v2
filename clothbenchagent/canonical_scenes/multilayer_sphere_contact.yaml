@@ -1,0 +1,268 @@
+case_id: multilayer_sphere_contact
+case_name: Multilayer Sphere Contact
+scene_spec_version: scene-spec-v0.4
+asset_library_version: asset-library-v0.3
+scene_family: multilayer_sphere_contact
+human_defined: yes
+benchmark_role: multilayer contact-load and metric-definition benchmark
+
+physical_parameters:
+  layer_count: 5
+  friction_coefficient: 0.1
+  time_step_seconds: 0.02
+  frame_dt_seconds: 0.02
+  frame_count: 140
+  loading_mode: gravity_drop
+  sphere_translate_y:
+    mild: 1.55
+    primary: 1.75
+    enhanced_hard: 1.95
+
+geometry:
+  base_cloth_mesh: square21
+  layer_cloth_mesh: square29
+  sphere: sphere_proxy
+  layer_spacing: 0.1
+  support_axis_policy: solver-specific, but all layer heights must be measured along the support/up axis after axis mapping
+  layer_identity_policy: five free cloth layers must remain physically distinguishable in solver-effective config fields or exported diagnostics
+  stack_center_axis_policy: fixed base/support, all five free cloth layers, and the sphere/loading body must share the same projected stack center after solver-specific axis mapping
+  layer_orientation_policy: fixed base/support and five free cloth layers share one stack center but use distinct rotations about the stack/layer normal or solver-mapped equivalent axis; the fixed base is the unrotated or solver-reference base orientation, while the five free layers use the canonical nonzero rotation schedule; fully aligned unrotated free layers are not a valid canonical multilayer mapping
+  support_footprint_policy: fixed base/support should have approximately the same physical side length as the unrotated cloth patch and be only slightly smaller than the upper layers in effective support, not a tiny pedestal; it must not be enlarged to cover the full bounding box of the rotated free-layer footprint, but it also must not be shrunk below the canonical base cloth size
+  loading_body_policy: elastic sphere/loading body starts above the stack center and visibly falls or loads downward into the stack along the support/up axis
+
+scene_role_contract:
+  base_support:
+    required_count: 1
+    role: fixed support under the cloth stack
+    initial_relation: below all free layers along the support/up axis
+    required_evidence:
+      - base/support object is present
+      - base/support is fixed or solver-equivalent static geometry
+      - base/support projected center is aligned with the five free-layer stack center and sphere/loading-body center
+      - base/support footprint is comparable to the unrotated cloth patch side length; a very small pedestal is invalid
+      - base/support footprint is smaller than the full rotated free-layer bounding footprint only because the upper free layers are rotated, not because the base was arbitrarily scaled down
+      - base/support orientation is distinct from the free-layer orientations; canonical mapping uses base rotation 0 degrees and free-layer rotations 15, 30, 45, 60, and 75 degrees
+      - rotated free-layer overhang beyond the support footprint is recorded
+  free_cloth_layers:
+    required_count: 5
+    role: separate free cloth layers in a stack
+    initial_relation: ordered above the base/support with declared spacing
+    identity_requirement: physically distinguishable layers are required; a single combined mesh is allowed only if layer identity, spacing, component preservation, and distinct layer rotations are explicitly supported and recorded
+    orientation_requirement: all free layers share the same projected stack center but have distinct rotation angles; the canonical schedule is generated from rotation_max_deg over layer_count+1 intervals
+    required_evidence:
+      - layer count evidence from config, component ranges, object ids, or exported layer diagnostics
+      - transformed layer bounding boxes or equivalent per-layer height bands
+      - increasing layer positions along the support/up axis
+      - preserved projected-center alignment across layers
+      - preserved projected-center alignment between fixed base/support and free layers
+      - layer rotation schedule or per-layer transforms show non-identical layer orientations
+  sphere_loading_body:
+    required_count: 1
+    role: elastic gravity-loaded or solver-equivalent loading body
+    initial_relation: above the stack center with recorded initial separation
+    required_evidence:
+      - sphere/loading body mesh or solver-native body is present
+      - sphere radius/scale is recorded
+      - sphere starts above the top layer along the support/up axis
+      - dynamic/elastic sphere parameters are mapped when the solver supports dynamic objects
+      - sphere motion/trajectory is exported as a per-frame pose trace or motion-applied sphere frames
+      - a static sphere mesh plus a config-only motion entry is insufficient visual/action evidence unless a per-frame pose trace is generated
+  contact_and_friction:
+    required: yes
+    required_evidence:
+      - nonzero friction coefficient is bound to relevant cloth-cloth and cloth-body contacts or solver-equivalent contact pairs
+      - collision/contact handling is enabled in solver-effective fields
+      - sphere-stack or cloth-cloth contact proxy is expected during the loading/contact window, not necessarily at frame 0
+
+asset_requirements:
+  base_cloth:
+    allowed_asset_ids:
+      - square_cloth_low
+    default_resolution: low
+    mapping_rule: select registered low square cloth asset
+  layer_cloth:
+    allowed_asset_ids:
+      - square_cloth_medium
+    default_resolution: medium
+    mapping_rule: select registered medium square cloth asset
+  sphere:
+    allowed_asset_ids:
+      - sphere_proxy
+    default_resolution: canonical
+    mapping_rule: select registered canonical sphere proxy asset in a solver-supported format; if absent or unsupported, report requires author decision
+
+resolution_tiers:
+  base_low_layer_medium:
+    base_asset_id: square_cloth_low
+    layer_asset_id: square_cloth_medium
+    intended_use: primary multilayer sphere contact setup
+
+experiment_plan:
+  - combo_id: multilayer_quick_mild
+    role: quick
+    resolution: base_low_layer_medium
+    layer_count: 5
+    sphere_translate_y: 1.55
+    dt_seconds: 0.02
+    friction: 0.1
+    required: yes for workflow smoke test if supported
+  - combo_id: multilayer_primary_5layers
+    role: primary
+    resolution: base_low_layer_medium
+    layer_count: 5
+    sphere_translate_y: 1.75
+    dt_seconds: 0.02
+    friction: 0.1
+    required: yes
+  - combo_id: multilayer_enhanced_hard
+    role: enhanced
+    resolution: base_low_layer_medium
+    layer_count: 5
+    sphere_translate_y: 1.95
+    dt_seconds: 0.02
+    friction: 0.1
+    required: yes for formal run; record timeout explicitly
+
+reference_settings:
+  purpose: parameter and asset mapping reference only; solver outputs must be produced in the active run
+  canonical_reference_pattern: fixed support plus five free cloth layers loaded by a sphere from above
+  canonical_asset_reference:
+    base_cloth_mesh: square21.obj
+    layer_cloth_mesh: square29.obj
+    sphere_mesh: sphere1K.vtk
+    sphere_mesh_requirement_for_cipc: native C-IPC-style volumetric elastic sphere, loaded from Projects/FEM/input/sphere1K.vtk with the solver's FEM/add_object_3D volume-object path when that capability is present
+    sphere_mesh_obj_candidate: sphere1K_0.3.obj
+    sphere_mesh_obj_candidate_policy: OBJ shell sphere is a fallback only for solvers that cannot load the VTK volume; for C-IPC A1 it is not an acceptable primary loading-body mapping when sphere1K.vtk plus add_object_3D is available
+    sphere_scale: [0.3, 0.3, 0.3]
+    frame_count: 140
+  reference_scene_fields:
+    layer_count: 5
+    total_cloth_sheets_including_fixed_base: 6
+    layer_spacing: 0.1
+    base_translate: [0.0, 0.0, 0.0]
+    base_fixed: true
+    base_support_scale: [1.0, 1.0, 1.0]
+    base_rotation_degrees: 0.0
+    support_footprint_relation: support footprint matches the unrotated base layer physical side length and is centered on the same stack axis; it does not cover the full bounding box of rotated upper layers, but it is not a tiny pedestal
+    support_size_lower_bound_policy: support planar side length should remain close to the unrotated cloth side length; after mapping, support planar dimensions should normally be at least about 60 percent of the full rotated stack bounding dimensions and should be reviewed if smaller
+    center_alignment_policy: base/support, free layers, and sphere/loading body share the same projected center; any horizontal/projected center shift is a mapping failure unless solver coordinates prove an equivalent centered frame
+    overhang_intent: rotated upper-layer corners protrude beyond the fixed base because the free layers are rotated around the shared center, so unsupported cloth can sag under gravity
+    fixed_region_min: [-0.1, -0.1, -0.1]
+    fixed_region_max: [1.1, 1.1, 1.1]
+    layer_rotation_axis: [0.0, 1.0, 0.0]
+    rotation_max_deg: 90.0
+    canonical_free_layer_rotation_degrees: [15.0, 30.0, 45.0, 60.0, 75.0]
+    rotation_schedule_rule: angle_i = i * rotation_max_deg / (layer_count + 1), for i = 1..layer_count
+    sphere_translate_y:
+      mild: 1.55
+      primary: 1.75
+      enhanced_hard: 1.95
+    native_cipc_height_reference:
+      support_axis: Y
+      gravity: [0.0, -9.81, 0.0]
+      base_translate_y: 0.0
+      free_layer_translate_y: [0.1, 0.2, 0.3, 0.4, 0.5]
+      layer_height_formula: "free_layer_y_i = 0.1 * i, for i = 1..5"
+      sphere_translate_y_formula_primary: "1 + 0.15 + 0.1 * (5 + 1) = 1.75"
+      sphere_mesh_raw_bbox_y: [-0.499278, 0.497737]
+      sphere_scale_y: 0.3
+      sphere_scaled_half_extent_y_approx: 0.15
+      interpretation_note: "sphere_translate_y is the translated sphere-center height used by the native C-IPC driver; visible bottom-to-top-layer clearance must additionally account for the raw sphere bbox and solver scale."
+    action_sequence:
+      - fixed base cloth remains centered at the shared stack axis and uses the base/reference orientation
+      - five free cloth layers are stacked above the fixed base with preserved spacing and distinct rotations around the same shared stack center
+      - elastic sphere starts above the stack center with initial separation
+      - sphere falls or solver-equivalent loading body moves downward and contacts/compresses the stack
+      - sphere-stack or cloth-cloth contact evidence is mandatory in the loading/contact window, not necessarily at frame 0
+    sphere_initial_velocity: [0.0, 0.0, 0.0]
+    sphere_density: 1000.0
+    sphere_E: 10000.0
+    sphere_nu: 0.4
+    collision_enabled: true
+    telemetry_target: sphere
+  solver_mapping_rule: inspect the solver repository and record solver-specific material, sphere format, frame-step, and multilayer mappings in the scene mapping report; for C-IPC, prefer the native volumetric sphere path used by successful C-IPC-style multilayer examples, i.e. Projects/FEM/input/sphere1K.vtk through add_object_3D or the solver-equivalent 3D elastic object API
+
+adapter_validity_requirements:
+  - Agent must infer solver up/support axis, gravity direction, object/component loading support, fixed-boundary fields, and rigid/sphere-body support from repository examples or source loaders before setting transforms.
+  - The adapter must preserve the declared object roles: fixed base/support, five free cloth layers, and sphere/loading body.
+  - Five free layers may be mapped as separate cloth objects, separate solver components, or a multi-component mesh only when the solver preserves component identity and exported diagnostics can verify layer count, spacing, and distinct layer rotations.
+  - A single merged or remeshed cloth object with no per-layer identity or per-layer rotation evidence is a scene-mapping failure, even if contact_proxy_count is nonzero.
+  - Layer spacing, projected-center alignment, fixed-base orientation, free-layer rotation schedule, support footprint size, support-footprint overhang, sphere-stack alignment, sphere radius/scale, and initial sphere-stack separation must be recomputed after any asset format or resolution change.
+  - Do not offset the fixed base/support from the cloth-stack center. Base/support, five free layers, and sphere/loading body should remain on one projected center axis.
+  - Do not scale the fixed base/support to cover the full rotated stack footprint. Also do not shrink it into a small pedestal. The support should remain comparable to the unrotated base cloth side length, so rotated free-layer corners visibly overhang because of rotation rather than because the base was made artificially tiny.
+  - For C-IPC A1, the fixed base/support must be fixed as the complete bottom cloth component using component/range DBC evidence. The successful native-style mapping uses the base component counter/range with a broad set_DBC_with_range region that covers the full centered square component, for example min [-1,-1,-1] and max [1,1,1]. A thin near-y=0 slab is not sufficient if it does not demonstrably constrain the complete base component.
+  - The fixed base/support orientation must be recorded and distinct from the five free-layer rotations. Canonical mapping uses base rotation 0 degrees and free-layer rotations 15, 30, 45, 60, and 75 degrees.
+  - Prefer a dynamic elastic sphere/loading body when the solver supports dynamic objects. For C-IPC A1, the accepted primary mapping is the native-style volumetric elastic sphere from Projects/FEM/input/sphere1K.vtk loaded through add_object_3D or a solver-equivalent 3D elastic object API. The report must record the asset path, API call, scale vector, transformed bbox/radius, component/range identity, and per-frame sphere pose or output evidence.
+  - For C-IPC A1, using Projects/FEMShell/input/sphere1K_0.3.obj through add_shell_3D as the main sphere/loading body is a scene-mapping failure when the VTK volume sphere and add_object_3D capability are available. It may be recorded only as an OBJ-format fallback or visualization proxy with an explicit failed or partial equivalence boundary, not as the main physical result.
+  - If the solver only supports a kinematic or obstacle-equivalent sphere, the mapping report must state the equivalence boundary and produce per-frame sphere pose evidence.
+  - A sphere mesh that remains static in exported frames is not sufficient action evidence; write sphere_motion_trace.csv, sphere_pose_per_frame.csv, or motion-applied sphere keyframes so reviewers can see downward loading.
+  - When sphere loading height changes between mild, primary, and enhanced rows, all other object placement relations and layer identity evidence must remain invariant.
+
+scene_validity_requirements:
+  static_preflight:
+    - fixed base/support present
+    - five free cloth layer identities present
+    - fixed base/support projected center aligns with the free-layer stack center
+    - fixed base/support footprint is comparable to the unrotated cloth patch and not a small pedestal
+    - fixed base/support orientation is recorded and distinct from the five free-layer orientations
+    - for C-IPC A1, complete fixed_base component DBC evidence is present, including component counter/range, DBC call or solver-equivalent constraint, constrained vertex/DOF count, and confirmation that the whole base component is fixed rather than only a thin spatial slice
+    - five free layer rotations are recorded and not all identical
+    - sphere/loading body present
+    - for C-IPC A1, native volumetric sphere evidence present: sphere1K.vtk loaded through add_object_3D or a solver-equivalent 3D elastic object API; add_shell_3D with sphere1K_0.3.obj alone is not sufficient
+    - layer heights are ordered with declared spacing along the support/up axis
+    - fixed base/support is centered but smaller than the full rotated-layer footprint
+    - rotated layer overhang beyond the support is recorded
+    - sphere starts above the stack center with recorded separation
+    - sphere loading mode is dynamic/elastic when supported, or solver-equivalent with explicit boundary and per-frame pose trace
+    - base/support covers the central stack region but not the full rotated-layer bounding footprint
+    - friction and collision/contact fields are configured
+  probe_execution:
+    - sphere/loading body visibly moves or loads toward the stack, supported by pose trace or motion-applied frames
+    - layer identities remain detectable through the initial/settling window
+    - layer_diagnostics.csv or equivalent component-range metadata identifies the fixed_base segment and five free-layer segments in exported shell frames
+    - fixed_base bbox size, projected center, and support-axis height match between shell0.obj and the last probe/formal shell frame within a small numerical tolerance; fixed_base drift, collapse, or shrink/expand deformation blocks formal use
+    - distinct layer rotations remain detectable at frame 0 or through equivalent layer-transform diagnostics
+    - unsupported overhanging cloth regions show plausible gravity response or are marked requires author review; a fully supported rigid-plate-like stack is not valid visual evidence
+    - contact evidence appears in the expected loading/contact window
+    - immediate uncontrolled collapse into the support, missing visible sphere motion evidence, no layer-count/rotation evidence, or no contact evidence blocks formal use
+
+boundary_conditions:
+  base_layer: fixed
+  upper_layers: free_or_solver_mapped
+  sphere_initial_velocity: [0, 0, 0]
+
+motion_protocol:
+  type: gravity_loaded_sphere_on_cloth_stack
+  description: elastic sphere falls or solver-equivalent loading body moves downward onto a centered, rotated five-layer cloth stack; not prescribed-displacement compression unless author explicitly changes the scene
+  action_integrity_requirement: five rotated free layers plus a fixed central base support must be present or solver-equivalent; base/support, free layers, and sphere/loading body must share one projected center axis; the base/support should be approximately the unrotated cloth-patch size and not a tiny pedestal; for C-IPC A1 the support must remain fixed as a complete base component, with shell0-to-last-frame bbox/center invariance evidence from layer diagnostics or equivalent component ranges; rotated free-layer corners should protrude beyond the support footprint and show cloth-like sag/overhang under gravity; sphere/loading body may start separated but must visibly move toward the stack; sphere-stack or cloth-cloth contact proxy must be recorded in the loading/contact window, and non-freefall stack evidence must be recorded; missing center alignment, tiny support, fixed_base drift/deformation, missing contact, missing visible sphere motion, or a fully supported rigid-plate-like stack in that expected window is a blocking scene failure
+
+time_horizon:
+  default_frame_count: 140
+  final_horizon: default unless overridden by human CLI parameter
+
+required_telemetry:
+  - frame
+  - time
+  - step_time_ms
+  - status_flag
+  - sphere_centroid
+  - sphere_motion_trace
+  - layer_rotation_schedule
+  - kinetic_energy
+  - contact_proxy_count
+  - nonlinear_iters
+  - mesh_frame_path
+
+claim_boundary:
+  - compression depth must be split into fall displacement, post-contact displacement, and stack indentation.
+  - sphere-cloth and cloth-cloth quantities are diagnostic proxies unless author verifies stronger definitions.
+  - completion flags are execution status, not physical correctness.
+  - multilayer runs with no sphere-stack or cloth-cloth contact in the expected loading/contact window are mapping failures, not valid multilayer contact results.
+
+agent_boundary:
+  may_map_to_solver_config: yes
+  may_select_registered_solver_asset: yes
+  may_generate_solver_scene_adapter: yes
+  may_change_physical_parameters: no
+  physical_parameter_change_requires_human_review: yes
+  if_required_asset_missing: record requires author decision

@@ -1,0 +1,68 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "参考原生示例：比较适用条件而不是照抄参数",
+  "statement": "调查时同时读示例驱动、材料消费者、启动脚本覆盖和实际构建差异。比较尺寸、网格、边界、载荷/运动、接触、材料模型与数值条件，再解释哪些值沿用、换算或调整。引用文件存在并不证明迁移合理。若出现异常，围绕一个明确问题建立有独立身份的受控对照；时间步变小时仍保持相同物理观察时长。",
+  "modules": [
+    "material_mapping",
+    "numerics",
+    "motion_and_time"
+  ],
+  "tags": [
+    "原生",
+    "示例",
+    "参考",
+    "参数",
+    "适用性",
+    "映射",
+    "source",
+    "parameters"
+  ],
+  "conditions": "由 Agent 基于当前源码推导本次映射；有已完成基线时复用证据，不为填表重复仿真。",
+  "limitations": "例子中的默认值不是允许区间。诊断反事实不是原任务成功，也不能用后来的好结果覆盖原失败。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "维护者从已保存的实验记录或组件源码提炼；不是本轮内部 Agent 自主发现，不是在线学习机制。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/material_selection_20261009.md",
+      "sha256": "bea63ac31e44af748970f19ba9fa5ce54114eac02d9dbfd0cdb6976292c9966b"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/development/workspace_diagnostics_resume_20261116.md",
+      "sha256": "3da8913ce45d477a2a4c5cb797c52b8b2de982f50e4023ca0d24df070fd300c1"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "engineering_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "cloth.parameter_reference",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external agent; source-reviewed engineering curation"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

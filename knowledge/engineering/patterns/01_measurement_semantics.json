@@ -1,0 +1,66 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "服装尺寸：量体值、派生尺寸与设计系数分开",
+  "statement": "先列用户要求的物理尺寸，再查组件如何消费量体与设计系数。区分实测、估计、派生和额外松量，最后测量生成纸样及实际摆放网格。已读组件以厘米量体，腰部高度由身高减头长和腰线长度推得，腿长再减胯线长度；袖窿内部还增加松量。不能重复添加松量或把无量纲系数直接当米。参考公式只解释所引用源码版本，换组件须重新查定义。",
+  "modules": [
+    "geometry_coordinates",
+    "seams_and_fit"
+  ],
+  "tags": [
+    "服装",
+    "量体",
+    "单位",
+    "尺寸",
+    "松量",
+    "measurements",
+    "units"
+  ],
+  "conditions": "已取得人体版本、姿态和量体来源；可用 body.measure 核对当前登记人体，可用 asset.measure_features 检查输出。",
+  "limitations": "当前量体工具只覆盖登记人体，估计的标志点不是任意人体自动解剖识别。知识不提供统一合身比例。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "维护者从已保存的实验记录或组件源码提炼；不是本轮内部 Agent 自主发现，不是在线学习机制。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "garment_generator_source",
+      "path": "assets/bodies/body_params.py",
+      "sha256": "087305820f7ae71d0be1839b686deff7f6bde834c5f12b437e6f0483c8f58f82"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/garment_library_20261108.md",
+      "sha256": "d75273757e5578d14754ff572415a8339aebce58b8aabc283721ceb7b86ac69e"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "engineering_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "pattern.measurement_semantics",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external agent; source-reviewed engineering curation"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

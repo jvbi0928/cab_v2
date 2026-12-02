@@ -1,0 +1,62 @@
+--- a/FEM/Shell/IMPLICIT_EULER.h
++++ b/FEM/Shell/IMPLICIT_EULER.h
+@@ -425,8 +425,13 @@
+         static CSR_MATRIX<T> rayleighK0_cached;
+         static int rayleighK0_dof = -1;
+         static T rayleighK0_h = (T)-1;
++        // Opt-in fix: a material stiffness cache must not contain the unit
++        // diagonal inserted by Dirichlet projection. Otherwise a released
++        // point retains a spurious ground dashpot from its initial support.
++        const bool unprojectedK0 = PARAMETER::Get<bool>("CBA.unprojected_rayleigh_K0", false);
++        static bool rayleighK0_unprojected = false;
+
+-        if (rayleighK0_dof != X.size * dim || rayleighK0_h != h) {
++        if (rayleighK0_dof != X.size * dim || rayleighK0_h != h || rayleighK0_unprojected != unprojectedK0) {
+             // Ensure tet deformation gradients are up-to-date at current X (needed by tetElasticityAttr).
+             if (tet.size) {
+                 Compute_Deformation_Gradient(X, tet, tetAttr, tetElasticityAttr);
+@@ -440,13 +445,17 @@
+
+             CSR_MATRIX<T> tmpK0;
+             T zeroDBCStiff = (T)0;
++            VECTOR_STORAGE<T, dim + 1> noDBC;
++            std::vector<bool> noDBCb(X.size, false);
+
+             // Build Hessian without collision/friction, then subtract mass to keep only elastic part.
+             Compute_IncPotential_Hessian<T, dim, KL, elasticIPC, flow>(
+                 Elem, h, edge2tri, edgeStencil, edgeInfo, thickness, bendingStiffMult,
+                 fiberStiffMult, fiberLimit,
+                 s, sHat, kappa_s,
+-                DBC, DBCb, DBCb_fixed, zeroDBCStiff,
++                unprojectedK0 ? noDBC : DBC,
++                unprojectedK0 ? noDBCb : DBCb,
++                unprojectedK0 ? noDBCb : DBCb_fixed, zeroDBCStiff,
+                 X, Xn, Xtilde, nodeAttr, M, elemAttr,
+                 false, emptyConstraintSet, emptyStencilInfo,
+                 emptyFricConstraintSet, emptyClosestPoint, emptyTanBasis, emptyNormalForce,
+@@ -464,6 +473,7 @@
+             rayleighK0_cached = tmpK0;
+             rayleighK0_dof = X.size * dim;
+             rayleighK0_h = h;
++            rayleighK0_unprojected = unprojectedK0;
+         }
+
+         rayleighK0Ptr = &rayleighK0_cached;
+--- a/FEM/Shell/DISCRETE_SHELL.h
++++ b/FEM/Shell/DISCRETE_SHELL.h
+@@ -69,6 +69,7 @@
+         step["stencils"] = stencils;
+     }
+     result["step"] = step;
++    result["rayleigh_k0_unprojected"] = PARAMETER::Get<bool>("CBA.unprojected_rayleigh_K0", false);
+     return result;
+ }
+
+@@ -1215,6 +1216,7 @@
+     shell_m.def("Compute_Telemetry", &Compute_Discrete_Shell_Telemetry<double, 3>);
+     shell_m.def("CBA_Runtime_Snapshot", &CBA_Runtime_Snapshot);
+     shell_m.def("CBA_Reset_Observation", []() { CBA_Last_Step() = CBA_STEP_OBSERVATION(); });
++    shell_m.def("CBA_Unprojected_Rayleigh_K0_Available", []() { return true; });
+
+     shell_m.def("Adjust_Material", &Adjust_Material<double, 3>);
+ }

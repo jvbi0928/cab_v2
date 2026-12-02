@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Versioned Scene Specification Package",
+  "type": "object",
+  "required": ["schema_version", "package_id", "package_version", "definition_status", "sources", "requirements", "parameters", "roles", "phases", "checks", "assets", "references", "access", "budgets", "metrics"],
+  "properties": {
+    "schema_version": {"enum": ["1.0", "1.1"]},
+    "package_id": {"type": "string"},
+    "package_version": {"type": "string"},
+    "definition_status": {"enum": ["draft", "confirmed"]},
+    "sources": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "object", "required": ["visibility"], "properties": {"visibility": {"enum": ["construction", "evaluation"]}}}},
+    "requirements": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["requirement_id", "source_refs", "mandatory"], "properties": {"requirement_id": {"type": "string"}, "source_refs": {"$ref": "#/definitions/refs"}, "mandatory": {"type": "boolean"}, "gap": {"type": "string"}}}},
+    "parameters": {"type": "object", "additionalProperties": {"type": "object", "required": ["type", "unit", "required", "override_allowed", "source_refs"], "properties": {"type": {"enum": ["integer", "number", "string", "boolean"]}, "unit": {"type": "string"}, "required": {"type": "boolean"}, "override_allowed": {"type": "boolean"}, "source_refs": {"$ref": "#/definitions/refs"}, "default_source_refs": {"$ref": "#/definitions/refs"}, "minimum": {"type": "number"}, "maximum": {"type": "number"}, "enum": {"type": "array", "minItems": 1}}}},
+    "parameter_constraints": {"type": "array", "items": {"type": "object", "required": ["left", "right", "operator", "source_refs"], "properties": {"left": {"type": "string"}, "right": {"type": "string"}, "operator": {"enum": ["le", "lt", "eq"]}, "source_refs": {"$ref": "#/definitions/refs"}}}},
+    "roles": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "object", "required": ["count", "mode", "representations", "source_refs"], "properties": {"mode": {"enum": ["static", "prescribed", "free_dynamics", "dynamic_constraint"]}, "representations": {"$ref": "#/definitions/refs"}, "source_refs": {"$ref": "#/definitions/refs"}}}},
+    "phases": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "object", "required": ["stage", "time_unit", "start", "end", "max_sample_gap", "time_tolerance", "source_refs"], "properties": {"stage": {"enum": ["loaded", "probe", "formal"]}, "time_unit": {"const": "s"}, "dependencies": {"type": "array", "items": {"type": "string"}}, "source_refs": {"$ref": "#/definitions/refs"}}}},
+    "checks": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["check_id", "requirement_refs", "predicate_id", "predicate_version", "subjects", "stage", "phase_ref", "parameters", "evidence_requirements", "mandatory", "dependencies", "source_refs"], "properties": {"check_id": {"type": "string"}, "requirement_refs": {"$ref": "#/definitions/refs"}, "predicate_id": {"type": "string"}, "predicate_version": {"type": "string"}, "subjects": {"$ref": "#/definitions/refs"}, "stage": {"enum": ["loaded", "probe", "formal"]}, "phase_ref": {"type": "string"}, "parameters": {"type": "object"}, "evidence_requirements": {"$ref": "#/definitions/refs"}, "mandatory": {"type": "boolean"}, "dependencies": {"type": "array", "items": {"type": "string"}}, "source_refs": {"$ref": "#/definitions/refs"}}}},
+    "assets": {"type": "array", "items": {"$ref": "#/definitions/asset"}},
+    "references": {"type": "array", "items": {"$ref": "#/definitions/asset"}},
+    "access": {"type": "object", "required": ["cohort", "construction_asset_ids"], "properties": {"cohort": {"enum": ["masked", "exposed", "shared_task"]}, "construction_asset_ids": {"type": "array", "items": {"type": "string"}}}},
+    "budgets": {"type": "object", "required": ["max_repair_attempts", "max_solver_executions", "max_solver_seconds", "max_agent_calls", "max_agent_seconds"], "properties": {"max_repair_attempts": {"const": 3}, "max_solver_executions": {"type": "integer", "minimum": 1}, "max_solver_seconds": {"type": "number", "exclusiveMinimum": 0}, "max_agent_calls": {"type": "integer", "minimum": 1}, "max_agent_seconds": {"type": "number", "exclusiveMinimum": 0}}},
+    "metrics": {"type": "array", "items": {"type": "object"}}
+  },
+  "definitions": {
+    "refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "asset": {"type": "object", "required": ["asset_id", "path", "sha256", "visibility"], "properties": {"asset_id": {"type": "string"}, "path": {"type": "string"}, "sha256": {"type": "string"}, "visibility": {"enum": ["construction", "evaluation"]}, "kind": {"type": "string"}}}
+  }
+}

@@ -1,0 +1,1729 @@
+{
+  "schema_version": "1.0",
+  "package_id": "multilayer_sphere_compression",
+  "package_version": "0.3.2",
+  "definition_status": "draft",
+  "notes": "The author accepted the recommended primary-baseline route on 2026-09-19. This records a task-design decision, not calibrated acceptance thresholds, a registered executable package, or authority to run solver/model experiments. Initial centering is not an all-time constraint; sphere/top-layer contact is mandatory, interlayer occurrence is diagnostic, and complete interlayer observations remain required.",
+  "sources": {
+    "tetrahedral_diagnostics_20260926": {
+      "visibility": "construction",
+      "kind": "implementation_research",
+      "path": "docs/implementation/msc_full_window_20260926.md",
+      "description": "Independent exact binary-rational orientation and relative-volume diagnostics for stored tetrahedral geometry; closed-form arithmetic validation, not physical ground truth or acceptance thresholds.",
+      "paper_urls": ["https://www.cs.cmu.edu/~quake/robust.html"]
+    },
+    "cloth_benchmark_diagnostics_20260926": {
+      "visibility": "construction",
+      "kind": "implementation_research",
+      "path": "docs/implementation/benchmark_transfer_20260926.md",
+      "description": "RA-L 2024 temporal vertex observations, RGBench explicit physical time, 4D-DRESS edge-length diagnostics. Independent implementation; no imported scientific acceptance thresholds.",
+      "paper_urls": ["https://arxiv.org/html/2310.09543v2", "https://arxiv.org/html/2511.06434v1", "https://arxiv.org/html/2404.18630v1"]
+    },
+    "canonical_msc": {
+      "visibility": "construction",
+      "path": "canonical_scenes/multilayer_sphere_contact.yaml",
+      "kind": "existing_author_scene",
+      "section": "physical_parameters / scene_role_contract / reference_settings"
+    },
+    "implementation_v09": {
+      "visibility": "construction",
+      "kind": "author_design",
+      "section": "framework implementation plan v0.9 sections 19.5.1, 19.10.1"
+    },
+    "author_msc_focus_20260916": {
+      "visibility": "construction",
+      "kind": "user_confirmation",
+      "confirmed_on": "2026-09-16",
+      "response": "也就是做我们目前是用自由下落球+5层自由布+固定地层+必须中心加载的场景测试，那我们就直接专心做这个场景包，并不断完善，后续添加场景包就有经验了",
+      "scope": [
+        "focus implementation on this MSC package before expanding the scene pool",
+        "retain the already confirmed four semantic requirements"
+      ],
+      "not_confirmed": [
+        "remaining numeric acceptance parameters",
+        "all historical reference settings",
+        "solver/model execution budgets"
+      ]
+    },
+    "author_msc_layout_20260914": {
+      "visibility": "construction",
+      "kind": "user_confirmation",
+      "confirmed_on": "2026-09-14",
+      "question": "首个MSC是否沿用自由下落球＋5个自由布层＋固定底层，并把中心加载作为必需条件？",
+      "response": "是的",
+      "scope": [
+        "gravity-driven free falling ball, not prescribed playback",
+        "five free cloth layers",
+        "one fixed base layer",
+        "mandatory centered loading"
+      ],
+      "not_confirmed": [
+        "center measurement definition",
+        "coordinate/unit convention",
+        "numerical tolerances",
+        "allowed body representations",
+        "interaction pairs and sampling windows",
+        "solver/model execution budgets"
+      ]
+    },
+    "author_msc_baseline_20260919": {
+      "visibility": "construction",
+      "kind": "user_confirmation",
+      "confirmed_on": "2026-09-19",
+      "response": "可以",
+      "recommendation_summary": "首版沿用原 primary 物理场景，以正确构建、真实自由下落、球与顶层发生接触为基本验收；完整保留层间交互和仿真质量指标。容差在独立开发案例上校准，确认后冻结，再做正式实验。",
+      "scope": [
+        "primary baseline with a volumetric elastic free-dynamics sphere, five free cloth layers and one whole fixed cloth base",
+        "SI task units and Y-up; 1 m unrotated side length, 0.1 m layer spacing, base 0 degrees and bottom-to-top free-layer angles 15/30/45/60/75 degrees",
+        "canonical volume sphere scaled uniformly by 0.3 with primary translation height 1.75 m and zero initial velocity; actual geometry must be checked",
+        "gravity magnitude 9.81 m/s2 and friction coefficient 0.1; extract physical material values from the primary source without tuning to pass",
+        "actual initial geometry bbox_center for transverse centering; no post-deformation centering requirement",
+        "mandatory sphere to semantic top-layer occurrence; adjacent-layer interaction is recorded, not a mandatory occurrence or persistence target",
+        "probe checks startup, free dynamics and fixed base; no probe contact deadline",
+        "development-only calibration followed by frozen independent evaluation"
+      ],
+      "not_confirmed": [
+        "numerical geometric/motion/time tolerances and observation error bounds",
+        "probe/contact/formal observation windows and sampling limits; 2.8 seconds remains a development candidate",
+        "solver-specific contact quantity equivalence and material/parameter conversion audit",
+        "solver/model/calibration resource budgets, new execution authorization or final package registration",
+        "complete load-transfer or force/penetration claims"
+      ]
+    }
+  },
+  "parameters": {
+    "layer_count": {
+      "type": "integer",
+      "unit": "1",
+      "required": true,
+      "override_allowed": false,
+      "default": 5,
+      "default_source_refs": [
+        "canonical_msc",
+        "author_msc_layout_20260914"
+      ],
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_layout_20260914"
+      ],
+      "value_confirmation": {
+        "value": 5,
+        "source_ref": "author_msc_layout_20260914"
+      }
+    },
+    "layer_spacing": {
+      "type": "number",
+      "unit": "m",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "default": 0.1,
+      "default_source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "value_confirmation": {
+        "value": 0.1,
+        "source_ref": "author_msc_baseline_20260919"
+      },
+      "note": "Nominal initial geometry separation; acceptance bounds are calibrated separately."
+    },
+    "alignment_tolerance": {
+      "type": "number",
+      "unit": "m",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "implementation_v09"
+      ]
+    },
+    "alignment_center_definition": {
+      "type": "string",
+      "unit": "1",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "default": "bbox_center",
+      "default_source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "value_confirmation": {
+        "value": "bbox_center",
+        "source_ref": "author_msc_baseline_20260919"
+      },
+      "note": "Initial actual-world-geometry center only, not a mass center or ongoing centering constraint."
+    },
+    "alignment_up_axis": {
+      "type": "string",
+      "unit": "1",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "default": "y",
+      "default_source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "value_confirmation": {
+        "value": "y",
+        "source_ref": "author_msc_baseline_20260919"
+      }
+    },
+    "probe_end_seconds": {
+      "type": "number",
+      "unit": "s",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "implementation_v09"
+      ]
+    },
+    "formal_end_seconds": {
+      "type": "number",
+      "unit": "s",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "implementation_v09"
+      ],
+      "candidate_value": 2.8,
+      "candidate_source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "confirmation_needed": "140 * 0.02 s is a development-window candidate, not a finalized deadline; validate the actual clock and development observations before freezing."
+    },
+    "max_sample_gap": {
+      "type": "number",
+      "unit": "s",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "implementation_v09"
+      ]
+    },
+    "time_tolerance": {
+      "type": "number",
+      "unit": "s",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "implementation_v09"
+      ]
+    },
+    "cloth_side_length": {
+      "type": "number",
+      "unit": "m",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "default": 1,
+      "default_source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "value_confirmation": {
+        "value": 1,
+        "source_ref": "author_msc_baseline_20260919"
+      }
+    },
+    "base_rotation_deg": {
+      "type": "number",
+      "unit": "deg",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "default": 0,
+      "default_source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "value_confirmation": {
+        "value": 0,
+        "source_ref": "author_msc_baseline_20260919"
+      }
+    },
+    "sphere_uniform_scale": {
+      "type": "number",
+      "unit": "1",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "default": 0.3,
+      "default_source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "value_confirmation": {
+        "value": 0.3,
+        "source_ref": "author_msc_baseline_20260919"
+      },
+      "note": "Asset scale, not radius; audit transformed asset geometry."
+    },
+    "sphere_translation_height": {
+      "type": "number",
+      "unit": "m",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "default": 1.75,
+      "default_source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "value_confirmation": {
+        "value": 1.75,
+        "source_ref": "author_msc_baseline_20260919"
+      },
+      "note": "Translation relative to the canonical base-height-zero task frame, not an assumption of exact loaded geometric center."
+    },
+    "sphere_initial_speed": {
+      "type": "number",
+      "unit": "m/s",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "default": 0,
+      "default_source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "value_confirmation": {
+        "value": 0,
+        "source_ref": "author_msc_baseline_20260919"
+      },
+      "note": "Zero vector velocity; this nominal parameter is not runtime evidence."
+    },
+    "gravity_magnitude": {
+      "type": "number",
+      "unit": "m/s2",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "default": 9.81,
+      "default_source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "value_confirmation": {
+        "value": 9.81,
+        "source_ref": "author_msc_baseline_20260919"
+      }
+    },
+    "friction_coefficient": {
+      "type": "number",
+      "unit": "1",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "default": 0.1,
+      "default_source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "value_confirmation": {
+        "value": 0.1,
+        "source_ref": "author_msc_baseline_20260919"
+      }
+    },
+    "time_step_seconds": {
+      "type": "number",
+      "unit": "s",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "default": 0.02,
+      "default_source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "value_confirmation": {
+        "value": 0.02,
+        "source_ref": "author_msc_baseline_20260919"
+      },
+      "note": "Retained primary nominal dt; requested, frame and actual integrator clocks must not be conflated."
+    },
+    "free_layer_1_rotation_deg": {
+      "type": "number",
+      "unit": "deg",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "default": 15,
+      "default_source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "value_confirmation": {
+        "value": 15,
+        "source_ref": "author_msc_baseline_20260919"
+      }
+    },
+    "free_layer_2_rotation_deg": {
+      "type": "number",
+      "unit": "deg",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "default": 30,
+      "default_source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "value_confirmation": {
+        "value": 30,
+        "source_ref": "author_msc_baseline_20260919"
+      }
+    },
+    "free_layer_3_rotation_deg": {
+      "type": "number",
+      "unit": "deg",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "default": 45,
+      "default_source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "value_confirmation": {
+        "value": 45,
+        "source_ref": "author_msc_baseline_20260919"
+      }
+    },
+    "free_layer_4_rotation_deg": {
+      "type": "number",
+      "unit": "deg",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "default": 60,
+      "default_source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "value_confirmation": {
+        "value": 60,
+        "source_ref": "author_msc_baseline_20260919"
+      }
+    },
+    "free_layer_5_rotation_deg": {
+      "type": "number",
+      "unit": "deg",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "default": 75,
+      "default_source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "value_confirmation": {
+        "value": 75,
+        "source_ref": "author_msc_baseline_20260919"
+      }
+    },
+    "layer_gap_minimum": {
+      "type": "number",
+      "unit": "m",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "note": "Lower initial signed surface-gap bound, calibrated around nominal layer_spacing."
+    },
+    "layer_gap_maximum": {
+      "type": "number",
+      "unit": "m",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "note": "Upper initial signed surface-gap bound, calibrated separately from measurement uncertainty."
+    },
+    "base_drift_tolerance": {
+      "type": "number",
+      "unit": "m",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "note": "Maximum permitted drift of any base vertex over the declared window."
+    },
+    "motion_center_definition": {
+      "type": "string",
+      "unit": "1",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "note": "Freeze a supported dynamic center definition independently of initial bbox centering; audit the exporter before binding."
+    },
+    "probe_downward_minimum": {
+      "type": "number",
+      "unit": "m",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "note": "Minimum downward excursion establishing observable early motion; not a final compression target."
+    },
+    "probe_downward_maximum": {
+      "type": "number",
+      "unit": "m",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "note": "Finite task-backed bound required by the displacement predicate; not a tuned solver-quality score."
+    },
+    "contact_metric": {
+      "type": "string",
+      "unit": "1",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "note": "Audit a native target-pair quantity and its meaning for the selected solver before freezing."
+    },
+    "contact_threshold": {
+      "type": "number",
+      "unit": "1",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "note": "Activation boundary must correspond to the audited native quantity."
+    },
+    "contact_start_seconds": {
+      "type": "number",
+      "unit": "s",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "note": "Explicit contact-observation start; do not invent t=0 absence when native samples start after the first substep."
+    },
+    "max_contact_sample_gap": {
+      "type": "number",
+      "unit": "s",
+      "required": true,
+      "override_allowed": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "note": "Sampling requirement for the contact observation window, independent of mere event occurrence."
+    }
+  },
+  "roles": {
+    "base_support": {
+      "count": 1,
+      "mode": "static",
+      "representations": [
+        "cloth"
+      ],
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_layout_20260914"
+      ],
+      "note": "The base is cloth; fixed behavior is expressed by static mode and must be verified by actual whole-base constraint evidence, not a separate fixed_cloth representation."
+    },
+    "free_layers": {
+      "count": {
+        "parameter_ref": "layer_count"
+      },
+      "mode": "free_dynamics",
+      "representations": [
+        "cloth"
+      ],
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_layout_20260914"
+      ],
+      "note": "Stable semantic order: index 0 is the initially lowest free layer, index 4 the initially highest. Do not re-sort by measured height or swap bindings after seeing contact."
+    },
+    "loading_body": {
+      "count": 1,
+      "mode": "free_dynamics",
+      "representations": [
+        "deformable"
+      ],
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "note": "Author selected a volumetric elastic sphere. The generic deformable category alone does NOT prove volume representation; loading-body geometry/element evidence remains a mandatory gap."
+    }
+  },
+  "requirements": [
+    {
+      "requirement_id": "objects_and_modes",
+      "mandatory": true,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_layout_20260914"
+      ]
+    },
+    {
+      "requirement_id": "initial_loading_region",
+      "mandatory": true,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_layout_20260914"
+      ],
+      "description": "At t=0, actual bbox centers of base, all five free layers and sphere align after projection perpendicular to task Y. The calibrated tolerance remains unresolved; no ongoing centering gate."
+    },
+    {
+      "requirement_id": "layer_order_spacing_rotations",
+      "mandatory": true,
+      "source_refs": [
+        "canonical_msc"
+      ],
+      "gap": "Ordered-stack predicate is bound below. Per-layer material-landmark identities, angle/length tolerances and complete initial shape verification remain unbound; an order check alone does not cover rotations and sizes."
+    },
+    {
+      "requirement_id": "fixed_base_and_support_extent",
+      "mandatory": true,
+      "source_refs": [
+        "canonical_msc"
+      ],
+      "gap": "Whole-component constraint and drift checks are bound below. Actual support size/shape and rotated-layer footprint relation still require geometry binding; do not substitute a center or bbox-only check for full support geometry."
+    },
+    {
+      "requirement_id": "downward_gravity_loading",
+      "mandatory": true,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_layout_20260914"
+      ],
+      "gap": "Early downward excursion and free mode are bound below. Actual mass/body-force vector, initial velocity and absence of prescribed motion still need source/runtime audit; downward motion alone does not establish gravity loading."
+    },
+    {
+      "requirement_id": "target_pair_interaction",
+      "mandatory": true,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "description": "Mandatory sampled occurrence for loading_body[0] and initially top free_layers[4] in a finite formal-contact window. No sphere/all-layers Cartesian product, no persistence or exact first-event timing requirement."
+    },
+    {
+      "requirement_id": "material_friction_and_time_step",
+      "mandatory": true,
+      "source_refs": [
+        "canonical_msc"
+      ],
+      "gap": "Expand source-derived cloth/ball physical values, allowed material-model correspondence, actual collision/friction and integrator-step bindings. Nominal baseline values are not effective-runtime evidence."
+    },
+    {
+      "requirement_id": "free_component_constraints",
+      "mandatory": true,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "description": "The five free cloths and sphere must not have Dirichlet constraints; physical contact constraints are not prohibited."
+    },
+    {
+      "requirement_id": "loading_body_geometry_and_initial_state",
+      "mandatory": true,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "gap": "Bind actual volumetric elements, transformed size, translation/center distinction, initial sphere-top clearance and zero velocity. Input asset hash and generic deformable mode are insufficient."
+    },
+    {
+      "requirement_id": "formal_observation_window",
+      "mandatory": true,
+      "source_refs": [
+        "author_msc_baseline_20260919",
+        "implementation_v09"
+      ],
+      "description": "Actual object positions must cover the full declared formal window independently of any single contact witness."
+    },
+    {
+      "requirement_id": "interlayer_observation_completeness",
+      "mandatory": true,
+      "source_refs": [
+        "author_msc_baseline_20260919",
+        "implementation_v09"
+      ],
+      "description": "All five adjacent cloth-pair histories must cover the declared contact window, including explicit measured zeros. Bound to evidence.pair_coverage v1.0; the native metric, sampling window and observation availability still require confirmation and actual runtime evidence."
+    },
+    {
+      "requirement_id": "interlayer_contact_diagnostics",
+      "mandatory": false,
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "description": "Record occurrence for the four adjacent free-layer pairs and lowest-free/base pair. Complete observed absence is a retained diagnostic, not a repair trigger; missing observations remain a separate mandatory evidence gap."
+    }
+  ],
+  "phases": {
+    "loaded": {
+      "stage": "loaded",
+      "time_unit": "s",
+      "start": 0,
+      "end": 0,
+      "max_sample_gap": {
+        "parameter_ref": "max_sample_gap"
+      },
+      "time_tolerance": {
+        "parameter_ref": "time_tolerance"
+      },
+      "source_refs": [
+        "implementation_v09"
+      ]
+    },
+    "probe": {
+      "stage": "probe",
+      "time_unit": "s",
+      "start": 0,
+      "end": {
+        "parameter_ref": "probe_end_seconds"
+      },
+      "max_sample_gap": {
+        "parameter_ref": "max_sample_gap"
+      },
+      "time_tolerance": {
+        "parameter_ref": "time_tolerance"
+      },
+      "source_refs": [
+        "implementation_v09"
+      ]
+    },
+    "formal": {
+      "stage": "formal",
+      "time_unit": "s",
+      "start": 0,
+      "end": {
+        "parameter_ref": "formal_end_seconds"
+      },
+      "max_sample_gap": {
+        "parameter_ref": "max_sample_gap"
+      },
+      "time_tolerance": {
+        "parameter_ref": "time_tolerance"
+      },
+      "source_refs": [
+        "implementation_v09"
+      ]
+    },
+    "formal_contact": {
+      "stage": "formal",
+      "time_unit": "s",
+      "start": {
+        "parameter_ref": "contact_start_seconds"
+      },
+      "end": {
+        "parameter_ref": "formal_end_seconds"
+      },
+      "max_sample_gap": {
+        "parameter_ref": "max_contact_sample_gap"
+      },
+      "time_tolerance": {
+        "parameter_ref": "time_tolerance"
+      },
+      "source_refs": [
+        "author_msc_baseline_20260919",
+        "implementation_v09"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "check_id": "loaded_objects_and_modes",
+      "requirement_refs": [
+        "objects_and_modes"
+      ],
+      "predicate_id": "object.inventory",
+      "predicate_version": "1.0",
+      "subjects": [
+        "base_support",
+        "free_layers",
+        "loading_body"
+      ],
+      "stage": "loaded",
+      "phase_ref": "loaded",
+      "parameters": {},
+      "evidence_requirements": [
+        "object_state"
+      ],
+      "mandatory": true,
+      "dependencies": [],
+      "source_refs": [
+        "canonical_msc",
+        "implementation_v09",
+        "author_msc_layout_20260914"
+      ]
+    },
+    {
+      "check_id": "loaded_stack_center_alignment",
+      "requirement_refs": [
+        "initial_loading_region"
+      ],
+      "predicate_id": "spatial.transverse_alignment",
+      "predicate_version": "1.0",
+      "subjects": [
+        "base_support",
+        "free_layers",
+        "loading_body"
+      ],
+      "stage": "loaded",
+      "phase_ref": "loaded",
+      "parameters": {
+        "axis": {
+          "parameter_ref": "alignment_up_axis"
+        },
+        "center_definition": {
+          "parameter_ref": "alignment_center_definition"
+        },
+        "tolerance": {
+          "parameter_ref": "alignment_tolerance"
+        },
+        "unit": "m"
+      },
+      "evidence_requirements": [
+        "position"
+      ],
+      "mandatory": true,
+      "dependencies": [
+        "loaded_objects_and_modes"
+      ],
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_layout_20260914",
+        "implementation_v09"
+      ]
+    },
+    {
+      "check_id": "loaded_layer_order_and_gaps",
+      "requirement_refs": [
+        "layer_order_spacing_rotations"
+      ],
+      "predicate_id": "spatial.ordered_stack",
+      "predicate_version": "1.0",
+      "subjects": [
+        "base_support",
+        "free_layers"
+      ],
+      "stage": "loaded",
+      "phase_ref": "loaded",
+      "parameters": {
+        "order": [
+          {
+            "role": "base_support",
+            "index": 0
+          },
+          {
+            "role": "free_layers",
+            "index": 0
+          },
+          {
+            "role": "free_layers",
+            "index": 1
+          },
+          {
+            "role": "free_layers",
+            "index": 2
+          },
+          {
+            "role": "free_layers",
+            "index": 3
+          },
+          {
+            "role": "free_layers",
+            "index": 4
+          }
+        ],
+        "axis": {
+          "parameter_ref": "alignment_up_axis"
+        },
+        "sign": 1,
+        "minimum": {
+          "parameter_ref": "layer_gap_minimum"
+        },
+        "maximum": {
+          "parameter_ref": "layer_gap_maximum"
+        },
+        "unit": "m"
+      },
+      "evidence_requirements": [
+        "bounds"
+      ],
+      "mandatory": true,
+      "dependencies": [
+        "loaded_objects_and_modes"
+      ],
+      "source_refs": [
+        "author_msc_baseline_20260919",
+        "implementation_v09"
+      ]
+    },
+    {
+      "check_id": "loaded_whole_base_constraints",
+      "requirement_refs": [
+        "fixed_base_and_support_extent"
+      ],
+      "predicate_id": "boundary.component_selection",
+      "predicate_version": "1.0",
+      "subjects": [
+        "base_support"
+      ],
+      "stage": "loaded",
+      "phase_ref": "loaded",
+      "parameters": {
+        "selection": "all",
+        "constraint_type": "dirichlet"
+      },
+      "evidence_requirements": [
+        "constraint",
+        "vertex_positions"
+      ],
+      "mandatory": true,
+      "dependencies": [
+        "loaded_objects_and_modes"
+      ],
+      "source_refs": [
+        "author_msc_baseline_20260919",
+        "implementation_v09"
+      ]
+    },
+    {
+      "check_id": "loaded_free_components_unpinned",
+      "requirement_refs": [
+        "free_component_constraints"
+      ],
+      "predicate_id": "boundary.component_selection",
+      "predicate_version": "1.0",
+      "subjects": [
+        "free_layers",
+        "loading_body"
+      ],
+      "stage": "loaded",
+      "phase_ref": "loaded",
+      "parameters": {
+        "selection": "none",
+        "constraint_type": "dirichlet"
+      },
+      "evidence_requirements": [
+        "constraint",
+        "vertex_positions"
+      ],
+      "mandatory": true,
+      "dependencies": [
+        "loaded_objects_and_modes"
+      ],
+      "source_refs": [
+        "author_msc_baseline_20260919",
+        "implementation_v09"
+      ]
+    },
+    {
+      "check_id": "probe_objects_and_modes",
+      "requirement_refs": [
+        "objects_and_modes"
+      ],
+      "predicate_id": "object.inventory",
+      "predicate_version": "1.0",
+      "subjects": [
+        "base_support",
+        "free_layers",
+        "loading_body"
+      ],
+      "stage": "probe",
+      "phase_ref": "probe",
+      "parameters": {},
+      "evidence_requirements": [
+        "object_state"
+      ],
+      "mandatory": true,
+      "dependencies": [
+        "loaded_objects_and_modes"
+      ],
+      "source_refs": [
+        "author_msc_baseline_20260919",
+        "implementation_v09"
+      ]
+    },
+    {
+      "check_id": "probe_whole_base_constraints",
+      "requirement_refs": [
+        "fixed_base_and_support_extent"
+      ],
+      "predicate_id": "boundary.component_selection",
+      "predicate_version": "1.0",
+      "subjects": [
+        "base_support"
+      ],
+      "stage": "probe",
+      "phase_ref": "probe",
+      "parameters": {
+        "selection": "all",
+        "constraint_type": "dirichlet"
+      },
+      "evidence_requirements": [
+        "constraint",
+        "vertex_positions"
+      ],
+      "mandatory": true,
+      "dependencies": [
+        "probe_objects_and_modes"
+      ],
+      "source_refs": [
+        "author_msc_baseline_20260919",
+        "implementation_v09"
+      ]
+    },
+    {
+      "check_id": "probe_free_components_unpinned",
+      "requirement_refs": [
+        "free_component_constraints"
+      ],
+      "predicate_id": "boundary.component_selection",
+      "predicate_version": "1.0",
+      "subjects": [
+        "free_layers",
+        "loading_body"
+      ],
+      "stage": "probe",
+      "phase_ref": "probe",
+      "parameters": {
+        "selection": "none",
+        "constraint_type": "dirichlet"
+      },
+      "evidence_requirements": [
+        "constraint",
+        "vertex_positions"
+      ],
+      "mandatory": true,
+      "dependencies": [
+        "probe_objects_and_modes"
+      ],
+      "source_refs": [
+        "author_msc_baseline_20260919",
+        "implementation_v09"
+      ]
+    },
+    {
+      "check_id": "probe_whole_base_stationary",
+      "requirement_refs": [
+        "fixed_base_and_support_extent"
+      ],
+      "predicate_id": "boundary.component_stationary",
+      "predicate_version": "1.0",
+      "subjects": [
+        "base_support"
+      ],
+      "stage": "probe",
+      "phase_ref": "probe",
+      "parameters": {
+        "tolerance": {
+          "parameter_ref": "base_drift_tolerance"
+        },
+        "unit": "m"
+      },
+      "evidence_requirements": [
+        "vertex_positions"
+      ],
+      "mandatory": true,
+      "dependencies": [
+        "probe_objects_and_modes"
+      ],
+      "source_refs": [
+        "author_msc_baseline_20260919",
+        "implementation_v09"
+      ]
+    },
+    {
+      "check_id": "formal_objects_and_modes",
+      "requirement_refs": [
+        "objects_and_modes"
+      ],
+      "predicate_id": "object.inventory",
+      "predicate_version": "1.0",
+      "subjects": [
+        "base_support",
+        "free_layers",
+        "loading_body"
+      ],
+      "stage": "formal",
+      "phase_ref": "formal",
+      "parameters": {},
+      "evidence_requirements": [
+        "object_state"
+      ],
+      "mandatory": true,
+      "dependencies": [
+        "loaded_objects_and_modes"
+      ],
+      "source_refs": [
+        "author_msc_baseline_20260919",
+        "implementation_v09"
+      ]
+    },
+    {
+      "check_id": "formal_whole_base_constraints",
+      "requirement_refs": [
+        "fixed_base_and_support_extent"
+      ],
+      "predicate_id": "boundary.component_selection",
+      "predicate_version": "1.0",
+      "subjects": [
+        "base_support"
+      ],
+      "stage": "formal",
+      "phase_ref": "formal",
+      "parameters": {
+        "selection": "all",
+        "constraint_type": "dirichlet"
+      },
+      "evidence_requirements": [
+        "constraint",
+        "vertex_positions"
+      ],
+      "mandatory": true,
+      "dependencies": [
+        "formal_objects_and_modes"
+      ],
+      "source_refs": [
+        "author_msc_baseline_20260919",
+        "implementation_v09"
+      ]
+    },
+    {
+      "check_id": "formal_free_components_unpinned",
+      "requirement_refs": [
+        "free_component_constraints"
+      ],
+      "predicate_id": "boundary.component_selection",
+      "predicate_version": "1.0",
+      "subjects": [
+        "free_layers",
+        "loading_body"
+      ],
+      "stage": "formal",
+      "phase_ref": "formal",
+      "parameters": {
+        "selection": "none",
+        "constraint_type": "dirichlet"
+      },
+      "evidence_requirements": [
+        "constraint",
+        "vertex_positions"
+      ],
+      "mandatory": true,
+      "dependencies": [
+        "formal_objects_and_modes"
+      ],
+      "source_refs": [
+        "author_msc_baseline_20260919",
+        "implementation_v09"
+      ]
+    },
+    {
+      "check_id": "formal_whole_base_stationary",
+      "requirement_refs": [
+        "fixed_base_and_support_extent"
+      ],
+      "predicate_id": "boundary.component_stationary",
+      "predicate_version": "1.0",
+      "subjects": [
+        "base_support"
+      ],
+      "stage": "formal",
+      "phase_ref": "formal",
+      "parameters": {
+        "tolerance": {
+          "parameter_ref": "base_drift_tolerance"
+        },
+        "unit": "m"
+      },
+      "evidence_requirements": [
+        "vertex_positions"
+      ],
+      "mandatory": true,
+      "dependencies": [
+        "formal_objects_and_modes"
+      ],
+      "source_refs": [
+        "author_msc_baseline_20260919",
+        "implementation_v09"
+      ]
+    },
+    {
+      "check_id": "probe_ball_downward_excursion",
+      "requirement_refs": [
+        "downward_gravity_loading"
+      ],
+      "predicate_id": "motion.displacement",
+      "predicate_version": "1.0",
+      "subjects": [
+        "loading_body"
+      ],
+      "stage": "probe",
+      "phase_ref": "probe",
+      "parameters": {
+        "axis": {
+          "parameter_ref": "alignment_up_axis"
+        },
+        "sign": -1,
+        "minimum": {
+          "parameter_ref": "probe_downward_minimum"
+        },
+        "maximum": {
+          "parameter_ref": "probe_downward_maximum"
+        },
+        "unit": "m",
+        "reduction": "excursion",
+        "center_definition": {
+          "parameter_ref": "motion_center_definition"
+        }
+      },
+      "evidence_requirements": [
+        "position"
+      ],
+      "mandatory": true,
+      "dependencies": [
+        "probe_objects_and_modes"
+      ],
+      "source_refs": [
+        "author_msc_baseline_20260919",
+        "implementation_v09"
+      ]
+    },
+    {
+      "check_id": "formal_position_window_complete",
+      "requirement_refs": [
+        "formal_observation_window"
+      ],
+      "predicate_id": "evidence.coverage",
+      "predicate_version": "1.0",
+      "subjects": [
+        "base_support",
+        "free_layers",
+        "loading_body"
+      ],
+      "stage": "formal",
+      "phase_ref": "formal",
+      "parameters": {
+        "kind": "position"
+      },
+      "evidence_requirements": [
+        "position"
+      ],
+      "mandatory": true,
+      "dependencies": [
+        "formal_objects_and_modes"
+      ],
+      "source_refs": [
+        "author_msc_baseline_20260919",
+        "implementation_v09"
+      ]
+    },
+    {
+      "check_id": "formal_ball_top_contact",
+      "requirement_refs": [
+        "target_pair_interaction"
+      ],
+      "predicate_id": "interaction.contact_occurrence",
+      "predicate_version": "1.1",
+      "subjects": [
+        "loading_body",
+        "free_layers"
+      ],
+      "stage": "formal",
+      "phase_ref": "formal_contact",
+      "parameters": {
+        "metric": {
+          "parameter_ref": "contact_metric"
+        },
+        "threshold": {
+          "parameter_ref": "contact_threshold"
+        },
+        "scope": "sampled",
+        "pairs": [
+          [
+            {
+              "role": "loading_body",
+              "index": 0
+            },
+            {
+              "role": "free_layers",
+              "index": 4
+            }
+          ]
+        ]
+      },
+      "evidence_requirements": [
+        "contact"
+      ],
+      "mandatory": true,
+      "dependencies": [
+        "formal_objects_and_modes"
+      ],
+      "source_refs": [
+        "author_msc_baseline_20260919",
+        "implementation_v09"
+      ]
+    },
+    {
+      "check_id": "formal_interlayer_observation_complete",
+      "requirement_refs": ["interlayer_observation_completeness"],
+      "predicate_id": "evidence.pair_coverage",
+      "predicate_version": "1.0",
+      "subjects": ["base_support", "free_layers"],
+      "stage": "formal",
+      "phase_ref": "formal_contact",
+      "parameters": {
+        "metric": {"parameter_ref": "contact_metric"},
+        "pairs": [
+          [{"role": "base_support", "index": 0}, {"role": "free_layers", "index": 0}],
+          [{"role": "free_layers", "index": 0}, {"role": "free_layers", "index": 1}],
+          [{"role": "free_layers", "index": 1}, {"role": "free_layers", "index": 2}],
+          [{"role": "free_layers", "index": 2}, {"role": "free_layers", "index": 3}],
+          [{"role": "free_layers", "index": 3}, {"role": "free_layers", "index": 4}]
+        ]
+      },
+      "evidence_requirements": ["contact"],
+      "mandatory": true,
+      "dependencies": ["formal_objects_and_modes"],
+      "source_refs": ["author_msc_baseline_20260919", "implementation_v09"]
+    },
+    {
+      "check_id": "formal_interlayer_occurrence_diagnostics",
+      "requirement_refs": [
+        "interlayer_contact_diagnostics"
+      ],
+      "predicate_id": "interaction.contact_occurrence",
+      "predicate_version": "1.1",
+      "subjects": [
+        "base_support",
+        "free_layers"
+      ],
+      "stage": "formal",
+      "phase_ref": "formal_contact",
+      "parameters": {
+        "metric": {
+          "parameter_ref": "contact_metric"
+        },
+        "threshold": {
+          "parameter_ref": "contact_threshold"
+        },
+        "scope": "sampled",
+        "pairs": [
+          [
+            {
+              "role": "base_support",
+              "index": 0
+            },
+            {
+              "role": "free_layers",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "role": "free_layers",
+              "index": 0
+            },
+            {
+              "role": "free_layers",
+              "index": 1
+            }
+          ],
+          [
+            {
+              "role": "free_layers",
+              "index": 1
+            },
+            {
+              "role": "free_layers",
+              "index": 2
+            }
+          ],
+          [
+            {
+              "role": "free_layers",
+              "index": 2
+            },
+            {
+              "role": "free_layers",
+              "index": 3
+            }
+          ],
+          [
+            {
+              "role": "free_layers",
+              "index": 3
+            },
+            {
+              "role": "free_layers",
+              "index": 4
+            }
+          ]
+        ]
+      },
+      "evidence_requirements": [
+        "contact"
+      ],
+      "mandatory": false,
+      "dependencies": [
+        "formal_objects_and_modes"
+      ],
+      "source_refs": [
+        "author_msc_baseline_20260919",
+        "implementation_v09"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "msc_base_square21",
+      "path": "canonical/square21.obj",
+      "sha256": "27b2c182d6ae3a52f4e496d505db5afb8d9856f435bb5be68dcbb9fea233fc67",
+      "visibility": "construction",
+      "kind": "input_mesh",
+      "role_ref": "base_support",
+      "source_refs": [
+        "canonical_msc"
+      ],
+      "note": "Existing canonical base mesh, 441 asset-local vertices; a draft asset reference, not loaded-state or constraint evidence."
+    },
+    {
+      "asset_id": "msc_layer_square29",
+      "path": "canonical/square29.obj",
+      "sha256": "c71156bc349fc9b6a2c75425068d65bfc7d81e9797e2ce20f6c4ff74a4d278c8",
+      "visibility": "construction",
+      "kind": "input_mesh",
+      "role_ref": "free_layers",
+      "source_refs": [
+        "canonical_msc"
+      ],
+      "note": "Existing canonical layer mesh, reused by five instances; one asset file does not imply one semantic layer."
+    },
+    {
+      "asset_id": "msc_loading_sphere_volume",
+      "path": "canonical/sphere1K.vtk",
+      "sha256": "b04cdadc9a338f57dabdf31083ae231ee6901a50b3addff545c4e8e8a0edb4dc",
+      "visibility": "construction",
+      "kind": "input_mesh",
+      "role_ref": "loading_body",
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ],
+      "note": "Approved volume-sphere input baseline; file identity does not prove actual volume loading, runtime scale, mass or dynamics."
+    }
+  ],
+  "references": [],
+  "asset_gaps": [
+    "Approved input identities and representations still require actual loader/component binding, conversion provenance and runtime geometry verification. No target-solver correct driver is attached."
+  ],
+  "access": {
+    "cohort": "shared_task",
+    "construction_asset_ids": [
+      "msc_base_square21",
+      "msc_layer_square29",
+      "msc_loading_sphere_volume"
+    ]
+  },
+  "budgets": {
+    "max_repair_attempts": 3,
+    "max_solver_executions": null,
+    "max_solver_seconds": null,
+    "max_agent_calls": null,
+    "max_agent_seconds": null
+  },
+  "metrics": [
+    {
+      "metric_id": "probe_loading_body_tetrahedral_deformation",
+      "evaluator": "cloth-quality-v1",
+      "quantity": "tetrahedral_deformation",
+      "subjects": ["loading_body"],
+      "stage": "probe",
+      "phase_ref": "probe",
+      "mandatory": false,
+      "source_refs": ["tetrahedral_diagnostics_20260926"],
+      "note": "Exact orientation sign on normalized stored coordinates relative to observed phase-start topology; rounded volume magnitudes. Not continuous inversion, intersection or physical correctness certification."
+    },
+    {
+      "metric_id": "formal_loading_body_tetrahedral_deformation",
+      "evaluator": "cloth-quality-v1",
+      "quantity": "tetrahedral_deformation",
+      "subjects": ["loading_body"],
+      "stage": "formal",
+      "phase_ref": "formal",
+      "mandatory": false,
+      "source_refs": ["tetrahedral_diagnostics_20260926"]
+    },
+    {
+      "metric_id": "probe_material_vertex_motion",
+      "evaluator": "cloth-quality-v1",
+      "quantity": "temporal_motion",
+      "subjects": ["base_support", "free_layers", "loading_body"],
+      "stage": "probe",
+      "phase_ref": "probe",
+      "mandatory": false,
+      "source_refs": ["cloth_benchmark_diagnostics_20260926"],
+      "note": "Nonuniform-time motion diagnostic, not instability detection; gravity and contact acceleration are legitimate. Requires at least three complete source-identified frames."
+    },
+    {
+      "metric_id": "formal_material_vertex_motion",
+      "evaluator": "cloth-quality-v1",
+      "quantity": "temporal_motion",
+      "subjects": ["base_support", "free_layers", "loading_body"],
+      "stage": "formal",
+      "phase_ref": "formal",
+      "mandatory": false,
+      "source_refs": ["cloth_benchmark_diagnostics_20260926"]
+    },
+    {
+      "metric_id": "probe_cloth_edge_deformation",
+      "evaluator": "cloth-quality-v1",
+      "quantity": "edge_deformation",
+      "subjects": ["base_support", "free_layers"],
+      "stage": "probe",
+      "phase_ref": "probe",
+      "mandatory": false,
+      "source_refs": ["cloth_benchmark_diagnostics_20260926"],
+      "note": "Relative to actual phase-start geometry, not a claimed constitutive rest state; no volume-body strain or collision inference."
+    },
+    {
+      "metric_id": "formal_cloth_edge_deformation",
+      "evaluator": "cloth-quality-v1",
+      "quantity": "edge_deformation",
+      "subjects": ["base_support", "free_layers"],
+      "stage": "formal",
+      "phase_ref": "formal",
+      "mandatory": false,
+      "source_refs": ["cloth_benchmark_diagnostics_20260926"]
+    },
+    {
+      "metric_id": "solver_time",
+      "status": "defined_not_measured",
+      "quantity": "solver subprocess wall time including startup and solver-side export/IO",
+      "unit": "s",
+      "run_card_field": "solver_seconds",
+      "mandatory": false,
+      "source_refs": [
+        "implementation_v09",
+        "author_msc_baseline_20260919"
+      ],
+      "note": "Not pure numerical-kernel time; no runtime value is claimed by this definition."
+    },
+    {
+      "metric_id": "native_convergence",
+      "status": "definition_pending",
+      "mandatory": false,
+      "required_confirmation": "Audit each solver-specific residual definition/unit and missing-value semantics; do not compare unlike residuals as a common score.",
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ]
+    },
+    {
+      "metric_id": "pair_contact",
+      "status": "definition_pending",
+      "mandatory": false,
+      "required_confirmation": "Freeze the source-bound native contact metric, threshold and sample protocol; no force, penetration, continuous-contact or complete load-transfer claim.",
+      "pairs": [
+        [
+          {
+            "role": "loading_body",
+            "index": 0
+          },
+          {
+            "role": "free_layers",
+            "index": 4
+          }
+        ],
+        [
+          {
+            "role": "base_support",
+            "index": 0
+          },
+          {
+            "role": "free_layers",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "role": "free_layers",
+            "index": 0
+          },
+          {
+            "role": "free_layers",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "role": "free_layers",
+            "index": 1
+          },
+          {
+            "role": "free_layers",
+            "index": 2
+          }
+        ],
+        [
+          {
+            "role": "free_layers",
+            "index": 2
+          },
+          {
+            "role": "free_layers",
+            "index": 3
+          }
+        ],
+        [
+          {
+            "role": "free_layers",
+            "index": 3
+          },
+          {
+            "role": "free_layers",
+            "index": 4
+          }
+        ]
+      ],
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ]
+    },
+    {
+      "metric_id": "shape_and_response",
+      "status": "diagnostic_scope_only",
+      "mandatory": false,
+      "quantities": [
+        "cloth sag/wrinkles",
+        "sphere rebound",
+        "compression and indentation with separately defined reference events"
+      ],
+      "source_refs": [
+        "author_msc_baseline_20260919"
+      ],
+      "note": "No reference-image matching or post-hoc pass threshold. Extraction/measurement definitions remain work items."
+    }
+  ],
+  "parameter_constraints": [
+    {
+      "left": "layer_gap_minimum",
+      "right": "layer_spacing",
+      "operator": "le",
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ]
+    },
+    {
+      "left": "layer_spacing",
+      "right": "layer_gap_maximum",
+      "operator": "le",
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ]
+    },
+    {
+      "left": "probe_downward_minimum",
+      "right": "probe_downward_maximum",
+      "operator": "le",
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ]
+    },
+    {
+      "left": "probe_end_seconds",
+      "right": "formal_end_seconds",
+      "operator": "le",
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ]
+    },
+    {
+      "left": "contact_start_seconds",
+      "right": "formal_end_seconds",
+      "operator": "lt",
+      "source_refs": [
+        "canonical_msc",
+        "author_msc_baseline_20260919"
+      ]
+    }
+  ]
+}

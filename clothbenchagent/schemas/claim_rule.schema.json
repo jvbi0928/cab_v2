@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ClothBenchAgent ClaimRule v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "claim_rule_id",
+    "claim_rule_version",
+    "claim_type",
+    "required_all",
+    "required_any",
+    "contradictory_evidence",
+    "permitted_scope",
+    "missing_evidence_decision",
+    "support_status",
+    "paper_use_decision",
+    "safe_wording",
+    "human_review_required",
+    "reason"
+  ],
+  "properties": {
+    "claim_rule_id": {"type": "string", "minLength": 1},
+    "claim_rule_version": {"type": "string", "const": "2.0"},
+    "claim_type": {"type": "string", "pattern": "^C_"},
+    "required_all": {"type": "array", "items": {"type": "string", "pattern": "^E_"}, "uniqueItems": true},
+    "required_any": {"type": "array", "items": {"type": "string", "pattern": "^E_"}, "uniqueItems": true},
+    "contradictory_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["evidence_type", "statuses"],
+        "properties": {
+          "evidence_type": {"type": "string", "pattern": "^E_"},
+          "statuses": {
+            "type": "array",
+            "items": {"type": "string", "enum": ["PASS", "WARN", "FAIL", "BLOCK", "CONTRADICTORY"]},
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "permitted_scope": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["exact_combo", "case_level", "exact_case", "cross_case_framework_evidence"]},
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "missing_evidence_decision": {"type": "string", "enum": ["INSUFFICIENT_EVIDENCE", "REVIEW", "BLOCK"]},
+    "support_status": {"type": "string", "enum": ["ALLOW", "ALLOW_WITH_HUMAN_REVIEW", "ALLOW_WITH_LIMITED_WORDING"]},
+    "paper_use_decision": {"type": "string"},
+    "safe_wording": {"type": "string", "minLength": 1},
+    "human_review_required": {"type": "string", "enum": ["yes", "no"]},
+    "reason": {"type": "string", "minLength": 1}
+  }
+}

@@ -1,0 +1,10 @@
+asset_id,filename,role,format,benchmark_use,notes
+square_cloth_low,square21.obj,cloth_patch,obj,creep/sharp-edge/multilayer low tier,bundled canonical asset
+square_cloth_medium,square29.obj,cloth_patch,obj,creep/sharp-edge/multilayer medium tier,bundled canonical asset
+square_cloth_high,square41.obj,cloth_patch,obj,creep/sharp-edge high tier and base-scene high tier; gpu_contact_scalability Track C low tier,bundled canonical asset
+gpu_square41_canonical,square41.obj,gpu_cloth_patch,obj,gpu_contact_scalability Track C low tier,bundled Codim square mesh asset
+gpu_square57_canonical,square57.obj,gpu_cloth_patch,obj,gpu_contact_scalability Track C medium tier,bundled Codim square mesh asset
+gpu_square81_canonical,square81.obj,gpu_cloth_patch,obj,gpu_contact_scalability Track C high tier,bundled Codim square mesh asset
+clean_wedge,clean_wedge.obj,sharp_edge_obstacle,obj,sharp-edge drag,bundled canonical asset
+sphere_proxy,sphere1K.vtk,sphere_obstacle,vtk,multilayer sphere contact,bundled canonical asset
+sphere_proxy,sphere1K_0.3.obj,sphere_obstacle,obj,multilayer sphere contact OBJ-compatible candidate,bundled canonical asset

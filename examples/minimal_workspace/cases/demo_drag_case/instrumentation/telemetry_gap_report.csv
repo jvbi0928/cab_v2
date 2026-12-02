@@ -1,0 +1,6 @@
+telemetry_field,required,availability,gap,recommended_action,notes
+frame,yes,yes,no,already covered or declared,benchmark-facing telemetry field
+time,yes,yes,no,already covered or declared,benchmark-facing telemetry field
+step_time_ms,yes,yes,no,already covered or declared,benchmark-facing telemetry field
+status_flag,yes,unavailable,yes,non-physical instrumentation or parser support required,benchmark-facing telemetry field
+geometry_proxy,yes,yes,no,already covered or declared,benchmark-facing telemetry field

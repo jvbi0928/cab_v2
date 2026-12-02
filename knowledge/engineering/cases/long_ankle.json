@@ -1,0 +1,139 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "case",
+  "title": "历史长袖上衣加脚踝直筒裤：80步动作及局部接缝告警",
+  "statement": "长袖上衣与脚踝直筒裤在原登记人体和动作下完成连续5秒静置及80步、3.2秒动作。原结果 ACCEPTED，初始化和动态门通过；这来自已有目录执行路径，不是自由编程新入口的证明。逐步动作接缝峰值约2.261毫米，20步超过2毫米目标线，但未超过当时3毫米动态上限。",
+  "modules": [
+    "seams_and_fit",
+    "motion_and_time"
+  ],
+  "tags": [
+    "长袖",
+    "直筒裤",
+    "脚踝",
+    "组合",
+    "历史",
+    "接缝",
+    "outfit"
+  ],
+  "conditions": "仅原人体、纸样、材料、加载、动作和检查策略下的工程结果；变体仍需检查版型、摆放、初始化与完整动作。",
+  "limitations": "没有重新生成轨迹或证明任意人体/款式；软接缝容差不是普适物理常数。旧模型选择已登记适配路径，不冒称自主推导驱动。",
+  "status": "observed",
+  "origin": {
+    "author": "unknown",
+    "description": "历史作者保留 unknown；本次由外部维护者读取结果、请求和逐步审计摘要提炼，不补认原作者。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "historical_catalog",
+      "path": "20261109_catalog_nl_v3/long_ankle/result.json",
+      "sha256": "a7c42f492adec7596e0ff29fa8fc78c800e71883264ce03752250b6fbb77bd61"
+    },
+    {
+      "dataset_id": "historical_catalog",
+      "path": "20261109_catalog_nl_v3/long_ankle/simulation/dynamics_audit.json",
+      "sha256": "d8c6d15c54e1e6509ccbb7f485639f9a723b0e41f15e08194813a105d6d4c8fe"
+    },
+    {
+      "dataset_id": "historical_catalog",
+      "path": "20261109_catalog_nl_v3/long_ankle/simulation/request.json",
+      "sha256": "9769d6f4ee62f8db3213a9d964d288a83522370cd4e67eb7bf5d761e6eee5ffc"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/catalog_nl_20261109.md",
+      "sha256": "b9d164be89fc550be7229bbd8792fc2b4be735b8210f851823e6c4a5e87b03ab"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "engineering_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": {
+    "raw_status": "ACCEPTED",
+    "initialization_gate_passed": true,
+    "dynamics_gate_passed": true,
+    "errors": [],
+    "source_schema": "legacy_or_unspecified",
+    "evidence_scope": "核对原结果、请求及逐步审计摘要；未重放原生轨迹，不把工程门通过提升为物理认证。"
+  },
+  "revision": {
+    "entry_id": "historical:1497a5818569093ddd287807928fc589390a5e83d926729e9c1bf20f8d4e4835",
+    "number": 2,
+    "supersedes": [
+      "09a842cd9bcebafc8b8c780e85c31a048784cb1534bfc32470d872826a43090c"
+    ],
+    "conflicts_with": [],
+    "editor": "external agent; reviewed historical source summaries"
+  },
+  "details": {
+    "observations": [
+      {
+        "name": "motion_steps",
+        "value": 80,
+        "unit": "steps",
+        "scope": "body_motion阶段",
+        "evidence_indices": [
+          1
+        ]
+      },
+      {
+        "name": "motion_duration",
+        "value": 3.2,
+        "unit": "s",
+        "scope": "动作积分时间；不是源姿态首尾跨度",
+        "evidence_indices": [
+          1
+        ]
+      },
+      {
+        "name": "accepted_static_duration",
+        "value": 5,
+        "unit": "s",
+        "scope": "获准的连续静置窗口",
+        "evidence_indices": [
+          1
+        ]
+      },
+      {
+        "name": "seam_max_motion",
+        "value": 0.0022605501610571564,
+        "unit": "m",
+        "scope": "max(samples[phase=body_motion].seam_max_m)",
+        "evidence_indices": [
+          1
+        ]
+      },
+      {
+        "name": "maximum_warning_gap",
+        "value": 0.0022605501610571564,
+        "unit": "m",
+        "scope": "告警子集的峰值，不能替代所有动作样本峰值",
+        "evidence_indices": [
+          1
+        ]
+      },
+      {
+        "name": "warning_steps",
+        "value": 20,
+        "unit": "steps",
+        "scope": "超过原策略目标线的动作样本",
+        "evidence_indices": [
+          1
+        ]
+      }
+    ],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

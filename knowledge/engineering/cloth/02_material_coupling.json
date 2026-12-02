@@ -1,0 +1,68 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "材料映射要看有效拉伸、弯曲、质量和接触量",
+  "statement": "按原生计算路径读回有效参数，不能只看名字或倍率。所引壳实现先将基准 E 乘膜倍率，再用弯曲倍率除以膜倍率；铰链基础项又含 E 与厚度三次方。因此膜倍率降低而原生弯曲乘数升高，可能保持弯曲而非变硬。密度与厚度共同决定面质量，接触距离不是物理布厚。材料名和示例点都不等于经过标定的材料或安全范围。",
+  "modules": [
+    "material_mapping",
+    "numerics",
+    "contact_friction"
+  ],
+  "tags": [
+    "材料",
+    "刚度",
+    "弯曲",
+    "拉伸",
+    "密度",
+    "厚度",
+    "material",
+    "bending"
+  ],
+  "conditions": "读当前求解器的参数消费者和启动覆盖；改一个物理因素可能需联动多个原始字段，并验证实际值。",
+  "limitations": "公式和倍率关系限定所引实现，不可跨求解器照搬。旧对照中卷角及平整外观不能单独诊断材料刚度。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "维护者从已保存的实验记录或组件源码提炼；不是本轮内部 Agent 自主发现，不是在线学习机制。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/material_selection_20261009.md",
+      "sha256": "bea63ac31e44af748970f19ba9fa5ce54114eac02d9dbfd0cdb6976292c9966b"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/cipc_initial_state_material_20261105.md",
+      "sha256": "9801d00180a3c13d3c85106224e96e1c307fb2eab60492bdcf7a295af7559f30"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "engineering_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "cloth.material_coupling",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external agent; source-reviewed engineering curation"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

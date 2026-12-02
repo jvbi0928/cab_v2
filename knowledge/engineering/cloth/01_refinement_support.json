@@ -1,0 +1,102 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "网格细化时保持实际尺寸和固定区域不变",
+  "statement": "先明确分辨率指小格数、节点数还是目标边长，再检查实际顶点、三角形和边尺度。细化对照保持布面尺寸、材料、初态、物理固定区域和观察时长；固定区域不能仍用相同顶点数量。历史一米布从 20 到 40 到 80 格，10 厘米方形固定块的节点数相应增加。更细的末帧更漂亮不等于已达到数值收敛，超时也不是网格质量失败。",
+  "modules": [
+    "mesh_discretization",
+    "assembly_constraints",
+    "numerics"
+  ],
+  "tags": [
+    "网格",
+    "分辨率",
+    "细化",
+    "边长",
+    "固定区域",
+    "refinement",
+    "mesh"
+  ],
+  "conditions": "先用 asset.inspect 检查离散尺度；对照中区分空间细化、时间步和资源预算，不能同时乱改。",
+  "limitations": "规则网格节点计数例子不适用于不规则三角网格。历史三档结果未证明收敛；仍在运动的末帧不能当静态解。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "维护者从已保存的实验记录或组件源码提炼；不是本轮内部 Agent 自主发现，不是在线学习机制。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/s03_resolution_20261009.md",
+      "sha256": "bb451d5ffa9de23e71294d5d029c765f8a895776d523a9486f9cc31a17535122"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "engineering_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "cloth.refinement_support",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external agent; source-reviewed engineering curation"
+  },
+  "details": {
+    "observations": [
+      {
+        "name": "subdivisions_per_side",
+        "value": [
+          20,
+          40,
+          80
+        ],
+        "unit": "cells",
+        "scope": "历史一米正方布三档",
+        "evidence_indices": [
+          0
+        ]
+      },
+      {
+        "name": "triangle_count",
+        "value": [
+          800,
+          3200,
+          12800
+        ],
+        "unit": "triangles",
+        "scope": "对应三档，每格两个三角面",
+        "evidence_indices": [
+          0
+        ]
+      },
+      {
+        "name": "fixed_patch_vertex_count",
+        "value": [
+          9,
+          25,
+          81
+        ],
+        "unit": "vertices",
+        "scope": "对应三档，同一10厘米方形闭合固定区域",
+        "evidence_indices": [
+          0
+        ]
+      }
+    ],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

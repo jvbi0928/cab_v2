@@ -1,0 +1,91 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "先分清工具、环境、映射和动力学错误，再选修复方向",
+  "statement": "以实际错误字段、进程回执和观测定位失败层次。引用格式或数量、路径命名空间、依赖环境、检查服务故障和求解器动力学问题不同。工具请求不合法应修请求，基础设施故障应保留已经完成的仿真；不能见到失败就改材料、重建求解器或重新积分。",
+  "modules": [
+    "runtime_environment",
+    "material_mapping",
+    "evidence_delivery"
+  ],
+  "tags": [
+    "接口",
+    "参数",
+    "环境",
+    "引用",
+    "错误",
+    "tool",
+    "contract",
+    "error",
+    "TOO_MANY_ITEMS",
+    "INVALID_TYPE",
+    "infrastructure",
+    "parameters"
+  ],
+  "conditions": "工具拒绝、进程退出或检查服务不可用时；已有有界错误和持久记录可供核对。",
+  "limitations": "知识只提供排查方向；误导性接口必须修框架，不能靠记住隐规则掩盖。权限和存储不足不能由模型擅自扩大权限或删除数据解决。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "外部维护者从已留存开发实验与复核记录提炼预防/排错规范；不是内部 Agent 在线学习，也不是未见场景成功率证明。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "output/tshirt_owner_handoff_20261119/findings.json",
+      "sha256": "c807c1a59c11531d9873eb0cc002f61bdfc22e3d5dff0ee405202eb51d2bff00"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/development/workspace_diagnostics_resume_20261116.md",
+      "sha256": "3da8913ce45d477a2a4c5cb797c52b8b2de982f50e4023ca0d24df070fd300c1"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/development/general_engineering_knowledge_20261111.md",
+      "sha256": "5166913c0e6a83ed81e40889c1b246d13a4325129d8fd457df41ba68ab7c1fe6"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "prevention_repair_20261119"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "repair.failure_layer",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external maintenance agent; explicit source and counterexample review"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [
+      {
+        "description": "预防：使用当前工具契约和专业摘要，先确认输入类型、字段与能力覆盖。",
+        "tool": "工具帮助、错误详情、只读能力说明。",
+        "parameters": [],
+        "preserved_conditions": "不将框架支持范围伪装为用户需求或求解器极限。",
+        "verification": "必要前置条件有证据，未知能力显式保留。"
+      },
+      {
+        "description": "修复：按具体错误修正最小相关部分，优先复用已有构建和仿真结果。",
+        "tool": "已有进程回执、失败摘要和检查服务恢复入口。",
+        "parameters": [],
+        "preserved_conditions": "不重复执行状态不明的作业，不改实验条件来修检查设施。",
+        "verification": "分别验证工具恢复与原任务结果，二者不互相冒充。"
+      }
+    ],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

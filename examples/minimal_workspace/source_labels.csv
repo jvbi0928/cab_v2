@@ -1,0 +1,3 @@
+source_label,artifact_label,artifact_type,purpose
+demo sharp-edge execution artifacts,demo_sharp_edge_execution_artifacts,directory,example execution telemetry package
+demo telemetry instrumentation outputs,demo_telemetry_instrumentation_outputs,directory,example instrumented outputs

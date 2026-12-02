@@ -1,0 +1,67 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "上衣与袖子：衣长、胸围、袖窿和袖长一起核对",
+  "statement": "修改长短袖时先检查袖窿、袖根接口、袖口与手腕间隙，再量实际袖长。引用组件中 shirt.length 乘 waist_line，shirt.width 乘 bust；前后衣片按背宽分配，不能各取胸围一半。袖长系数乘扣除开口长度后的臂长，还受偏移、最小长度及袖口组件影响。不要直接把袖长系数乘整条手臂作为最终长度。",
+  "modules": [
+    "seams_and_fit",
+    "assembly_constraints"
+  ],
+  "tags": [
+    "上衣",
+    "短袖",
+    "长袖",
+    "袖长",
+    "袖窿",
+    "胸围",
+    "shirt",
+    "sleeve"
+  ],
+  "conditions": "沿用同一组件接口和人体姿态时用于参数理解；生成后核对配对边方向、长度及活动部位间隙。",
+  "limitations": "这是源码耦合关系而非已验证安全区间；可生成长袖不证明任意姿态下都不会碰撞或开缝。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "维护者从已保存的实验记录或组件源码提炼；不是本轮内部 Agent 自主发现，不是在线学习机制。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "garment_generator_source",
+      "path": "assets/garment_programs/tee.py",
+      "sha256": "52eca81ae62ffbe1788a6f8460f74e1e21f4ad5c2892ce34029803787dbb5fdc"
+    },
+    {
+      "dataset_id": "garment_generator_source",
+      "path": "assets/garment_programs/sleeves.py",
+      "sha256": "ca57e8d1783c21b75d88ae8cffa5afb5a34259dafef1e994a61f13a222c233d0"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "engineering_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "pattern.top_sleeve_coupling",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external agent; source-reviewed engineering curation"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

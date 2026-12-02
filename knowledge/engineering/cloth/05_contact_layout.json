@@ -1,0 +1,68 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "多层布与障碍物：初态间距、接触参数和碰撞身份分开",
+  "statement": "先统一对象单位与坐标，核对层序、间距、障碍位置及谁是自由物体。scene.inspect_initial 的包围盒只帮助定位，不能证明表面没有穿插。需要表面检查或原生接触证据时，采用已有对应工具；若不可用要说明缺口。接触搜索距离、几何偏移和实体厚度是不同量，不能直接给所有层设同一个万能间隙。",
+  "modules": [
+    "contact_friction",
+    "geometry_coordinates",
+    "initialization"
+  ],
+  "tags": [
+    "接触",
+    "碰撞",
+    "层间",
+    "间距",
+    "障碍物",
+    "多层布",
+    "contact",
+    "clearance"
+  ],
+  "conditions": "原生读取范围支持当前对象及接触类型；所引多层布历史只能作为检查维度的来源，不能提供任意网格的安全距离。",
+  "limitations": "包围盒分离与表面关系需按具体对象解释；无表面相交也不证明闭体包含关系。不能为了过检关闭对象间碰撞。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "维护者从已保存的实验记录或组件源码提炼；不是本轮内部 Agent 自主发现，不是在线学习机制。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/cipc_initial_state_material_20261105.md",
+      "sha256": "9801d00180a3c13d3c85106224e96e1c307fb2eab60492bdcf7a295af7559f30"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/garment_library_20261108.md",
+      "sha256": "d75273757e5578d14754ff572415a8339aebce58b8aabc283721ceb7b86ac69e"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "engineering_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "cloth.contact_layout",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external agent; source-reviewed engineering curation"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ClothBenchAgent Claim Boundary Contract",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "agent_validates_physical_correctness",
+    "returncode_zero_is_execution_status_only",
+    "diagnostic_proxy_not_strict_penetration",
+    "timeout_not_method_failure",
+    "scalability_not_production_scale_proof",
+    "required_outputs"
+  ],
+  "properties": {
+    "agent_validates_physical_correctness": {"type": "boolean"},
+    "returncode_zero_is_execution_status_only": {"type": "boolean"},
+    "diagnostic_proxy_not_strict_penetration": {"type": "boolean"},
+    "timeout_not_method_failure": {"type": "boolean"},
+    "scalability_not_production_scale_proof": {"type": "boolean"},
+    "required_outputs": {"type": "array", "items": {"type": "string"}}
+  }
+}

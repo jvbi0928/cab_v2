@@ -1,0 +1,13 @@
+references:
+  - reference_id: cipc_creep_reference
+    solver: C-IPC
+    case_slug: creep_test
+    combo_id: case_level
+    backend: shell
+    enabled: false
+    command: "python run_reference.py --case creep_test --output reference_outputs/cipc_creep"
+    cwd: "."
+    timeout: 600
+    expected_trajectory: reference_outputs/cipc_creep/trajectory.csv
+    expected_telemetry: reference_outputs/cipc_creep/telemetry.csv
+    notes: "Disabled by default. Enable only when the reference solver environment is manually configured."

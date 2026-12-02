@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ClothBenchAgent Scene Contract",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "source",
+    "scene_spec_version",
+    "path",
+    "required_objects",
+    "required_actions",
+    "physical_parameters",
+    "boundary_conditions",
+    "contact_requirements",
+    "motion_requirements",
+    "invalid_scene_conditions"
+  ],
+  "properties": {
+    "source": {"type": "string"},
+    "scene_spec_version": {"type": "string"},
+    "path": {"type": "string"},
+    "required_objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["object_id", "semantic_role", "required", "acceptable_solver_equivalent"]
+      }
+    },
+    "required_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["action_id", "evidence_required", "blocking_if_missing"]
+      }
+    },
+    "physical_parameters": {"type": "object"},
+    "boundary_conditions": {},
+    "contact_requirements": {},
+    "motion_requirements": {},
+    "invalid_scene_conditions": {"type": "array"}
+  }
+}

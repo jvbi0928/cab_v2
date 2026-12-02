@@ -1,0 +1,72 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "接缝逻辑邻接与真实非邻接穿插分开判断",
+  "statement": "保留原始分片相交、接缝相关相交、显式已闭合端点的逻辑邻接、剩余非邻接相交和人体相交。仅依据实际接缝拓扑及冻结的闭合容差识别逻辑邻接；不能把所有接缝附近相交豁免，也不能把原始接缝相关计数非零直接判成穿插。对剩余交叉定位裁片和最早状态，核对分类覆盖后决定修复。",
+  "modules": [
+    "contact_friction",
+    "seams_and_fit"
+  ],
+  "tags": [
+    "服装",
+    "缝合",
+    "接缝",
+    "相交",
+    "穿插",
+    "邻接",
+    "intersection",
+    "seam"
+  ],
+  "conditions": "历史成功案例 279 个审计样本的人体与非邻接布片交叉均为零，但原始接缝相关计数可非零。需保留 raw、logical adjacency 和 nonadjacent 等不同字段。",
+  "limitations": "分数插值接缝不能未经验证当端点等价类；几何邻接容差与动态缝距上限独立。把动作上限从 2 mm 改为 3 mm 不允许同时放宽几何分类。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "外部维护者根据历史实验和实现记录整理；不是在线学习，也不是本轮内部 Agent 自主发现。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "historical_catalog",
+      "path": "20261109_catalog_nl_v3/short_ankle/simulation/dynamics_audit.json",
+      "sha256": "1f204a96c852873eee9073c4ef0e2e7b45d8b72f119dd8bb67d10581888ff2be"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/garment_fitting_20261108.md",
+      "sha256": "840bf73e99e12c005d8bf6ee08678acab23dc82de296951c1d64cd465d6fa041"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/outfit_ankle_and_seam_tolerance_20261109.md",
+      "sha256": "ddefd3ee4472a31f562db53894867bc5587f0b04418155a3e9c92c72b489d115"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "garment_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "garment.intersection_semantics",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external agent, reviewed historical garment evidence"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

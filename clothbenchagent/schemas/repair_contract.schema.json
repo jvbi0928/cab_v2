@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ClothBenchAgent Repair Contract",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "allowed_repair_operations",
+    "forbidden_repair_operations",
+    "max_repair_attempts"
+  ],
+  "properties": {
+    "allowed_repair_operations": {"type": "array", "items": {"type": "string"}},
+    "forbidden_repair_operations": {"type": "array", "items": {"type": "string"}},
+    "max_repair_attempts": {"type": "integer", "minimum": 0, "maximum": 3},
+    "allowed_file_patterns": {"type": "array", "items": {"type": "string"}},
+    "operation_file_patterns": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": {"type": "string"}
+      }
+    },
+    "protected_file_patterns": {"type": "array", "items": {"type": "string"}},
+    "protected_fields": {"type": "array", "items": {"type": "string"}},
+    "transform_bounds": {
+      "type": "object",
+      "properties": {
+        "translation_delta_max": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "minimum": 0}},
+        "rotation_delta_max_degrees": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "minimum": 0}},
+        "scale_ratio_min": {"type": "number", "exclusiveMinimum": 0},
+        "scale_ratio_max": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "required_same_verifier_rules": {"type": "boolean"},
+    "block_formal_execution_on_guard_failure": {"type": "boolean"}
+  }
+}

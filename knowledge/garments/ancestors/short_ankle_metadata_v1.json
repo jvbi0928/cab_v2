@@ -1,0 +1,64 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "case",
+  "title": "20261109_catalog_nl_v3/short_ankle",
+  "statement": "Recorded status: ACCEPTED. Initialization gate: True. Dynamics gate: True. Empty errors do not imply passing.",
+  "modules": [
+    "evidence_delivery"
+  ],
+  "tags": [
+    "historical_metadata"
+  ],
+  "conditions": "Historical run under its original assets, build and check policy; consult linked records before transfer.",
+  "limitations": "Not a universal parameter recommendation or proof of root cause. Author classification supplied by the importer.",
+  "status": "observed",
+  "origin": {
+    "author": "unknown",
+    "description": "Explicit historical import; original status and gates retained."
+  },
+  "evidence": [
+    {
+      "dataset_id": "historical_catalog",
+      "path": "20261109_catalog_nl_v3/short_ankle/result.json",
+      "sha256": "7389ffca422706142477fc827c440a53ea09003a374f21ada4aeea42acd22fad"
+    },
+    {
+      "dataset_id": "historical_catalog",
+      "path": "20261109_catalog_nl_v3/short_ankle/simulation/dynamics_audit.json",
+      "sha256": "1f204a96c852873eee9073c4ef0e2e7b45d8b72f119dd8bb67d10581888ff2be"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": {
+    "raw_status": "ACCEPTED",
+    "initialization_gate_passed": true,
+    "dynamics_gate_passed": true,
+    "errors": [],
+    "source_schema": "legacy_or_unspecified",
+    "evidence_scope": "Recorded results only; no full trajectory re-audit and no inferred causal explanation."
+  },
+  "revision": {
+    "entry_id": "historical:f9912f189aa9e524f20e6400d5e4185816755498dab36e697b85bd909ec12e54",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "owner historical inventory import"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

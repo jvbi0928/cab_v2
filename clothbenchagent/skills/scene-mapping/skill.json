@@ -1,0 +1,23 @@
+{
+  "schema_version": "scene-mapping-bundle-v1",
+  "name": "scene-mapping",
+  "version": "0.8.0",
+  "entrypoint": "SKILL.md",
+  "procedure_registry": "procedures.json",
+  "resources": [
+    "SKILL.md",
+    "procedures.json",
+    "agents/openai.yaml",
+    "references/common-checks.md",
+    "references/repository-discovery.md",
+    "references/material-selection.md",
+    "references/observations-and-handoff.md",
+    "references/diagnosis.md",
+    "references/provenance.md",
+    "references/framework-handoff.md",
+    "references/procedures/world-transform.md",
+    "references/procedures/constraint-selection.md",
+    "references/procedures/motion-binding.md",
+    "references/procedures/object-mode.md"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "graph_schema_version": "1.0",
+  "solver": {
+    "name": "Argus",
+    "repository_label": "solver_repo",
+    "repository_path_label": "solver_repo",
+    "inspection_status": "completed"
+  },
+  "case": {
+    "case_slug": "creep_test",
+    "contract_id": "example:argus:creep",
+    "task_contract": "contracts/task_contract.yaml"
+  },
+  "graph_status": "partial",
+  "created_by": "example_fixture",
+  "created_at": "2026-06-18T00:00:00Z",
+  "nodes": [
+    {
+      "node_id": "repo_argus",
+      "node_type": "SolverRepository",
+      "label": "Argus repository",
+      "status": "supported",
+      "source_basis": "readme_documented",
+      "evidence": [{"evidence_type": "readme", "location_label": "README.md", "detail": "Repository setup path.", "confidence": "high"}]
+    },
+    {
+      "node_id": "runner_argus",
+      "node_type": "Runner",
+      "label": "Argus cloth runner",
+      "status": "partially_supported",
+      "source_basis": "agent_inferred",
+      "evidence": [{"evidence_type": "agent_inspection", "location_label": "example fixture", "detail": "Minimal fixture runner node.", "confidence": "medium"}],
+      "limitation": "Full graph should cite native runner source."
+    },
+    {
+      "node_id": "cloth_argus",
+      "node_type": "ClothObject",
+      "label": "cloth_patch",
+      "status": "supported",
+      "source_basis": "code_supported_field",
+      "evidence": [{"evidence_type": "source_file", "location_label": "source label: Argus scene object setup", "detail": "Cloth mesh object support.", "confidence": "medium"}]
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "argus_repo_runner",
+      "source": "repo_argus",
+      "target": "runner_argus",
+      "edge_type": "REPOSITORY_HAS_RUNNER",
+      "status": "partially_supported",
+      "evidence": [{"evidence_type": "agent_inspection", "location_label": "example fixture", "detail": "Illustrative edge.", "confidence": "medium"}]
+    }
+  ],
+  "canonical_requirements": [],
+  "telemetry_requirements": [],
+  "adapter_field_requirements": [],
+  "graph_summary": {}
+}

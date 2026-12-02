@@ -1,0 +1,73 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "裙长与服装组合：连衣裙和独立上下装不是同一连接",
+  "statement": "先明确是连衣裙还是上衣加独立半裙。前者在腰部接口连接上下片，后者保留各自接缝且不得误加跨衣物缝合，仍检查衣物间碰撞。引用的两片裙组件按胯线高度加裙长系数乘腿长计算长度，并有最小长度截断；其他裙型公式不同。组合组件会连接上下接口，不能用它冒充独立套装。",
+  "modules": [
+    "seams_and_fit",
+    "assembly_constraints",
+    "contact_friction"
+  ],
+  "tags": [
+    "连衣裙",
+    "半裙",
+    "裙长",
+    "上下装",
+    "组合",
+    "腰部",
+    "skirt",
+    "outfit"
+  ],
+  "conditions": "确定衣物拓扑和连接意图后选择组件；检查真实纸样接口、裙摆高度、腰部松量和重叠区。",
+  "limitations": "能拼接纸样不代表动作可行；不是任意款式生成器。最小长度截断可能使输入变短但输出未继续变短。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "维护者从已保存的实验记录或组件源码提炼；不是本轮内部 Agent 自主发现，不是在线学习机制。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "garment_generator_source",
+      "path": "assets/garment_programs/skirt_paneled.py",
+      "sha256": "6839e3cb448f114dcb726addf553097fe2c88b26d47ef0c2ce892f0e7a62147c"
+    },
+    {
+      "dataset_id": "garment_generator_source",
+      "path": "assets/garment_programs/meta_garment.py",
+      "sha256": "aaa08457ba8473962041c9784a1d536a8435b610682876d560c03e9ea0a5b7f7"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/catalog_nl_20261109.md",
+      "sha256": "b9d164be89fc550be7229bbd8792fc2b4be735b8210f851823e6c4a5e87b03ab"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "engineering_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "pattern.skirt_assembly",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external agent; source-reviewed engineering curation"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

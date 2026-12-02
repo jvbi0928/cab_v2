@@ -1,0 +1,18 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "repository_fact",
+  "status": "observed",
+  "origin": {"author": "external_agent", "description": "维护者核查官方版本公开速度操作；只交付接口语义，不提供目标场景代码。"},
+  "evidence": [{"dataset_id": "verified_upstream_cipc_source", "path": "Python/Drivers/FEMDiscreteShellBase.py", "sha256": "e2dd683846530b1325f0fa82fe0f9950f80375701ffbd1dc60e44c2de18417c6"}],
+  "applicability": {"stages": ["PREPARING", "READY", "EVALUATING", "REPAIRING"], "source_groups": ["upstream_source_review_20261120", "relaxation_review_20261124"], "runtime_identity_digest": null, "binding_scope": "source_text_only"},
+  "case_record": null,
+  "revision": {"entry_id": "repository.cipc.upstream.velocity_control", "number": 1, "supersedes": [], "conflicts_with": [], "editor": "External maintainer; official source-bound native interface fact"},
+  "details": {"observations": [], "hypotheses": [], "actions": [], "dependencies": [{"kind": "source", "identity": "e2dd683846530b1325f0fa82fe0f9950f80375701ffbd1dc60e44c2de18417c6", "relevance": "Official FEMDiscreteShellBase velocity reset ordering and API"}]},
+  "guidance_channel": "engineering_reference",
+  "title": "官方CIPC初始化速度控制与观测顺序 / native velocity reset observation order",
+  "statement": "FEMDiscreteShellBase.advance_one_time_step末尾zeroVel分支调用MeshIO.Zero_Velocity(self.nodeAttr)。这说明官方公开接口存在初始化速度操作，不需要修改数值内核。但开启zeroVel会在返回前清掉完成步速度；本框架当前被动读回合同要求zeroVel=False。需要归零时先保留完成步，再在下一次积分前调用公开操作，核对实际速度变化以及位置、质量、材料不变。",
+  "modules": ["initialization", "numerics", "motion_and_time"],
+  "tags": ["repository", "CIPC", "upstream", "sewing", "initialization", "dissipation", "velocity", "reset", "消能", "初始化"],
+  "conditions": "只适用于绑定源码。具体控制循环、撤除时机和映射由内部Agent依据本次任务决定；初始化结束后不可继续清零。",
+  "limitations": "接口存在不等于某件衣服已验证成功。当前被动观察无法区分零速度上的无效清零与未调用；不能伪造非零动量消失的证据。该读回映射尚不覆盖任意阻尼控制及恢复，不能自行增加内核阻尼或使用历史修改版。"
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "运动停止后还要区分被动响应、正常稳定和数值停动",
+  "statement": "分别记录积分步、物理时间、动作源帧和输出采样。夹具或人体轨迹结束不代表布料物理时间结束；静止也不自动是错误。异常时先比较位置变化、速度/动能、固定目标、外力和原生停止判据，完整保留运行记录。历史原始驱动和资产在同一本地修改构建上也出现突停，只能排除生成模型的单一归因，不能证明官方算法或当前结果正确。",
+  "modules": [
+    "motion_and_time",
+    "numerics"
+  ],
+  "tags": [
+    "停动",
+    "静止",
+    "回弹",
+    "动作",
+    "帧数",
+    "动能",
+    "time",
+    "motion"
+  ],
+  "conditions": "按任务事件和物理时长设计检查；数值筛查是待复核信号。先读原生收敛字段的定义，更新量可能不是力残差。",
+  "limitations": "不统一截为40帧，不因动画不动直接判失败，也不能只因 converged=true 判物理平衡；基线构建身份必须可比。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "维护者从已保存的实验记录或组件源码提炼；不是本轮内部 Agent 自主发现，不是在线学习机制。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/development/workspace_diagnostics_resume_20261116.md",
+      "sha256": "3da8913ce45d477a2a4c5cb797c52b8b2de982f50e4023ca0d24df070fd300c1"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "engineering_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "cloth.motion_time",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external agent; source-reviewed engineering curation"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

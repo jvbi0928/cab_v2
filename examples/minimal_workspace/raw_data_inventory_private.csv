@@ -1,0 +1,3 @@
+case_name,source_label,path,file_type,role,traceability_note
+Demo Drag Case,demo sharp-edge execution artifacts,requires author verification,directory,example execution telemetry,private path intentionally omitted from public example
+Demo Drag Case,demo telemetry instrumentation outputs,requires author verification,directory,example instrumented outputs,private path intentionally omitted from public example

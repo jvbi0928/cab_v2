@@ -1,0 +1,86 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "构建前核对参数的实际语义、单位和覆盖顺序",
+  "statement": "写驱动前沿当前源码追踪参数定义、调用和消费者，区分物理量、离散系数、求解器控制、示例值和接口允许范围。确认启动参数与初始化是否覆盖选择值，再用已有读回或初态工具核对。相似示例应比较尺度、离散化、边界、载荷、接触和材料模型；有引用不等于参数适用。",
+  "modules": [
+    "material_mapping",
+    "mesh_discretization",
+    "numerics",
+    "assembly_constraints"
+  ],
+  "tags": [
+    "参数",
+    "映射",
+    "单位",
+    "覆盖",
+    "原生",
+    "parameter",
+    "material",
+    "units",
+    "configuration",
+    "override",
+    "constraints"
+  ],
+  "conditions": "用于新绑定、参数迁移或已有源码事实失效时；兼容的仓库事实可以复用，不要求每次全库重读。",
+  "limitations": "合法上下限不是推荐值，实例数值不是通用区间；该规范是维护经验，未测量本批新增规范对成功率的因果影响。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "外部维护者从已留存开发实验与复核记录提炼预防/排错规范；不是内部 Agent 在线学习，也不是未见场景成功率证明。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/development/general_engineering_knowledge_20261111.md",
+      "sha256": "5166913c0e6a83ed81e40889c1b246d13a4325129d8fd457df41ba68ab7c1fe6"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/development/repository_investigation_review_20261118.md",
+      "sha256": "87a664d583896aaad307a0a5c8882e2e1725fadc6a0b8267f288ea1e8e83b6de"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "prevention_repair_20261119"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "prevention.parameter_semantics",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external maintenance agent; explicit source and counterexample review"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [
+      {
+        "description": "预防：将本次关键参数与实际消费者、坐标约定和覆盖位置对应起来。",
+        "tool": "源码检索与已有参数读回工具；无特定求解器接口。",
+        "parameters": [],
+        "preserved_conditions": "保持用户给定物理条件、几何和检查政策。",
+        "verification": "核对实际生效值；只有文件配置没有读回时明确未验证。"
+      },
+      {
+        "description": "修复：先排除映射和覆盖错误，再对有依据的参数假设作有界对照。",
+        "tool": "已有参数/初态摘要，必要时最小诊断。",
+        "parameters": [],
+        "preserved_conditions": "保持不相关变量；时间步变化时不要缩短需要比较的物理时长。",
+        "verification": "确认修改实际生效，并复查受影响要求。"
+      }
+    ],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

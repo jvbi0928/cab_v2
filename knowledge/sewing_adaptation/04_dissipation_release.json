@@ -1,0 +1,18 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "status": "observed",
+  "origin": {"author": "external_agent", "description": "维护者于2026-11-24比较历史成功/失败、原生接口和服装生成实现后整理。不是自动学习或新的自主成功记录。"},
+  "evidence": [{"dataset_id": "framework_development_docs", "path": "docs/development/initialization_relaxation_evidence_20261124.md", "sha256": "ae5f26b681fc98dd5586a3a58f1e482812b39020e4280daf59eee5286e7d0ecd"}],
+  "applicability": {"stages": ["PREPARING", "READY", "EVALUATING", "REPAIRING"], "source_groups": ["historical_development", "garment_curated_20261118", "sewing_adaptation_20261124", "relaxation_review_20261124"], "runtime_identity_digest": null},
+  "case_record": null,
+  "revision": {"entry_id": "garment.adaptive_sewing", "number": 3, "supersedes": ["1c345ceddb1f0c237e189cdfc77b5a533af14d5d2c7960ca4b6b4544cb2836d6"], "conflicts_with": [], "editor": "External maintainer; separate initialization assistance from independent unassisted validation"},
+  "details": {"observations": [], "hypotheses": [], "actions": [], "dependencies": []},
+  "guidance_channel": "engineering_reference",
+  "title": "反馈缝合、消能与撤除干预 / garment feedback sewing initialization dissipation release",
+  "statement": "接缝闭合不等于运动消退。策划时明确有依据的自然衰减、原生初始化归零或阻尼；收拢和负载变化时就考虑消能，不只在缝完后等待。实际完成步先记录速度、位移、缝距和安全几何，再施加下一次干预。安静且开缝停滞时才在声明范围内加力；撤除额外干预后检验自由响应，再加负载。完整负载下撤除人工控制并达到安全安静端点，之后只使用任务原有连续静置窗口，再执行动作。Closed seams are not settled dynamics; observe before reset, release assistance, verify the existing static window.",
+  "modules": ["initialization", "seams_and_fit", "numerics", "motion_and_time"],
+  "tags": ["garment", "feedback", "initialization", "seams", "stitches", "gravity", "loading", "dissipation", "relaxation", "velocity", "reset", "服装", "缝合", "初始化", "消能", "稳定"],
+  "conditions": "用当前源码绑定实际控制与读回。可选择assisted-seam-loading-v1辅助建议或自行编写有根据的控制器；参数全部显式，方法不调用原生库。声明与执行要分别验证。无残差时不可编造；保持目标物理阻尼，不能将其与临时阻尼一并删除。",
+  "limitations": "不复制旧成功案例的数值、人体或驱动。旧成功用了修改数值库，不能证明官方版已成功。高速度与接缝相交可能共存但不证明单一因果；初始化消能不保证治愈碰撞排除或拓扑缺陷。穿插历史、原验收阈值、修复次数和同状态延续要求都保留。"
+}

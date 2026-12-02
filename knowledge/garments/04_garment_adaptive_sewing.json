@@ -1,0 +1,73 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "渐进缝合根据观测调整而不是每步固定加力",
+  "statement": "固定人体、从合适初态开始；零重力收拢时读取清零前速度、位移、缝距、拉伸、几何和原生收敛。仍在移动且缝距下降时保持控制；静止但缝口仍开且连续停滞时再提高缝合强度。可按需使用 initialization_methods.make 的 progressive-seam-initialization-v1，显式提供当前参数及观测/控制绑定。闭合后先验证无速度清零窗口，再逐级施加真实重力。",
+  "modules": [
+    "initialization",
+    "seams_and_fit",
+    "numerics"
+  ],
+  "tags": [
+    "服装",
+    "缝合",
+    "渐进",
+    "停滞",
+    "刚度",
+    "初始化",
+    "ramp",
+    "seam"
+  ],
+  "conditions": "需要当前后端提供所需真实观测，不能用零值代替缺失指标。历史控制器可复用，缺接口需明确适配。历史成功短袖加裤装采用初始系数 1、上限 100；这是该构建的参考而非通用 SI 刚度。",
+  "limitations": "每步按固定表增加系数不等价于反馈控制。预先穿好的原生服装动作样例不能证明其参数适合新纸样收拢。不能由一次失败断定所有渐进策略无效。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "外部维护者根据历史实验和实现记录整理；不是在线学习，也不是本轮内部 Agent 自主发现。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/garment_initialization_20261108.md",
+      "sha256": "db1d66ab429ddf94d4b6920dca53c7113ab178f58493b844ad7f6c93d71c8302"
+    },
+    {
+      "dataset_id": "historical_catalog",
+      "path": "20261109_catalog_nl_v3/short_ankle/simulation/request.json",
+      "sha256": "af9c6cc832255455cfc3e73fae00f70cea7253ae66988eebd98bf7d01074d9fc"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/development/garment_experience_review_20261117.md",
+      "sha256": "2fbdcd1f0a2bc3092f7a50f47a354d69199d1563332eb7981789ffb05fd13614"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "garment_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "garment.adaptive_sewing",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external agent, reviewed historical garment evidence"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

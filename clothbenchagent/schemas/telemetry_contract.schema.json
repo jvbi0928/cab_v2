@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ClothBenchAgent Telemetry Contract",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "normalized_telemetry_required",
+    "missing_field_policy",
+    "not_applicable_policy",
+    "required_fields",
+    "optional_fields"
+  ],
+  "properties": {
+    "normalized_telemetry_required": {"type": "boolean"},
+    "missing_field_policy": {"type": "string", "enum": ["write_unavailable"]},
+    "not_applicable_policy": {"type": "string", "enum": ["write_not_applicable"]},
+    "required_fields": {"type": "array", "items": {"type": "string"}},
+    "optional_fields": {"type": "array", "items": {"type": "string"}}
+  }
+}

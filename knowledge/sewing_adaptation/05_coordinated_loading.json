@@ -1,0 +1,18 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "status": "observed",
+  "origin": {"author": "external_agent", "description": "维护者于2026-12-01根据主动停止试验的原始记录及控制源码修订。是人工维护的方法建议，不是在线学习或新物理成功。"},
+  "evidence": [{"dataset_id": "framework_development_docs", "path": "docs/development/coordinated_initialization_evidence_20261201.md", "sha256": "9f79cb74cb3f380da0814865cd752d8b390b52bffe076e8dc820c457d5f58e08"}],
+  "applicability": {"stages": ["PREPARING", "READY", "EVALUATING", "REPAIRING"], "source_groups": ["historical_development", "garment_curated_20261118", "sewing_adaptation_20261124", "relaxation_review_20261124", "coordination_review_20261201"], "runtime_identity_digest": null},
+  "case_record": null,
+  "revision": {"entry_id": "garment.adaptive_sewing", "number": 4, "supersedes": ["e158145cfb4a4a5aed341a045de6f977dd55c806ab2eddcf6b3473e63cd00768"], "conflicts_with": [], "editor": "External maintainer; coordinate load restoration, observed withdrawal and unchanged final acceptance"},
+  "details": {"observations": [], "hypotheses": [], "actions": [], "dependencies": []},
+  "guidance_channel": "engineering_reference",
+  "title": "初始化加载、消能与撤除统一协调 / garment feedback sewing initialization load restoration release",
+  "statement": "接缝闭合、恢复目标负载、撤除辅助后稳定是不同条件。用当前原生接口做有界辅助；完成态先保留再干预。安全加载范围与最终安静验收分开：在辅助仍可用时逐步恢复目标负载，在完整负载下观察响应再撤除；不要无条件先撤辅助、等待最终静止后才加第一级重力。撤除后反弹可在原初始化额度内有限次恢复辅助，不重置预算。只有实际无干预、完整负载、安全闭缝且安静的端点才能进入原有连续静置窗口和动作。分别报告开缝停滞、负载未恢复、闭缝但不安静。Restore load while bounded assistance remains available; observed release is not a fixed waiting deadline.",
+  "modules": ["initialization", "seams_and_fit", "numerics", "motion_and_time"],
+  "tags": ["garment", "feedback", "initialization", "seams", "stitches", "gravity", "loading", "dissipation", "relaxation", "velocity", "reset", "服装", "缝合", "初始化", "消能", "稳定"],
+  "conditions": "先调查原生控制和读回。可选coordinated-seam-loading-v2或自行编写有依据的控制器；数值全部显式。initialization-relaxation-plan-v2把撤除步视为上限，允许真实提前撤除；v1保留原固定步语义。旧适配器若仍采用旧策略，必须走内部Agent适配修订，不可只换声明、参数或假称已采纳。",
+  "limitations": "原记录只证明等待路径及已测状态，不证明250步一定失败，也不证明新策略已成功。没有总能量证据，不能把反弹当数值发散。方法不带衣型、人体或求解器数值默认；不改官方内核、原验收阈值、原修复次数和同状态延续要求。辅助不能保证治愈版型、碰撞排除或拓扑缺陷。"
+}

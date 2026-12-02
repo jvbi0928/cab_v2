@@ -1,0 +1,75 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "2026-11-24 维护者复核历史记录与当前源码后整理；不是在线学习或内部 Agent 新发现。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/repository_adaptation_methods.md",
+      "sha256": "529919a107a26c55071600db59a308691e27e01f91ad6e483a8eba8cf6671e60"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/garment_initialization_20261108.md",
+      "sha256": "db1d66ab429ddf94d4b6920dca53c7113ab178f58493b844ad7f6c93d71c8302"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "garment_curated_20261118",
+      "sewing_adaptation_20261124"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "garment.adaptive_sewing",
+    "number": 2,
+    "supersedes": [
+      "cc77102074c7f6b9d3f6bf1b5d30ca5560e3180f560317cd61d8781715507ca3"
+    ],
+    "conflicts_with": [],
+    "editor": "External maintainer; method versus build-bound behavior explicitly separated"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference",
+  "title": "反馈式服装初始化 / garment feedback sewing initialization",
+  "statement": "闭合过程中先保持控制，观察真实缝距、清零前速度、位移及安全几何；仍在运动且缝口缩小时不机械加力。安静且缝口持续停滞才在明确范围内提高缝合强度；无速度清零的闭合稳定窗口后再逐级加载重力。新负载使接缝重开时重新验证，不清除历史穿插。Hold progressing seams; tighten quiet stalled open seams; verify no-reset closure before incremental gravity.",
+  "modules": [
+    "initialization",
+    "seams_and_fit",
+    "numerics"
+  ],
+  "tags": [
+    "garment",
+    "feedback",
+    "initialization",
+    "seams",
+    "stitches",
+    "gravity",
+    "closure",
+    "loading",
+    "服装",
+    "缝合",
+    "初始化",
+    "反馈"
+  ],
+  "conditions": "需当前版本实际观测和控制绑定。历史修改版参数不是官方版默认。可使用只给控制建议的 observed-seam-loading-v1，或由 Agent 编写控制器；参数全部显式选择。旧 progressive-seam-initialization-v1 仍要求真实原生 residual/tolerance，缺失时不可编造。",
+  "limitations": "反馈策略不保证任意版型、人体或缝合路径可行，也不是原生收敛证明。不改变官方内核、验收阈值或候选预算。候选适配器无法表达反馈时须明确返回适配阶段；不能在冻结后暗改驱动。"
+}

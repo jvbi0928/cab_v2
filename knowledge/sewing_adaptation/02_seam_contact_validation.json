@@ -1,0 +1,72 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "2026-11-24 维护者复核历史记录与当前源码后整理；不是在线学习或内部 Agent 新发现。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/repository_adaptation_methods.md",
+      "sha256": "529919a107a26c55071600db59a308691e27e01f91ad6e483a8eba8cf6671e60"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/sewn_hood_rumba80_20261108.md",
+      "sha256": "56ce421367a05c56a2157f8bc669fc615e9d1ac72803d5083f5ab69a208a96b6"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "sewing_adaptation_20261124"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "garment.seam_contact_validation",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "External maintainer; method versus build-bound behavior explicitly separated"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference",
+  "title": "接缝映射和真实接触须分层验证 / weighted seam contact validation",
+  "statement": "调查加权接缝时，同时追踪能量、导数、接缝拓扑和碰撞排除。分别测试精确端点 t=0、t=1 和内部权重；零权重端点可能仍影响碰撞。无接触的接口探针只证明其 API/状态范围，不能证明真实缝合接触能力。代表性检查应有接缝附近接触、非接缝接触和可区分的反例。Use endpoint and interior weighted stitches, active contact and independent geometry, not only API readback.",
+  "modules": [
+    "seams_and_fit",
+    "contact_friction",
+    "assembly_constraints",
+    "evidence_delivery"
+  ],
+  "tags": [
+    "weighted",
+    "seam",
+    "stitches",
+    "endpoint",
+    "collision",
+    "contact",
+    "probe",
+    "validation",
+    "服装",
+    "接缝",
+    "碰撞",
+    "端点"
+  ],
+  "conditions": "绑定当前源码/二进制。可调用 seam_semantics.audit 对实际排除对做诊断；输入须来自源码或真实观测。历史修改版接缝排除修正不能当成官方版能力。",
+  "limitations": "额外排除只是风险线索，不证明每件衣服都失败，更不证明本次唯一原因。不得静默焊点、重复端点、修改内核或豁免所有接缝相关相交。能量相同也不意味着拓扑和碰撞等价；没有代表性运行就明确未验收。"
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "裤长到脚踝：裤腰高度、裆部与裤脚一起测量",
+  "statement": "将到脚踝解释为人体标志点附近的几何目标，不直接套历史裤长系数。引用组件按派生腿长缩放裤长，裤脚收口组件另占长度；rise 改变腰胯截面，width 也参与裆部延展，并非单纯腰围倍数。生成后核对裤脚、裆部、双腿通道、腰部和动作首帧。历史将裤长系数从 0.90 改到 0.68 只是同一人体的开发调整，不是通用答案。",
+  "modules": [
+    "seams_and_fit",
+    "geometry_coordinates"
+  ],
+  "tags": [
+    "裤长",
+    "脚踝",
+    "裤脚",
+    "直筒裤",
+    "裆部",
+    "裤腰",
+    "pants",
+    "hem"
+  ],
+  "conditions": "人体标志点在同一坐标中，明确脚踝是实测还是估计；先读当前生成器的长度与 rise 定义。",
+  "limitations": "不同人体、裤腰位置、裤脚组件会改变实际长度。名义纸样缩短量不等于仿真后裤脚位移。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "维护者从已保存的实验记录或组件源码提炼；不是本轮内部 Agent 自主发现，不是在线学习机制。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "garment_generator_source",
+      "path": "assets/garment_programs/pants.py",
+      "sha256": "346716a9c670970d77c7a3b02864296c34d3407f36b1f8168142186cc6983aa7"
+    },
+    {
+      "dataset_id": "garment_generator_source",
+      "path": "assets/garment_programs/base_classes.py",
+      "sha256": "7d1ea14e836ebf6249a6975c5d8c19afbaed4972d85d8321f486551bf0b5c305"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/outfit_ankle_and_seam_tolerance_20261109.md",
+      "sha256": "ddefd3ee4472a31f562db53894867bc5587f0b04418155a3e9c92c72b489d115"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "engineering_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "pattern.pants_hem_rise",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external agent; source-reviewed engineering curation"
+  },
+  "details": {
+    "observations": [
+      {
+        "name": "historical_length_ratio_change",
+        "value": [
+          0.9,
+          0.68
+        ],
+        "unit": "dimensionless",
+        "scope": "同一历史人体的名义设计改动；不得设为默认范围",
+        "evidence_indices": [
+          2
+        ]
+      }
+    ],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

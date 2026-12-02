@@ -1,0 +1,15 @@
+flowchart LR
+    S[Solver repository / case-study execution artifacts]
+    T[Telemetry schema]
+    I[Instrumentation or parser generation]
+    N[Normalized telemetry]
+    A[Audit report]
+    P[Paper-safe tables and figure sources]
+    H[Human-reviewed manuscript claims]
+
+    S --> T
+    T --> I
+    I --> N
+    N --> A
+    A --> P
+    P --> H

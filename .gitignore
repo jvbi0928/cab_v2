@@ -1,0 +1,57 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.DS_Store
+.env
+.env.*
+!.env.example
+.netrc
+.git-credentials
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# Local test outputs
+demo_artifact_pack/
+tmp_artifact_pack/
+
+# Local run outputs and generated benchmark packages
+cab_runs/
+experiments/
+output/
+artifact_pack/
+run_full_package/
+run_synthesis_package/
+method_full_package/
+method_synthesis_package/
+benchmark_full_package/
+benchmark_synthesis_package/
+agentic_benchmark_artifacts*/
+*_pack.zip
+*.zip
+*.tar.gz
+
+# Machine-local agent state. The distributable scene-mapping skill lives under
+# clothbenchagent/skills/ and is tracked with the package.
+.agents/
+
+# Installed third-party body/motion data and machine-specific dependency paths.
+# Keep provenance locally; never upload these assets as framework source code.
+local_assets/
+config/local/
+
+# Native timing output and a retained historical machine-local runtime config.
+# These remain on the workstation; use config/garment_runtime.example.json
+# when configuring another installation.
+/timeCost.txt
+/docs/development_texts/sewn_garment_runtime_20261108.json
+
+# Downloaded pinned third-party references, not framework source or run outputs.
+/repository_references/

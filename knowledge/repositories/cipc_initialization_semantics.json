@@ -1,0 +1,18 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "repository_fact",
+  "title": "当前 CIPC 驱动：初始化会构建参考形状、材料、质量与体力",
+  "statement": "已阅读版本的 FEMDiscreteShellBase.initialize(p_density,E,nu,thickness,caseI) 将当前 X 复制到 X0，保存 shell_density/shell_E/shell_nu/shell_thickness，再把 self.dt、gravity 和几何传给 Initialize_Shell_Hinge_EIPC，输出质量、体力和材料结构。caseI 非零会先把 gravity 清零。initialize_OIPC(thickness,offset,stiffMult) 更新 dHat2、kappa，设 elasticIPC=False，并令 self.thickness=offset。后一个 thickness 字段不能直接当作壳材料厚度。",
+  "modules": ["initialization", "material_mapping", "contact_friction"],
+  "tags": ["repository", "CIPC", "initialize", "initialize_OIPC", "gravity", "mass", "初始化", "材料", "接触"],
+  "conditions": "仅当授权源码包含所列确切文件身份；来源为该 Python 驱动 261–281、310–314 行的源码阅读。先确认本次构建与实际执行入口，初始化前确定需要参与构建的输入；不能只根据后来读到的 Python 属性认定有效状态。",
+  "limitations": "源码事实，不是原生运行或物理正确性证明；不能假设别的版本或求解器有相同生命周期。不提供场景驱动、材料默认值或完整映射。C++ 实际消费和观测仍需核对。",
+  "status": "observed",
+  "origin": {"author": "external_agent", "description": "维护者于 2026-11-20 阅读已配置仓库源码所得；本地驱动含观测修改，不冒称未修改上游，也不是内部 Agent 自主发现。"},
+  "evidence": [{"dataset_id": "configured_cipc_source", "path": "Python/Drivers/FEMDiscreteShellBase.py", "sha256": "cb55d470a0b102c2b648d63a868ab1bf223b8def8dd14bcf6a69fccb6d8ae364"}],
+  "applicability": {"stages": ["PREPARING", "READY", "EVALUATING", "REPAIRING"], "source_groups": ["repository_source_review_20261120"], "runtime_identity_digest": null, "binding_scope": "source_text_only"},
+  "case_record": null,
+  "revision": {"entry_id": "repository.cipc.shell_initialization", "number": 1, "supersedes": [], "conflicts_with": [], "editor": "External maintainer; source-scoped, not runtime certification"},
+  "details": {"observations": [], "hypotheses": [], "actions": [], "dependencies": [{"kind": "source", "identity": "cb55d470a0b102c2b648d63a868ab1bf223b8def8dd14bcf6a69fccb6d8ae364", "relevance": "所述 Python 初始化和接触字段语义所在文件；任意改动使本条保守失效。"}]},
+  "guidance_channel": "engineering_reference"
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "结合阶段和真实控制解释异常，区分告警、违规和未知",
+  "statement": "将异常时刻与实际阶段、外力、约束变化和控制事件对齐。初始化允许的显式操作可能解释能量或速度突变，但只有同一转移的真实记录支持时才成立；不能从附近其他步的操作推断。未知残差或能量保持未知，正常落稳不机械判失败。",
+  "modules": [
+    "motion_and_time",
+    "initialization",
+    "evidence_delivery",
+    "numerics"
+  ],
+  "tags": [
+    "阶段",
+    "动能",
+    "静止",
+    "冻结",
+    "告警",
+    "kinetic",
+    "collapse",
+    "stationary",
+    "phase",
+    "flags",
+    "reset"
+  ],
+  "conditions": "动态筛查提示需要解释、不同阶段的检查要求不同、或原生观测覆盖不一致时。",
+  "limitations": "解释一个提示不等于全物理认证，也不能覆盖独立几何违规。不同求解器的残差和能量定义不自动可比。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "外部维护者从已留存开发实验与复核记录提炼预防/排错规范；不是内部 Agent 在线学习，也不是未见场景成功率证明。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/development/workspace_diagnostics_resume_20261116.md",
+      "sha256": "3da8913ce45d477a2a4c5cb797c52b8b2de982f50e4023ca0d24df070fd300c1"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "output/tshirt_owner_handoff_20261119/review.json",
+      "sha256": "339f1105c6ce715c3a090535cfb28f0cd90b5f78153d23d4603cdfd240dec7ef"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/development/garment_experience_review_20261117.md",
+      "sha256": "2fbdcd1f0a2bc3092f7a50f47a354d69199d1563332eb7981789ffb05fd13614"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "prevention_repair_20261119"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "repair.phase_observation",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external maintenance agent; explicit source and counterexample review"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [
+      {
+        "description": "预防：在驱动中保留实际阶段、时间、控制更新和原生观测来源。",
+        "tool": "已有状态日志和观测查询。",
+        "parameters": [],
+        "preserved_conditions": "初始化、稳定验证和用户动作时长分别记录。",
+        "verification": "确认可用指标、单位与覆盖范围；不可用指标不填零。"
+      },
+      {
+        "description": "修复：检查异常发生的具体转移，而不是只读首末帧或总体最大值。",
+        "tool": "查询该步及前后少量状态，必要时读取原生源码。",
+        "parameters": [],
+        "preserved_conditions": "不为消除告警改变检查阈值或用户物理任务。",
+        "verification": "将已证实原因、待验证解释、正常行为和仍未满足要求分别报告。"
+      }
+    ],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

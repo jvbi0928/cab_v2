@@ -1,0 +1,19 @@
+flowchart LR
+    H[Human protocol]
+    S[Simulation-Agent Interface]
+    R[Agent repository inspection]
+    I[Non-physical telemetry instrumentation]
+    E[Execution mode / artifact-construction mode]
+    N[Telemetry normalization]
+    A[Metric-safety and claim-boundary audit]
+    B[Benchmark-level artifacts]
+    V[Human verification]
+
+    H --> S
+    S --> R
+    R --> I
+    I --> E
+    E --> N
+    N --> A
+    A --> B
+    B --> V

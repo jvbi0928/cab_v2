@@ -1,0 +1,174 @@
+case_id: sharp_edge_drag
+case_name: Sharp-Edge Drag
+scene_spec_version: scene-spec-v0.4
+asset_library_version: asset-library-v0.3
+scene_family: sharp_edge_drag
+human_defined: yes
+benchmark_role: contact proxy and drag-response benchmark
+
+physical_parameters:
+  friction_coefficient: 0.4
+  time_step_seconds: solver_supported_value_or_author_confirmed
+  edge_sharpness: canonical_sharp_edge_proxy
+
+geometry:
+  cloth_patch: square_patch
+  obstacle: sharp_edge_or_wedge
+  resolution_tags:
+    primary: square29
+    sweep: [square21, square29, square41]
+  contact_axis_policy: solver-specific, but the cloth must start above the sharp obstacle with positive clearance
+  obstacle_orientation_policy: wedge or sharp-edge obstacle must expose the intended sharp ridge/contact edge to the cloth; inverted wedge/tip-down placement is invalid
+
+scene_role_contract:
+  cloth_patch:
+    required_count: 1
+    role: dynamic cloth sheet
+    initial_relation: above the sharp obstacle with small positive clearance
+    required_evidence:
+      - mesh or solver-native cloth object is present
+      - transformed bounding box or equivalent placement diagnostic is recorded
+      - projected cloth center overlaps the intended sharp-edge contact region
+  sharp_edge_obstacle:
+    required_count: 1
+    role: moving or solver-equivalent sharp contact body
+    initial_relation: below the cloth during hold/settle phase
+    required_evidence:
+      - clean wedge or solver-equivalent sharp-edge body is present
+      - contact ridge/tip orientation is checked after solver-specific axis mapping
+      - prescribed drag path is configured after the hold phase
+      - obstacle motion trace or equivalent diagnostic is exported
+  contact_and_friction:
+    required: yes
+    required_evidence:
+      - nonzero friction coefficient is bound to the cloth-obstacle pair or solver-equivalent pair
+      - collision/contact handling is enabled in solver-effective fields
+      - contact proxy is expected during the hold/settle or drag window, not necessarily at frame 0
+
+asset_requirements:
+  cloth_patch:
+    allowed_asset_ids:
+      - square_cloth_low
+      - square_cloth_medium
+      - square_cloth_high
+    default_resolution: medium
+    mapping_rule: select registered solver-specific square cloth asset for requested resolution
+  sharp_edge_obstacle:
+    allowed_asset_ids:
+      - clean_wedge
+    default_resolution: canonical
+    mapping_rule: select registered clean_wedge binding; if absent, report unavailable
+
+resolution_tiers:
+  low:
+    asset_id: square_cloth_low
+    canonical_reference: square21.obj
+  medium:
+    asset_id: square_cloth_medium
+    canonical_reference: square29.obj
+    intended_use: primary sharp-edge drag run
+  high:
+    asset_id: square_cloth_high
+    canonical_reference: square41.obj
+
+experiment_plan:
+  - combo_id: sharp_quick_low
+    role: quick
+    resolution: low
+    friction: 0.4
+    required: yes for workflow smoke test
+  - combo_id: sharp_primary_medium
+    role: primary
+    resolution: medium
+    friction: 0.4
+    required: yes
+  - combo_id: sharp_enhanced_high
+    role: enhanced
+    resolution: high
+    friction: 0.4
+    required: yes for formal run; record timeout or unavailable asset explicitly
+
+reference_settings:
+  purpose: parameter and asset mapping reference only; solver outputs must be produced in the active run
+  canonical_reference_pattern: hold-settle-then-drag cloth over sharp wedge/contact edge
+  canonical_asset_reference:
+    cloth_mesh_tiers: [square21.obj, square29.obj, square41.obj]
+    obstacle_mesh: clean_wedge.obj
+  reference_scene_fields:
+    cloth_scale: [3.4, 3.4, 3.4]
+    cloth_translate: [0.0, 1.2, 0.0]
+    wedge_scale: [1.0, 1.0, 1.0]
+    wedge_translate: [0.0, 0.95, 0.0]
+    friction_coefficient: 0.4
+    dt_seconds: 0.03
+    frame_dt_seconds: 0.03
+    reference_frame_count: 227
+    hold_before_frames: 40
+    drag_velocity: [0.12, 0.0, 0.0]
+    drag_distance: 0.6
+    add_floor: false
+    action_sequence:
+      - cloth starts above clean_wedge
+      - cloth falls/settles onto clean_wedge during hold phase
+      - clean_wedge then moves along the drag path and drags the contacting cloth
+      - contact evidence during the hold/settling phase or wedge-drag window is mandatory; initial clearance before contact is allowed
+  solver_mapping_rule: inspect the solver repository and record solver-specific material, friction, and runner mappings in the scene mapping report
+
+adapter_validity_requirements:
+  - Agent must infer solver up-axis, obstacle orientation convention, and prescribed-motion fields from repository examples or source loaders before setting transforms.
+  - The sharp obstacle must be oriented so the intended edge/ridge faces the cloth during the hold/settle phase.
+  - The hold phase and drag phase must be represented in solver-effective fields; a static wedge-only scene is not a valid sharp-edge drag mapping.
+  - When cloth resolution changes, only mesh/resolution may change; obstacle orientation, initial clearance, drag direction, drag distance, friction, and hold-before-drag policy must remain invariant.
+  - If a high-resolution row times out after a valid probe/action mapping, record it as execution-limited evidence rather than changing unrelated scene parameters.
+
+scene_validity_requirements:
+  static_preflight:
+    - cloth object present
+    - sharp-edge obstacle present
+    - obstacle contact edge/ridge orientation checked
+    - initial cloth-obstacle signed distance is positive and small
+    - projected cloth center overlaps the intended contact region
+    - friction, collision/contact, hold phase, and drag motion fields are configured
+  probe_execution:
+    - cloth settles toward the sharp obstacle during the hold window
+    - obstacle moves along the declared drag path after the hold window
+    - contact evidence appears during hold/settle or drag window
+    - no-contact, inverted obstacle, missing drag motion, or missed contact window blocks formal use
+
+boundary_conditions:
+  cloth_initial_state: small_clearance_above_clean_wedge
+  obstacle_motion: hold_then_prescribed_wedge_drag_path
+
+motion_protocol:
+  type: hold_then_wedge_drag
+  description: cloth starts above clean_wedge, settles onto it during the hold phase, then the wedge moves along the drag path and drags the cloth through sharp-edge contact
+  action_integrity_requirement: clean_wedge must be present; cloth may start separated above the wedge, but cloth-wedge contact must occur during the hold/settling phase or wedge-drag window; wedge motion must be configured after the hold phase; missing contact in that expected window is a blocking scene failure
+
+time_horizon:
+  default_frame_count: 300
+  analysis_window: requires solver mapping
+  final_horizon: default unless overridden by human CLI parameter
+
+required_telemetry:
+  - frame
+  - time
+  - step_time_ms
+  - status_flag
+  - drag_displacement
+  - normal_lift_proxy
+  - contact_proxy_count
+  - geometry_proxy
+
+claim_boundary:
+  - penetration-like quantities are vertex-sampled diagnostic proxies.
+  - proxy values must not be reported as strict geometric validity.
+  - resolution-cost summaries must not be reported as broad solver-performance conclusions.
+  - sharp-edge runs with no cloth-wedge contact in the expected hold/drag contact window are mapping failures, not valid sharp-edge drag results.
+
+agent_boundary:
+  may_map_to_solver_config: yes
+  may_select_registered_solver_asset: yes
+  may_generate_solver_scene_adapter: yes
+  may_change_physical_parameters: no
+  physical_parameter_change_requires_human_review: yes
+  if_required_asset_missing: record requires author decision

@@ -1,0 +1,996 @@
+{
+  "X20": {
+    "test_file": "tests/test_handoff_numeric_state.py",
+    "tests": ["test_X20_native_nonfinite_and_parser_failure_remain_distinct"],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "已登记原生数值编码的文件夹具：真实编码的 NaN/Inf 为数值 FAIL；坏字符串、未登记编码和转换溢出为 TOOL_ERROR；保留原文件哈希。不是 C-IPC 原生导出的完成声明。"
+  },
+  "T01": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T01_draft_and_missing_defaults"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "草案与关键参数缺失均阻止实例化"
+  },
+  "T02": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T02_T03_stable_registration_and_allowed_parameters"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "登记与合法参数实例化的实际调用"
+  },
+  "T03": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T02_T03_stable_registration_and_allowed_parameters"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "登记与合法参数实例化的实际调用"
+  },
+  "T04": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T04_override_domain",
+      "test_T04_nonoverridable"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "类型、非法覆盖与越界均有断言"
+  },
+  "T05": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T05_T06_coverage_and_predicate_gap"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "缺检查/版本不匹配保留缺口"
+  },
+  "T06": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T05_T06_coverage_and_predicate_gap"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "缺检查/版本不匹配保留缺口"
+  },
+  "T07": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T07_tampered_registration_and_instance",
+      "test_T07_asset_tamper_and_path_escape"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "原始定义、实例、实际资产身份检查"
+  },
+  "T08": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T08_units_and_legal_offset",
+      "test_T08_axis_covariance_and_wrong_axis"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "T09": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T09_missing_identity_and_T10_wrong_pair"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "身份缺失、错目标对不会授予通过"
+  },
+  "T10": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T09_missing_identity_and_T10_wrong_pair"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "身份缺失、错目标对不会授予通过"
+  },
+  "T11": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T11_T12_T13_event_window_and_sampling"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "完整缺事件与窗口/采样不足分开"
+  },
+  "T12": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T11_T12_T13_event_window_and_sampling"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "完整缺事件与窗口/采样不足分开"
+  },
+  "T13": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T11_T12_T13_event_window_and_sampling"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "完整缺事件与窗口/采样不足分开"
+  },
+  "T14": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T14_T15_T16_visual_conflicts"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "有证据的冲突、数值失败、视觉遮挡分开"
+  },
+  "T15": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T14_T15_T16_visual_conflicts"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "有证据的冲突、数值失败、视觉遮挡分开"
+  },
+  "T16": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T14_T15_T16_visual_conflicts"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "有证据的冲突、数值失败、视觉遮挡分开"
+  },
+  "T17": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T17_T18_skill_preconditions_and_all_failures_retained"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "没有适用程序不盲修，全部问题保留"
+  },
+  "T18": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T17_T18_skill_preconditions_and_all_failures_retained"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "没有适用程序不盲修，全部问题保留"
+  },
+  "T19": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T19_diagnostics_do_not_trigger_repairs",
+      "test_T19_real_subprocess_fixture_first_pass_no_repair"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "T20": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T20_three_noops_rejected_fourth_and_no_extra_execution",
+      "test_protected_patch_rejected_and_counted_without_solver"
+    ],
+    "closure": true,
+    "scope": "subprocess_fixture",
+    "note": "三次共享预算、拒绝/no-op、第四次不执行"
+  },
+  "T21": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T21_cross_combo_and_candidate_blocked",
+      "test_T21_changed_source_or_config_invalidates_permit"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "T22": {
+    "test_file": "tests/test_scene_package_extended.py",
+    "tests": [
+      "test_parser_reaudit_of_all_stages_uses_no_new_process"
+    ],
+    "closure": true,
+    "scope": "subprocess_fixture",
+    "note": "新重审计目录，零新 solver 进程"
+  },
+  "T23": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T23_target_fixed_but_new_regression_not_accepted"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "T24": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T24_late_failure_is_not_final_acceptance"
+    ],
+    "closure": true,
+    "scope": "subprocess_fixture",
+    "note": "probe 通过不代表 formal；合成进程，不是物理测评"
+  },
+  "T25": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T25_execution_budget_and_checkpoint_rejection"
+    ],
+    "closure": true,
+    "scope": "subprocess_fixture",
+    "note": "预算与不匹配检查点阻断；不声称原生接续已实现"
+  },
+  "T26": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T26_access_manifest_cannot_expose_private_reference"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "公共构建视图的访问边界测试；不是 OS 隔离证明"
+  },
+  "T28": {
+    "test_file": "tests/test_scene_package_extended.py",
+    "tests": [
+      "test_T28_new_package_and_repository_keep_predicate_semantics"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "T29": {
+    "test_file": "tests/test_scene_package_extended.py",
+    "tests": [
+      "test_T29_rigid_sequence_conversion_and_deformation_rejection"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "T30": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T30_T31_source_binding_preserves_modes"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "T31": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T30_T31_source_binding_preserves_modes"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "T32": {
+    "test_file": "tests/test_scene_package_extended.py",
+    "tests": [
+      "test_T32_staged_motion_is_not_automatically_physics_extension"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "T33": {
+    "test_file": "tests/test_scene_package_extended.py",
+    "tests": [
+      "test_T33_poor_solver_metric_not_automatic_mapping_patch"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "X01": {
+    "test_file": "tests/test_handoff_foundation.py",
+    "tests": [
+      "test_X01_actual_session_same_request_same_receipt"
+    ],
+    "closure": true,
+    "scope": "subprocess_fixture",
+    "note": "主会话幂等回执/预算已验证；新键 no-op 由 T20 验证"
+  },
+  "X02": {
+    "test_file": "tests/test_handoff_foundation.py",
+    "tests": [
+      "test_X01_X02_transactional_idempotency_and_concurrent_reservations",
+      "test_X02_real_competing_workers_count_stale_base_without_overwrite"
+    ],
+    "closure": true,
+    "scope": "multiprocess_fault_injection",
+    "note": "并发预算竞争与实际配置补丁竞争均执行"
+  },
+  "X03": {
+    "test_file": "tests/test_handoff_foundation.py",
+    "tests": [
+      "test_X03_process_crash_does_not_refund_or_keep_lock",
+      "test_X03_actual_session_resume_retains_budget_and_stage_cache",
+      "test_X03_partial_projection_is_recovered_without_refund"
+    ],
+    "closure": true,
+    "scope": "multiprocess_fault_injection",
+    "note": "真实进程退出、阶段恢复、半应用回滚；未确认运行中的原生进程仍保守阻断"
+  },
+  "X04": {
+    "test_file": "tests/test_scene_package_extended.py",
+    "tests": [
+      "test_parser_reaudit_of_all_stages_uses_no_new_process"
+    ],
+    "closure": true,
+    "scope": "subprocess_fixture",
+    "note": "原结果保留、独立重审计"
+  },
+  "X06": {
+    "test_file": "tests/test_scene_package_extended.py",
+    "tests": [
+      "test_harness_record_and_raw_output_tampering_block_permits"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "X07": {
+    "test_file": "tests/test_handoff_foundation.py",
+    "tests": [
+      "test_X07_semantic_identity_does_not_reorder_actions"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "新记录排除 audit 时间戳；旧 candidate 身份仍保留历史路径语义"
+  },
+  "X08": {
+    "test_file": "tests/test_handoff_foundation.py",
+    "tests": [
+      "test_X08_strict_interchange_rejects_ambiguity"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "新 strict reader/typed 入口已覆盖；旧版 scene 扩展字段兼容策略尚未统一"
+  },
+  "X09": {
+    "test_file": "tests/test_handoff_foundation.py",
+    "tests": [
+      "test_X09_frozen_value_restoration_requires_model_unit_and_consumer"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "guard 例外已验证；尚缺真实 loaded 值恢复的原生集成证据"
+  },
+  "X10": {
+    "test_file": "tests/test_check_optimization.py",
+    "tests": [
+      "test_occurrence_needs_a_witness_but_absence_needs_coverage",
+      "test_persistence_still_requires_full_window"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "exists 与全程覆盖分开"
+  },
+  "X11": {
+    "test_file": "tests/test_scene_package_extended.py",
+    "tests": [
+      "test_event_anchor_dependency_and_absence"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "父子依赖旧状态已验证；独立分轴反例仍需补足"
+  },
+  "X12": {
+    "test_file": "tests/test_handoff_geometry_time.py",
+    "tests": [
+      "test_X12_duration_not_frame_count_and_uncertainty"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "不等时采样、误差区间与插值缺失均有断言"
+  },
+  "X13": {
+    "test_file": "tests/test_scene_package_extended.py",
+    "tests": [
+      "test_old_inputs_without_new_probe_do_not_grant_new_protocol_gate"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "X14": {
+    "test_file": "tests/test_scene_package_extended.py",
+    "tests": [
+      "test_old_inputs_without_new_probe_do_not_grant_new_protocol_gate"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "X15": {
+    "test_file": "tests/test_handoff_geometry_time.py",
+    "tests": [
+      "test_X15_gmsh_explicit_node_ids_not_row_numbers"
+    ],
+    "closure": true,
+    "scope": "actual_format_fixture",
+    "note": "实际 Gmsh 文件非连续编号、倒置和高阶元素拒绝；自有受限 profile，不宣称 meshio"
+  },
+  "X16": {
+    "test_file": "tests/test_scene_production.py",
+    "tests": [
+      "test_real_blender_cloth_body_reread_and_replay",
+      "test_real_blender_annulus_and_multiturn_motion"
+    ],
+    "closure": false,
+    "scope": "real_blender",
+    "note": "实际开放布/带孔布已通过；体积源反例在单测，不冒称真实 tet 工具闭环"
+  },
+  "X22": {
+    "test_file": "tests/test_handoff_campaign.py",
+    "tests": [
+      "test_X22_family_split_and_controlled_pairs"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "谱系划分与配对控制变量验证"
+  },
+  "X23": {
+    "test_file": "tests/test_handoff_campaign.py",
+    "tests": [
+      "test_X23_masked_copy_and_symlink_cannot_enter_declared_access"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已核对声明文件/拷贝/软链接，尚非真实隔离/完整读取追踪"
+  },
+  "X24": {
+    "test_file": "tests/test_handoff_campaign.py",
+    "tests": [
+      "test_X24_X25_full_planned_denominator_and_missing_cost_not_zero"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "计划行、缺失和失败统计已接通；完整原生/model 成本采集仍待实现"
+  },
+  "X25": {
+    "test_file": "tests/test_handoff_campaign.py",
+    "tests": [
+      "test_X24_X25_full_planned_denominator_and_missing_cost_not_zero"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "计划行、缺失和失败统计已接通；完整原生/model 成本采集仍待实现"
+  },
+  "X27": {
+    "test_file": "tests/test_scene_production.py",
+    "tests": [
+      "test_independent_original_intent_detects_omissions_weakening_and_overstrict"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "独立作者 fixture 不是自然语言评审实际模型/人工实验"
+  },
+  "X28": {
+    "test_file": "tests/test_scene_package_extended.py",
+    "tests": [
+      "test_changed_checker_cannot_reuse_cached_pass"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "X29": {
+    "test_file": "tests/test_check_optimization.py",
+    "tests": [
+      "test_recovery_policy_is_validated_before_execution",
+      "test_recovery_count_budget_does_not_reset_between_stages",
+      "test_recovery_time_overrun_cannot_admit_a_passing_result"
+    ],
+    "closure": true,
+    "scope": "subprocess_fixture",
+    "note": "有限补采预算真实消费；缺预算、跨阶段和超时测试"
+  },
+  "GEN-T03": {
+    "test_file": "tests/test_scene_production.py",
+    "tests": [
+      "test_dual_outlets_cycles_and_free_playback_rejected"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "出口缺失、DAG 循环、非法体表示在制作前拒绝"
+  },
+  "GEN-T05": {
+    "test_file": "tests/test_scene_production.py",
+    "tests": [
+      "test_dual_outlets_cycles_and_free_playback_rejected"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "出口缺失、DAG 循环、非法体表示在制作前拒绝"
+  },
+  "GEN-T04": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T05_T06_coverage_and_predicate_gap"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "未注册谓词阻断冻结"
+  },
+  "GEN-T06": {
+    "test_file": "tests/test_scene_production.py",
+    "tests": [
+      "test_real_blender_cloth_body_reread_and_replay",
+      "test_real_blender_annulus_and_multiturn_motion"
+    ],
+    "closure": true,
+    "scope": "real_blender",
+    "note": "真实 Blender 布片/孔洞，导出回读和边界检查"
+  },
+  "GEN-T10": {
+    "test_file": "tests/test_handoff_geometry_time.py",
+    "tests": [
+      "test_X16_open_cloth_valid_but_not_closed_body"
+    ],
+    "closure": false,
+    "scope": "actual_format_fixture",
+    "note": "真实 OBJ 文件的表示反例；尚非完整体球制作反例"
+  },
+  "GEN-T11": {
+    "test_file": "tests/test_handoff_geometry_time.py",
+    "tests": [
+      "test_GEN_T11_region_requires_bijective_current_mesh_mapping"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "严格双射/摘要检查；实际 solver 预处理链待验证"
+  },
+  "GEN-T15": {
+    "test_file": "tests/test_scene_production.py",
+    "tests": [
+      "test_real_blender_annulus_and_multiturn_motion"
+    ],
+    "closure": false,
+    "scope": "real_blender",
+    "note": "真实序列产物保留多圈角度；尚需原生动作消费验证"
+  },
+  "GEN-T20": {
+    "test_file": "tests/test_handoff_foundation.py",
+    "tests": [
+      "test_path_and_size_rejection"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "路径/软链接/大小前置检查；完整生产故障注入待补"
+  },
+  "GEN-T22": {
+    "test_file": "tests/test_scene_production.py",
+    "tests": [
+      "test_real_blender_cloth_body_reread_and_replay"
+    ],
+    "closure": false,
+    "scope": "real_blender",
+    "note": "零纠偏，实际导出/登记/冻结；生产跨候选缓存与参数重物化尚待补"
+  },
+  "GEN-T27": {
+    "test_file": "tests/test_scene_production.py",
+    "tests": [
+      "test_real_blender_cloth_body_reread_and_replay"
+    ],
+    "closure": false,
+    "scope": "real_blender",
+    "note": "零纠偏，实际导出/登记/冻结；生产跨候选缓存与参数重物化尚待补"
+  },
+  "GEN-T29": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T07_tampered_registration_and_instance",
+      "test_T07_asset_tamper_and_path_escape"
+    ],
+    "closure": true,
+    "scope": "unit_fixture",
+    "note": "同版本记录和实际资产篡改阻断"
+  },
+  "GEN-T30": {
+    "test_file": "tests/test_scene_production.py",
+    "tests": [
+      "test_independent_original_intent_detects_omissions_weakening_and_overstrict"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已具备独立要求/检查比对，不等于实际自然语言审计完成"
+  },
+  "GEN-T31": {
+    "test_file": "tests/test_scene_production.py",
+    "tests": [
+      "test_independent_original_intent_detects_omissions_weakening_and_overstrict"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已具备独立要求/检查比对，不等于实际自然语言审计完成"
+  },
+  "GEN-T32": {
+    "test_file": "tests/test_handoff_foundation.py",
+    "tests": [
+      "test_state_axes_preserve_pending_and_known_failure"
+    ],
+    "closure": true,
+    "scope": "subprocess_fixture",
+    "note": "未到阶段不写动态 PASS"
+  },
+  "GEN-T33": {
+    "test_file": "tests/test_scene_production.py",
+    "tests": [
+      "test_real_initialized_garment_preserves_seams_and_material_coordinates"
+    ],
+    "closure": false,
+    "scope": "real_blender",
+    "note": "真实有来源的已初始化成衣、材料坐标/缝合保留；独立发布许可门禁待补"
+  },
+  "GEN-T35": {
+    "test_file": "tests/test_handoff_geometry_time.py",
+    "tests": [
+      "test_GEN_T36_npz_shapes_pickle_and_multiturn_path"
+    ],
+    "closure": true,
+    "scope": "actual_format_fixture",
+    "note": "对象数组、错误形状不安全载入被拒；测试旧名字 T36 不作为自动 ID 依据"
+  },
+  "NATIVE-T06": {
+    "test_file": "tests/test_handoff_geometry_time.py",
+    "tests": [
+      "test_effective_dofs_detect_missing_extra_and_wrong_target"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "NATIVE-T03": {
+    "test_file": "tests/test_handoff_geometry_time.py",
+    "tests": [
+      "test_effective_dofs_detect_missing_extra_and_wrong_target"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "M06": {
+    "test_file": "tests/test_handoff_geometry_time.py",
+    "tests": [
+      "test_effective_dofs_detect_missing_extra_and_wrong_target"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "M17": {
+    "test_file": "tests/test_handoff_geometry_time.py",
+    "tests": [
+      "test_effective_dofs_detect_missing_extra_and_wrong_target"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "NATIVE-T04": {
+    "test_file": "tests/test_scene_package_extended.py",
+    "tests": [
+      "test_T08_merged_mesh_semantic_components_not_file_count"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "M03": {
+    "test_file": "tests/test_scene_package_extended.py",
+    "tests": [
+      "test_T08_merged_mesh_semantic_components_not_file_count"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "NATIVE-T05": {
+    "test_file": "tests/test_native_observations.py",
+    "tests": [
+      "test_incomplete_native_state_cannot_become_inventory_evidence"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "M04": {
+    "test_file": "tests/test_native_observations.py",
+    "tests": [
+      "test_incomplete_native_state_cannot_become_inventory_evidence"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "NATIVE-T07": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T31_free_dynamics_cannot_be_animation"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "M05": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T31_free_dynamics_cannot_be_animation"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "NATIVE-T09": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_raw_json_csv_numbers_and_corrupt_data"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "M14": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_raw_json_csv_numbers_and_corrupt_data"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "NATIVE-T10": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T09_missing_identity_and_T10_wrong_pair"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "M11": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T09_missing_identity_and_T10_wrong_pair"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "NATIVE-T11": {
+    "test_file": "tests/test_check_optimization.py",
+    "tests": [
+      "test_occurrence_needs_a_witness_but_absence_needs_coverage"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "NATIVE-T12": {
+    "test_file": "tests/test_check_optimization.py",
+    "tests": [
+      "test_occurrence_needs_a_witness_but_absence_needs_coverage"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "M10": {
+    "test_file": "tests/test_check_optimization.py",
+    "tests": [
+      "test_occurrence_needs_a_witness_but_absence_needs_coverage"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "NATIVE-T13": {
+    "test_file": "tests/test_msc_baseline_20260919.py",
+    "tests": [
+      "test_complete_interlayer_absence_is_a_diagnostic_not_a_repair_trigger"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "M12": {
+    "test_file": "tests/test_msc_baseline_20260919.py",
+    "tests": [
+      "test_complete_interlayer_absence_is_a_diagnostic_not_a_repair_trigger"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "NATIVE-T14": {
+    "test_file": "tests/test_native_observations.py",
+    "tests": [
+      "test_native_parser_rederives_values_and_rejects_old_run"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "NATIVE-T15": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T21_changed_source_or_config_invalidates_permit"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "M15": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T21_changed_source_or_config_invalidates_permit"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "NATIVE-T16": {
+    "test_file": "tests/test_scene_package_extended.py",
+    "tests": [
+      "test_parser_reaudit_of_all_stages_uses_no_new_process"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "M16": {
+    "test_file": "tests/test_scene_package_extended.py",
+    "tests": [
+      "test_parser_reaudit_of_all_stages_uses_no_new_process"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "NATIVE-T17": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T23_target_fixed_but_new_regression_not_accepted"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "NATIVE-T18": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T20_three_noops_rejected_fourth_and_no_extra_execution"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "NATIVE-T19": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T20_three_noops_rejected_fourth_and_no_extra_execution"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "M18": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T20_three_noops_rejected_fourth_and_no_extra_execution"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "NATIVE-T20": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_protected_patch_rejected_and_counted_without_solver"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "NATIVE-T22": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T24_late_failure_is_not_final_acceptance"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "NATIVE-T23": {
+    "test_file": "tests/test_scene_package_extended.py",
+    "tests": [
+      "test_timeout_archived_as_execution_error_not_mapping_failure"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "M19": {
+    "test_file": "tests/test_scene_package_extended.py",
+    "tests": [
+      "test_timeout_archived_as_execution_error_not_mapping_failure"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "NATIVE-T24": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T21_cross_combo_and_candidate_blocked"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "M21": {
+    "test_file": "tests/test_scene_package_pipeline.py",
+    "tests": [
+      "test_T21_cross_combo_and_candidate_blocked"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "M07": {
+    "test_file": "tests/test_native_observations.py",
+    "tests": [
+      "test_component_stationary_tracks_every_vertex_not_only_center"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "M08": {
+    "test_file": "tests/test_native_observations.py",
+    "tests": [
+      "test_force_average_cannot_hide_nonuniform_nodal_forces"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "M09": {
+    "test_file": "tests/test_msc_baseline_20260919.py",
+    "tests": [
+      "test_contact_with_another_layer_is_not_relabelled_as_top"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  },
+  "M20": {
+    "test_file": "tests/test_msc_baseline_20260919.py",
+    "tests": [
+      "test_review_separates_selected_baseline_from_remaining_calibration"
+    ],
+    "closure": false,
+    "scope": "unit_fixture",
+    "note": "已验证所列范围；不能替代真实求解器/完整端到端验收"
+  }
+}

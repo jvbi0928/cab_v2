@@ -1,0 +1,172 @@
+case_id: creep_test
+case_name: Creep Test
+scene_spec_version: scene-spec-v0.4
+asset_library_version: asset-library-v0.3
+scene_family: inclined_plane_creep
+human_defined: yes
+benchmark_role: frictional creep and time-step sensitivity benchmark
+
+physical_parameters:
+  incline_angle_degrees: 20
+  friction_coefficients:
+    primary: [0.36, 0.38]
+    boundary_checks: [0.34, 0.40]
+  time_step_seconds:
+    primary: 0.016
+    boundary_check: 0.032
+  gravity: solver_default_or_author_confirmed
+
+geometry:
+  cloth_patch: solver_mapped_rectangular_patch
+  plane: inclined_plane
+  contact_axis_policy: solver-specific, but the cloth must be placed along the inclined-plane normal with a small positive clearance
+  support_coverage_policy: projected cloth footprint must lie inside the support footprint at frame 0
+
+scene_role_contract:
+  cloth_patch:
+    required_count: 1
+    role: dynamic cloth sheet
+    initial_relation: above inclined support with small positive normal clearance
+    required_evidence:
+      - mesh or solver-native cloth object is present
+      - transformed bounding box or equivalent placement diagnostic is recorded
+      - projected center lies inside support footprint
+  inclined_support:
+    required_count: 1
+    role: fixed inclined contact support
+    initial_relation: below the cloth along the support normal
+    required_evidence:
+      - support plane or solver-equivalent ramp is configured
+      - support inclination maps to the canonical angle
+      - support is fixed or solver-equivalent static geometry
+  contact_and_friction:
+    required: yes
+    required_evidence:
+      - nonzero friction coefficient is bound to the cloth-support pair or solver-equivalent contact pair
+      - collision/contact handling is enabled in solver-effective fields
+      - contact proxy is expected after the settle window, not necessarily at frame 0
+
+asset_requirements:
+  cloth_patch:
+    allowed_asset_ids:
+      - square_cloth_low
+      - square_cloth_medium
+      - square_cloth_high
+    default_resolution: medium
+    mapping_rule: select registered solver-specific square cloth asset for requested resolution
+  plane:
+    allowed_asset_ids:
+      - solver_native_inclined_plane
+    mapping_rule: solver may use native plane primitive if available; otherwise record requires author decision
+
+resolution_tiers:
+  low:
+    asset_id: square_cloth_low
+    intended_use: quick workflow test
+  medium:
+    asset_id: square_cloth_medium
+    intended_use: primary creep-test run
+  high:
+    asset_id: square_cloth_high
+    intended_use: enhanced resolution check
+
+experiment_plan:
+  - combo_id: creep_quick_low
+    role: quick
+    resolution: low
+    dt_seconds: 0.016
+    friction: 0.36
+    required: yes for workflow smoke test
+  - combo_id: creep_primary_medium
+    role: primary
+    resolution: medium
+    dt_seconds: 0.016
+    friction: [0.36, 0.38]
+    required: yes
+  - combo_id: creep_boundary_dt
+    role: boundary
+    resolution: medium
+    dt_seconds: 0.032
+    friction: [0.36, 0.38]
+    required: yes for formal run
+  - combo_id: creep_enhanced_high
+    role: enhanced
+    resolution: high
+    dt_seconds: 0.016
+    friction: [0.36, 0.38]
+    required: yes for formal run; record timeout or unavailable asset explicitly
+
+reference_settings:
+  purpose: parameter and asset mapping reference only; solver outputs must be produced in the active run
+  canonical_reference_pattern: inclined-plane cloth creep with fixed support, small initial clearance, and pairwise friction
+  canonical_asset_reference:
+    cloth_mesh_tiers: [square21.obj, square29.obj, square41.obj]
+    floor_mesh: square21.obj
+    floor_scale: [8.0, 8.0, 8.0]
+  reference_scene_fields:
+    angle_deg: 20
+    cloth_offset: 0.02
+    initial_relation: cloth starts with a small positive clearance above the inclined plane, then settles onto the plane under gravity
+    floor_fixed: true
+    collision_enabled: true
+    mu_primary: [0.36, 0.38]
+    memb_emult: 0.01
+    bend_emult: 0.1
+  solver_mapping_rule: inspect the solver repository and record solver-specific material, time-step, and frame-step mappings in the scene mapping report
+
+adapter_validity_requirements:
+  - Agent must infer solver up-axis, gravity direction, and inclined-plane normal from repository examples or source loaders before setting transforms.
+  - Cloth translation must be computed from the support normal and the declared clearance, not copied blindly across resolutions.
+  - When cloth resolution changes, only mesh/resolution may change; angle, support placement, clearance policy, friction, gravity direction, and support coverage must remain invariant.
+  - A run where the cloth starts below the support, misses the support footprint, or falls vertically without support contact is a scene-mapping failure.
+  - Large time-step boundary rows may fail through tunneling/contact instability; record that as boundary evidence only, not as a primary creep result.
+
+scene_validity_requirements:
+  static_preflight:
+    - cloth object present
+    - inclined support present or solver-equivalent support field present
+    - initial cloth-support signed distance is positive and small
+    - projected cloth center is inside support footprint
+    - friction and collision/contact fields are configured
+  probe_execution:
+    - cloth settles toward the inclined support
+    - support contact evidence appears after the settle window
+    - sliding or sticking is acceptable
+    - unsupported freefall, missed support, or no contact evidence in the expected window blocks formal use
+
+boundary_conditions:
+  cloth_initial_state: small_clearance_above_inclined_plane
+  plane_motion: fixed
+
+motion_protocol:
+  type: gravity_driven_creep
+  description: cloth starts slightly above a fixed inclined plane, drops/settles onto the plane under gravity, then slides or sticks under contact and friction
+  action_integrity_requirement: cloth must fall a small distance onto the inclined plane and then remain supported; valid motion is sliding or sticking with contact/friction evidence, not unsupported free fall or missing the plane
+
+time_horizon:
+  short_demo_allowed: yes
+  default_frame_count: 300
+  final_horizon: default unless overridden by human CLI parameter
+
+required_telemetry:
+  - frame
+  - time
+  - step_time_ms
+  - status_flag
+  - centroid_displacement
+  - contact_proxy_count
+  - nonlinear_iters
+
+claim_boundary:
+  - dt=0.016 is the primary creep-test time step unless author revises it.
+  - dt=0.032 is a boundary check only.
+  - completion flags are execution status, not physical correctness.
+  - human review is required for final friction/creep interpretation.
+
+agent_boundary:
+  may_map_to_solver_config: yes
+  may_select_registered_solver_asset: yes
+  may_generate_solver_scene_adapter: yes
+  may_change_physical_parameters: no
+  physical_parameter_change_requires_human_review: yes
+  if_required_asset_missing: record requires author decision

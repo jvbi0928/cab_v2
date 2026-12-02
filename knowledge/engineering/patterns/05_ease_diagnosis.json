@@ -1,0 +1,78 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "接缝开大不一定过紧：区分版型、摆放和缝合加载",
+  "statement": "服装过贴身可能增加局部拉伸和开缝，但不能见到间距大就整体放大衣服。先定位哪条接缝、哪个阶段，再查配对方向、人体对齐、收拢路径、局部拉伸及实际缝合力。历史相同纸样与摆放下，固定强加载首步交叉；渐进加载越过该处并完成静置，随后动作又发生局部开缝。该证据说明版型不是唯一解释，不证明所有问题都由加载引起。",
+  "modules": [
+    "seams_and_fit",
+    "initialization",
+    "numerics"
+  ],
+  "tags": [
+    "宽松",
+    "贴身",
+    "过紧",
+    "放大",
+    "开缝",
+    "版型",
+    "ease",
+    "fit"
+  ],
+  "conditions": "仅在局部几何/拉伸证据支持空间不足时，提出受控松量或版型对照；保留原任务和失败样本。",
+  "limitations": "历史单个对照不是通用根因；不通过放宽穿插、拉伸或接缝检查制造成功。用户指定尺寸不得静默修改。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "维护者从已保存的实验记录或组件源码提炼；不是本轮内部 Agent 自主发现，不是在线学习机制。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/outfit_initialization_search_20261109.md",
+      "sha256": "0249a9b164fc6dacce921b01b92ac701a8425d670999cc0dc58b90608221b556"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/outfit_ankle_and_seam_tolerance_20261109.md",
+      "sha256": "ddefd3ee4472a31f562db53894867bc5587f0b04418155a3e9c92c72b489d115"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "engineering_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "pattern.ease_diagnosis",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external agent; source-reviewed engineering curation"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [
+      {
+        "claim": "本次开缝主要由版型过紧导致。",
+        "status": "hypothesis",
+        "support": [],
+        "counterevidence": [
+          0
+        ],
+        "discriminating_check": "对齐、接缝映射及加载一致后，检查开缝位置的局部拉伸和人体间隙；如获准仅改相关松量，比较完整动作，不预设结论。"
+      }
+    ],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

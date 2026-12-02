@@ -1,0 +1,90 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "驱动按阶段使用控制，并确认修改被实际积分消费",
+  "statement": "调查接口时同时确认调用前置条件和生效时点，而不只核对函数签名。区分资产加载、初始化、稳定资格验证和正式动作。控制改变后的下一次真实积分才可能证明其效果；不要在最后一次积分之后再提交未消费控制并直接关闭会话。",
+  "modules": [
+    "initialization",
+    "motion_and_time",
+    "numerics"
+  ],
+  "tags": [
+    "驱动",
+    "初始化",
+    "调用顺序",
+    "清零",
+    "积分",
+    "control",
+    "unconsumed",
+    "close",
+    "reset_initialization_velocity",
+    "driver",
+    "initialization"
+  ],
+  "conditions": "求解器或接入层具有显式控制更新和积分生命周期时；实际消费语义必须由当前版本源码和观测确认。",
+  "limitations": "不是跨求解器固定调用序列，也不规定必须清零。不能为消费一次控制而擅自增加用户动作时长；应删除不必要的末尾控制或将其安排在合法初始化步骤。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "外部维护者从已留存开发实验与复核记录提炼预防/排错规范；不是内部 Agent 在线学习，也不是未见场景成功率证明。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/development/garment_experience_review_20261117.md",
+      "sha256": "2fbdcd1f0a2bc3092f7a50f47a354d69199d1563332eb7981789ffb05fd13614"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "output/tshirt_owner_handoff_20261119/findings.json",
+      "sha256": "c807c1a59c11531d9873eb0cc002f61bdfc22e3d5dff0ee405202eb51d2bff00"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "output/tshirt_owner_handoff_20261119/review.json",
+      "sha256": "339f1105c6ce715c3a090535cfb28f0cd90b5f78153d23d4603cdfd240dec7ef"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "prevention_repair_20261119"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "prevention.driver_lifecycle",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external maintenance agent; explicit source and counterexample review"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [
+      {
+        "description": "预防：明确每个阶段允许的控制，以及更新是在本步还是下一步生效。",
+        "tool": "源码与实际控制记录。",
+        "parameters": [],
+        "preserved_conditions": "正式静置和动作不得用额外清零、重载或隐藏热启动替代。",
+        "verification": "比对控制提交记录、真实积分次数和阶段转移。"
+      },
+      {
+        "description": "修复：区分末尾未消费控制、积分失败和关闭过程异常。",
+        "tool": "读取已有失败前缀及生命周期错误。",
+        "parameters": [],
+        "preserved_conditions": "保留失败证据，不把关闭失败归为物理求解失败。",
+        "verification": "消除无效末尾操作或正确安排消费后，验证原要求的连续状态。"
+      }
+    ],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

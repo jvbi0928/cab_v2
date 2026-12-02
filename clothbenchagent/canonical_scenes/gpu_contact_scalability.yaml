@@ -1,0 +1,255 @@
+case_id: gpu_contact_scalability
+case_name: GPU Contact Scalability
+scene_spec_version: scene-spec-v0.5
+asset_library_version: asset-library-v0.3
+scene_family: gpu_trackC_dense_contact_scalability
+human_defined: yes
+benchmark_role: A3 Track C dense-contact runtime and execution-telemetry benchmark
+
+scope:
+  solver_targets: any GPU-capable cloth/contact solver with mappable dense-contact scene assets and runner support
+  current_reference_solver: stiffGIPC
+  active_protocol: Track C dense cloth-cube pile contact only
+  relation_to_base_scenes: separate GPU group, not part of the base creep, sharp-edge, or multilayer experiments
+  inactive_reference_tracks: Track A low-contact and Track B sharp/wedge-contact are historical GPU-group variants and must not be executed for this run
+  evidence_boundary: execution telemetry and dense-contact scalability summary only
+
+physical_parameters:
+  frame_count_default: 140
+  trackC_target_steps: 140
+  time_step_seconds: solver_reference_or_author_confirmed
+  gravity: solver_default_or_author_confirmed
+  material_model: solver_reference_or_author_confirmed
+  friction_law: solver_reference_or_author_confirmed
+  cloth_parameter_policy: preserve solver-native/reference cloth parameters unless an author explicitly approves a physical-parameter change; synthesized adapters must record cloth stiffness, bend stiffness, thickness, density, timestep, strain parameter, and any per-body/importer Young modulus used for the cloth
+
+tracks:
+  trackC_dense_contact:
+    contact_regime: cloth_cube_pile_dense_contact
+    target_steps: 140
+    benchmark_role: dense cloth-cube pile GPU stress tier
+    required_native_scene_semantics:
+      - cloth square patch from the requested framework-local Codim square OBJ tier
+      - dense cube or solver-native dense-contact body stack at native Track C density, with at least 8x8x15 cube bodies unless a source-supported equivalent is documented
+      - native-like dense pile spacing; for cube stacks, in-plane center spacing should be about half the cube scale and the effective visible vertical layer spacing should also be about half the cube scale
+      - vertical stack spacing must preserve the native visible layer relation; for StiffGIPC-like cube stacks, two interleaved stacks may each use Y stride equal to scale only when the two stacks are offset by scale/2, so the visible adjacent-layer height difference matches the in-plane spacing
+      - dense cube/body stack extends above the initial cloth plane; a fixed support grid entirely below the cloth is not a valid Track C dense pile
+      - high-contact-load cloth/body interaction from a native Track C driver or source-code-supported synthesized Track C adapter
+      - 140 valid solver frames or an explicit timeout/runtime-unavailable record
+
+geometry:
+  cloth_patch: solver_mapped_gpu_square_cloth_patch
+  contact_obstacle_or_body: solver_mapped_dense_contact_body
+  resolution_tags:
+    sweep:
+      - square41_v1681
+      - square57_v3249
+      - square81_v6561
+
+asset_requirements:
+  cloth_patch:
+    allowed_asset_ids:
+      - gpu_square41_canonical
+      - gpu_square57_canonical
+      - gpu_square81_canonical
+    allowed_formats:
+      - obj if solver inspection confirms compatibility
+      - solver_native_gpu_mesh only if it is source-supported and provenance-equivalent
+      - sorted obj only as fallback after canonical OBJ binding is shown unavailable
+    default_resolution: gpu_square57
+    mapping_rule: inspect solver-supported formats first; prefer the framework-local Codim square OBJ assets copied into canonical_assets/square41.obj, canonical_assets/square57.obj, and canonical_assets/square81.obj; preserve the canonical square OBJ coordinates and topology; do not edit, scale, normalize, or rewrite the Track C square mesh to match an unrelated native cloth asset footprint; if a native Track C branch exists, inherit its verified scale, translation, rotation, cloth/contact relative placement, and support/contact coverage unless source evidence proves a solver-unit conversion is required; if no native Track C branch exists, construct a source-code-supported synthesized Track C adapter only from inventoried solver capabilities such as OBJ cloth loading, dense cube/body loading, fixed-boundary setup, transforms, frame horizon, and exports; in the synthesized fallback, choose transforms that preserve Track C semantics rather than raw-coordinate convenience; transformed cloth projected footprint must cover, or be no smaller than, the dense contact/support footprint, fixed/support boundary vertices must remain nonzero when required, and the initial normal gap must be positive or otherwise source-justified rather than coplanar penetration; record the mapping limitation instead of changing benchmark mesh scale or shrinking native scene scale; do not reference old benchmark result or project paths; use solver-reference sorted meshes only as documented fallback with provenance
+  contact_body:
+    allowed_asset_ids:
+      - solver_native_dense_contact_body
+      - gpu_dense_cube
+    allowed_formats:
+      - solver_native_gpu_body
+      - sorted msh
+      - msh if solver inspection confirms compatibility
+    mapping_rule: use the solver-native dense-contact body stack for Track C; if synthesized, construct a dense cube/body stack with at least 8x8x15 bodies, preferably the native-equivalent two-stack 1920-body interleaved layout when source-supported; preserve native-like spacing density, with in-plane center spacing approximately scale/2 and effective visible vertical layer spacing approximately scale/2 for cube stacks. A two-stack layout may record per-stack Y stride approximately scale only if it also records an interleaved stack offset of scale/2; a single-stack fallback should use Y center spacing approximately scale/2. The stack must extend above the initial cloth plane and act as a high-contact-load pile/loading body, not as a small fixed support grid below the cloth; do not substitute a wedge, ramp, plane, twisting mat, low-contact body, sparse cube lattice, or 5x5 support grid
+
+resolution_tiers:
+  gpu_square41:
+    asset_id: gpu_square41_canonical
+    reference_label: square41_v1681
+    vertex_count: 1681
+    intended_use: low Track C dense-contact resolution tier
+  gpu_square57:
+    asset_id: gpu_square57_canonical
+    reference_label: square57_v3249
+    vertex_count: 3249
+    intended_use: medium Track C dense-contact primary tier
+  gpu_square81:
+    asset_id: gpu_square81_canonical
+    reference_label: square81_v6561
+    vertex_count: 6561
+    intended_use: high Track C dense-contact stress tier
+
+experiment_plan:
+  - combo_id: gpu_trackC_square41
+    role: boundary
+    track_id: trackC_dense_contact
+    resolution: gpu_square41
+    contact_regime: cloth_cube_pile_dense_contact
+    cloth_asset_id: gpu_square41_canonical
+    solver_reference_scene: cloth_cube_pile_dense_contact
+    target_steps: 140
+    vertex_count: 1681
+    required: yes for dense-contact GPU group if hardware/runtime is available
+  - combo_id: gpu_trackC_square57
+    role: primary
+    track_id: trackC_dense_contact
+    resolution: gpu_square57
+    contact_regime: cloth_cube_pile_dense_contact
+    cloth_asset_id: gpu_square57_canonical
+    solver_reference_scene: cloth_cube_pile_dense_contact
+    target_steps: 140
+    vertex_count: 3249
+    required: yes
+  - combo_id: gpu_trackC_square81
+    role: enhanced
+    track_id: trackC_dense_contact
+    resolution: gpu_square81
+    contact_regime: cloth_cube_pile_dense_contact
+    cloth_asset_id: gpu_square81_canonical
+    solver_reference_scene: cloth_cube_pile_dense_contact
+    target_steps: 140
+    vertex_count: 6561
+    required: yes for dense-contact GPU group; record GPU timeout explicitly
+
+reference_settings:
+  purpose: parameter and asset mapping reference only; solver outputs must be produced or ingested through the active ClothBenchAgent run
+  known_solver_mappings:
+    stiffGIPC:
+      trackC_dense_contact:
+        native_scene_label: cloth_cube_pile_dense_contact
+        known_aliases:
+          - Track C dense contact
+          - cloth_cube_pile_dense_contact
+          - dense square cloth with repeated cube or box body stack
+          - large-scale cloth and box or cube contact scene
+        target_steps: 140
+        native_driver_rule: inspect source and prefer the existing dense cloth-cube pile driver by citing source evidence such as scene selector switches, scene setup functions, square/FEM cloth mesh loading, repeated cube/box/tet body loading, and dense-contact comments; the solver-specific function name or case number must be discovered from source, not supplied by the task prompt; if no existing native Track C driver is exposed, record the absence and construct a source-code-supported synthesized Track C adapter from inventoried solver loaders, body setup, boundary setup, transforms, frame horizon, and exporter capabilities; adding a non-physical runner selector for either the existing branch or synthesized adapter is allowed, but changing contact, material, integration, collision response, or stopping logic is forbidden
+        reference_cloth_parameter_rule: if synthesizing the Track C adapter, preserve and record StiffGIPC final source settings from LoadSettings parameterSetting.txt plus set_case6 overrides, including clothYoungModulus=5e4, bendYoungModulus=1e8, clothThickness=1e-3, clothDensity=2e2, IPC_dt=1e-2, strainRate=1e6, and the set_case6 cloth import/load_geometry Young modulus 1e4; if source evidence differs, record the exact source lines and do not tune these values to reduce deformation
+      cloth_mesh_tiers:
+        square41_v1681: canonical_assets/square41.obj
+        square57_v3249: canonical_assets/square57.obj
+        square81_v6561: canonical_assets/square81.obj
+      dense_contact_body:
+        cube_body: cube_sorted.16.msh
+      expected_summary_fields:
+        - avg_step_time_ms
+        - p95_step_time_ms
+        - total_runtime_ms
+        - nonlinear_iters
+        - linear_iters
+        - contact_proxy_count
+        - success_flag
+
+boundary_conditions:
+  cloth_initial_state: solver_mapped_trackC_reference_state
+  contact_body_motion: solver_mapped_trackC_reference_motion
+  gpu_runtime: required for formal execution unless recorded as unavailable
+
+motion_protocol:
+  type: gpu_trackC_dense_contact_scalability
+  description: Track C dense cloth-cube pile execution protocol with square41, square57, and square81 cloth tiers; no Track A low-contact or Track B sharp/wedge-contact rows are active in this run
+
+time_horizon:
+  default_frame_count: 140
+  combo_target_steps: use experiment_plan.target_steps for combo-level completion checks
+  final_horizon: 140 frames unless overridden by a human CLI parameter
+
+scene_adapter_invariant_policy:
+  baseline_mapping_required: yes
+  baseline_combo_selection: use gpu_trackC_square57 as the baseline/primary adapter; derive gpu_trackC_square41 and gpu_trackC_square81 by changing only the declared resolution/mesh tier and output paths
+  baseline_acceptance_gate:
+    - native dense cloth-cube pile driver inspected before adapter creation, or native-driver absence recorded before source-supported construction fallback
+    - source-code-supported scene/config fields inventoried before adapter creation
+    - requested square mesh tier and dense cube/body paths mapped into solver-effective fields
+    - dense cube/body count and stack dimensions recorded; synthesized fallback must use at least 8x8x15 dense bodies or record mapping failure
+    - dense cube/body scale, per-axis spacing, and effective visible vertical layer spacing recorded; synthesized fallback must preserve native-like dense spacing, with in-plane spacing about scale/2 and visible layer height difference about scale/2. If using a two-stack layout, record per-stack Y stride and the interleaved offset_y=scale/2; if using one stack, set Y spacing about scale/2
+    - cloth material, bend/stiffness, thickness, density, strain parameter, per-body/importer Young modulus if applicable, and timestep recorded from source/runtime metadata; synthesized fallback must preserve these source defaults rather than tuning cloth deformation
+    - dense cube/body bbox extends above the initial cloth plane; all-below-cloth support grids are invalid
+    - no wedge, ramp, plane, twisting-mat, or unrelated default GUI scene substituted for Track C
+    - noninteractive 140-frame execution path recorded, or mapping failure recorded if unavailable
+    - short probe passes dense-contact scene/action integrity before formal rows
+  controlled_parameter_policy:
+    experiment_plan_is_source_of_declared_variables: yes
+    only_declared_variables_may_change_between_combos: yes
+    invariant_fields_must_be_inherited_from_accepted_baseline: yes
+    diff_report_required: controlled_parameter_diff_report.csv
+
+runner_adapter_policy:
+  may_add_nonphysical_runner_selector: yes
+  selector_scope: select an existing solver-native Track C dense cloth-cube pile branch when available; otherwise synthesize a Track C dense cloth-cube adapter only from source-inventoried solver capabilities, bind framework-local canonical_assets/square41.obj, canonical_assets/square57.obj, or canonical_assets/square81.obj cloth mesh paths, bind dense body stack assets at native Track C density, set the 140-frame horizon, and route output/export paths
+  selector_must_not_change:
+    - contact formulation
+    - friction law
+    - material model
+    - time integration scheme
+    - collision response logic
+    - solver stopping criteria
+    - dense-contact scene semantics
+  if_only_unrelated_default_scene_is_executable: record scene_mapping_unavailable instead of executing the unrelated scene as a valid result
+
+position_relation_contract:
+  contract_type: solver_mapped_trackC_dense_contact_anchor_contract
+  bbox_measurement_required: yes
+  position_report_required: position_relation_report.csv
+  position_diff_report_required: position_invariant_diff_report.csv
+  anchor_pairs:
+    - pair_id: cloth_dense_body_contact_stack
+      source_object: gpu_square_cloth_patch
+      target_object: dense_cube_or_solver_native_dense_contact_body
+      required_relation: the cloth patch and dense contact body must follow a solver-native or source-code-supported synthesized Track C cloth-cube pile layout, with transformed cloth projected footprint covering or not smaller than the dense contact/support footprint, at least 8x8x15 dense cube/body count unless an equivalent source-supported body is documented, native-like dense body spacing with in-plane center spacing about scale/2, effective visible vertical layer spacing about scale/2, and no visible sparse gaps, preserved source/default cloth material and timestep parameters, dense body bbox extending above the initial cloth plane, positive initial normal clearance or source-justified contact initialization, and plausible overlap/contact opportunity during the 140-frame high-contact-load run
+      invariant_across_combos:
+        - selected native Track C scene branch or synthesized source-supported Track C adapter identity
+        - dense contact body identity and transform
+        - dense contact body count and stack dimensions
+        - dense contact body scale and spacing density
+        - source/default cloth material, bend/thickness/density/strain, cloth importer/body Young modulus, and timestep values
+        - cloth/body relative placement
+        - dense body vertical relation above the cloth plane
+        - cloth/contact projected footprint coverage relation
+        - gravity/up-axis convention
+        - contact/friction field binding
+        - frame horizon policy
+      declared_variables_allowed_to_change:
+        - resolution
+        - cloth_asset_id
+        - vertex_count
+        - mesh_frame_path
+  probe_action_check: Track C dense cloth-cube pile scene, either native or source-code-supported synthesized, must execute enough frames to show the requested cloth tier interacting with the dense contact body stack, with transformed cloth projected footprint covering or not smaller than the dense contact/support footprint; a cloth patch shrunk below the contact body array/support, fewer than 8x8x15 dense bodies without source-supported equivalence, sparse cube spacing with visible in-plane gaps, effective visible vertical layer spacing not near scale/2, missing or modified cloth material/timestep evidence, a dense body bbox entirely below the cloth plane, zero-clearance coplanar initialization without source justification, or an unrelated default scene is a blocking scene mapping failure; if execution is not possible, explicitly record timeout/runtime-unavailable only after a correct static mapping
+
+required_telemetry:
+  - frame
+  - time
+  - step_time_ms
+  - status_flag
+  - contact_proxy_count
+  - nonlinear_iters
+  - linear_iters
+  - line_search_iters
+  - mesh_frame_path
+  - summary_avg_step_time_ms
+  - summary_p95_step_time_ms
+  - summary_total_runtime_ms
+
+claim_boundary:
+  - Use Track C dense-contact scalability or high-contact-load wording only.
+  - Do not describe the result as production-scale proof.
+  - Runtime is environment-specific telemetry, not a universal solver ranking.
+  - Success flags are execution status, not physical correctness.
+  - Human review is required for final scene-equivalence and paper wording.
+
+agent_boundary:
+  may_map_to_solver_config: yes
+  may_select_registered_solver_asset: yes
+  may_generate_solver_scene_adapter: yes
+  may_add_nonphysical_runner_selector_for_existing_trackC_scene: yes
+  may_collect_or_normalize_runtime_summary: yes
+  may_change_physical_parameters: no
+  physical_parameter_change_requires_human_review: yes
+  if_gpu_runtime_missing: record manual_setup_required or execution_unavailable
+  if_required_asset_missing: record requires author decision

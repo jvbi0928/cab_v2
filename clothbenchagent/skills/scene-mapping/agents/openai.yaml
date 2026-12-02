@@ -1,0 +1,4 @@
+interface:
+  display_name: "场景映射 · Scene Mapping"
+  short_description: "先核对通用条件，再沿当前驱动调查特殊机制，交接可核验证据与受控提案"
+  default_prompt: "使用 $scene-mapping，按当前授权核对任务与仓库执行链；保留物理要求，报告证据、缺口和下一步。"

@@ -1,0 +1,203 @@
+asset_library_version: asset-library-v0.3
+purpose: Semantic asset registry and multi-format candidate inventory for ClothBenchAgent canonical scenes.
+bundled_asset_directory: clothbenchagent/assets/canonical
+bundled_solver_reference_asset_directory: clothbenchagent/assets/solver_reference
+
+policy:
+  agent_may_select_registered_asset: yes
+  agent_may_guess_unregistered_asset: no
+  agent_must_inspect_solver_supported_formats_first: yes
+  official_same_format_project_asset_priority: yes
+  registered_same_format_candidate_priority: second
+  silent_geometry_substitution_allowed: no
+  missing_asset_status: requires author decision
+  geometry_conversion_requires_provenance: yes
+  physical_parameter_change_requires_human_review: yes
+  bundled_canonical_assets_priority: first
+  external_asset_roots_role: optional extension or replacement source with provenance
+  solver_reference_assets_role: reproducibility copies for known solver mappings; not generic canonical assets
+
+canonical_assets:
+  - asset_id: square_cloth_low
+    role: cloth_patch
+    resolution_level: low
+    intended_use: quick workflow test or low-resolution boundary run
+  - asset_id: square_cloth_medium
+    role: cloth_patch
+    resolution_level: medium
+    intended_use: primary experiment tier unless scene states otherwise
+  - asset_id: square_cloth_high
+    role: cloth_patch
+    resolution_level: high
+    intended_use: enhanced resolution or stress run
+  - asset_id: gpu_square41_canonical
+    role: gpu_cloth_patch
+    resolution_level: square41_v1681
+    intended_use: Track C dense cloth-cube pile low tier
+  - asset_id: gpu_square57_canonical
+    role: gpu_cloth_patch
+    resolution_level: square57_v3249
+    intended_use: Track C dense cloth-cube pile primary tier
+  - asset_id: gpu_square81_canonical
+    role: gpu_cloth_patch
+    resolution_level: square81_v6561
+    intended_use: Track C dense cloth-cube pile high tier
+  - asset_id: clean_wedge
+    role: sharp_edge_obstacle
+    resolution_level: canonical
+    intended_use: sharp-edge drag obstacle
+  - asset_id: sphere_proxy
+    role: sphere_obstacle
+    resolution_level: canonical
+    intended_use: multilayer sphere contact gravity-load proxy; for C-IPC A1, the native-style VTK volumetric sphere is the primary loading body and the OBJ-compatible sphere is fallback only when VTK/add_object_3D is unavailable
+
+selection_rule:
+  - Inspect solver README, runner, config examples, and input loaders to identify accepted formats.
+  - Prefer official same-format assets inside the solver repository when they match the canonical semantic role and resolution.
+  - If the solver supports multiple formats, choose the official project convention first.
+  - If no official matching asset exists, use a registered same-format candidate and record provenance.
+  - If only another format is available, record requires author decision unless conversion is explicitly approved and logged.
+  - Do not choose assets only because a solver name matches a reference binding.
+
+format_candidates:
+  - asset_id: square_cloth_low
+    role: cloth_patch
+    resolution: low
+    candidate_format: obj
+    candidate_path: Projects/FEMShell/input/square21.obj
+    reference_solver_or_source: canonical_shared_asset_library
+    vertex_count: 441
+    face_count: 800
+    candidate_status: registered_reference_candidate
+  - asset_id: square_cloth_medium
+    role: cloth_patch
+    resolution: medium
+    candidate_format: obj
+    candidate_path: Projects/FEMShell/input/square29.obj
+    reference_solver_or_source: canonical_shared_asset_library
+    vertex_count: 841
+    face_count: 1568
+    candidate_status: registered_reference_candidate
+  - asset_id: square_cloth_high
+    role: cloth_patch
+    resolution: high
+    candidate_format: obj
+    candidate_path: Projects/FEMShell/input/square41.obj
+    reference_solver_or_source: canonical_shared_asset_library
+    vertex_count: 1681
+    face_count: 3200
+    candidate_status: registered_reference_candidate
+  - asset_id: gpu_square41_canonical
+    role: gpu_cloth_patch
+    resolution: square41_v1681
+    candidate_format: obj
+    candidate_path: canonical_assets/square41.obj
+    reference_solver_or_source: canonical_shared_asset_library
+    vertex_count: 1681
+    face_count: 3200
+    candidate_status: registered_reference_candidate
+  - asset_id: gpu_square57_canonical
+    role: gpu_cloth_patch
+    resolution: square57_v3249
+    candidate_format: obj
+    candidate_path: canonical_assets/square57.obj
+    reference_solver_or_source: canonical_shared_asset_library
+    vertex_count: 3249
+    face_count: 6272
+    candidate_status: registered_reference_candidate
+  - asset_id: gpu_square81_canonical
+    role: gpu_cloth_patch
+    resolution: square81_v6561
+    candidate_format: obj
+    candidate_path: canonical_assets/square81.obj
+    reference_solver_or_source: canonical_shared_asset_library
+    vertex_count: 6561
+    face_count: 12800
+    candidate_status: registered_reference_candidate
+  - asset_id: square_cloth_low
+    role: cloth_patch
+    resolution: low
+    candidate_format: obj
+    candidate_path: meshes/square.obj
+    reference_solver_or_source: Argus
+    vertex_count: 88
+    face_count: 150
+    candidate_status: registered_approximate_candidate
+  - asset_id: square_cloth_medium
+    role: cloth_patch
+    resolution: medium
+    candidate_format: obj
+    candidate_path: meshes/squarerefined.obj
+    reference_solver_or_source: Argus
+    vertex_count: 227
+    face_count: 388
+    candidate_status: registered_approximate_candidate
+  - asset_id: gpu_square41_canonical
+    role: gpu_cloth_patch
+    resolution: square41_v1681
+    candidate_format: sorted obj
+    candidate_path: Assets/sorted_mesh/square41_sorted.16.obj
+    reference_solver_or_source: stiffGIPC
+    vertex_count: 1681
+    face_count: unavailable
+    candidate_status: registered_fallback_candidate
+  - asset_id: gpu_square57_canonical
+    role: gpu_cloth_patch
+    resolution: square57_v3249
+    candidate_format: sorted obj
+    candidate_path: Assets/sorted_mesh/square57_sorted.16.obj
+    reference_solver_or_source: stiffGIPC
+    vertex_count: 3249
+    face_count: unavailable
+    candidate_status: registered_fallback_candidate
+  - asset_id: gpu_square81_canonical
+    role: gpu_cloth_patch
+    resolution: square81_v6561
+    candidate_format: sorted obj
+    candidate_path: Assets/sorted_mesh/square81_sorted.16.obj
+    reference_solver_or_source: stiffGIPC
+    vertex_count: 6561
+    face_count: unavailable
+    candidate_status: registered_fallback_candidate
+  - asset_id: clean_wedge
+    role: sharp_edge_obstacle
+    resolution: canonical
+    candidate_format: obj
+    candidate_path: Projects/FEMShell/input/clean_wedge.obj
+    reference_solver_or_source: canonical_shared_asset_library
+    vertex_count: 6
+    face_count: 8
+    candidate_status: registered_reference_candidate
+  - asset_id: sphere_proxy
+    role: sphere_obstacle
+    resolution: canonical
+    candidate_format: vtk
+    candidate_path: Projects/FEM/input/sphere1K.vtk
+    reference_solver_or_source: canonical_shared_asset_library
+    vertex_count: 1760
+    face_count: unavailable
+    candidate_status: registered_primary_candidate_for_cipc_a1
+    candidate_notes: Use for C-IPC A1 through add_object_3D or a solver-equivalent 3D elastic object API when available.
+  - asset_id: sphere_proxy
+    role: sphere_obstacle
+    resolution: canonical
+    candidate_format: obj
+    candidate_path: Projects/FEMShell/input/sphere1K_0.3.obj
+    reference_solver_or_source: canonical_shared_asset_library
+    vertex_count: unavailable
+    face_count: unavailable
+    candidate_status: registered_obj_fallback_candidate
+    candidate_notes: Fallback for solvers that cannot load the VTK sphere; for C-IPC A1 this must not replace sphere1K.vtk/add_object_3D as the primary loading body.
+  - asset_id: sphere_proxy
+    role: sphere_obstacle
+    resolution: canonical
+    candidate_format: obj
+    candidate_path: ../arcsim-0.3.1/meshes/sphere.obj
+    reference_solver_or_source: Argus
+    vertex_count: 642
+    face_count: 1280
+    candidate_status: registered_reference_candidate
+
+reference_solver_bindings:
+  notes: These bindings document known reference-case mappings. They are not hard-coded selection rules.
+  generated_csv: asset_binding_summary.csv

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ClothBenchAgent Project Schema",
+  "type": "object",
+  "required": [
+    "project_name",
+    "paper_title",
+    "workflow_name",
+    "chapter_map",
+    "construction_mode_comparison",
+    "global_limitations",
+    "claim_to_evidence_mapping",
+    "failure_modes_and_mitigations"
+  ],
+  "properties": {
+    "project_name": {
+      "type": "string"
+    },
+    "paper_title": {
+      "type": "string"
+    },
+    "workflow_name": {
+      "type": "string"
+    },
+    "chapter_map": {
+      "type": "object",
+      "required": [
+        "chapter_3",
+        "chapter_4",
+        "chapter_5",
+        "chapter_6"
+      ],
+      "properties": {
+        "chapter_3": {
+          "type": "string"
+        },
+        "chapter_4": {
+          "type": "string"
+        },
+        "chapter_5": {
+          "type": "string"
+        },
+        "chapter_6": {
+          "type": "string"
+        }
+      }
+    },
+    "construction_mode_comparison": {
+      "type": "array"
+    },
+    "global_limitations": {
+      "type": "array"
+    },
+    "claim_to_evidence_mapping": {
+      "type": "array"
+    },
+    "failure_modes_and_mitigations": {
+      "type": "array"
+    }
+  }
+}

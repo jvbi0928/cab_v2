@@ -1,0 +1,5 @@
+file_path,schema_name,valid,missing_fields,invalid_fields,notes
+project.json,project.schema.json,yes,,,project metadata
+cases/demo_drag_case/case.json,case.schema.json,yes,,,case metadata
+cases/demo_drag_case/case.json:human_review_outcomes[0],human_review.schema.json,yes,,,case-level human review outcome
+cases/demo_drag_case/case.json:human_review_outcomes[1],human_review.schema.json,yes,,,case-level human review outcome

@@ -1,0 +1,10 @@
+include README.md
+recursive-include clothbenchagent/canonical_scenes *.yaml
+recursive-include clothbenchagent/canonical_scenes/packages *.json
+recursive-include clothbenchagent/asset_library *.yaml
+recursive-include clothbenchagent/assets *.md *.csv *.obj *.vtk *.msh *.part
+recursive-include clothbenchagent/schemas *.json
+recursive-include clothbenchagent/repository_profiles *.json
+recursive-include clothbenchagent/native_ports *.hpp
+recursive-include clothbenchagent/skills *.md *.json *.yaml
+recursive-include clothbenchagent/registered_adapters/data *.obj

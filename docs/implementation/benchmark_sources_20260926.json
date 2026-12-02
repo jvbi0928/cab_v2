@@ -1,0 +1,217 @@
+{
+  "date": "2026-09-26",
+  "scope": "five cloth benchmark repositories; selected execution/observation/metric paths, not all code",
+  "papers": [
+    {
+      "url": "https://arxiv.org/html/2310.09543v2",
+      "sections": "III B-D; Eqs 2-4; parameter-fitting boundary"
+    },
+    {
+      "url": "https://arxiv.org/html/2511.06434v1",
+      "sections": "Eval preprocessing/metrics; Eqs 1-4; time alignment"
+    },
+    {
+      "url": "https://arxiv.org/html/2404.18630v1",
+      "sections": "6.1 and 11.3; Eqs 7-8; difference between main/supplement sequence counts"
+    },
+    {
+      "url": "https://arxiv.org/html/2411.01200v1",
+      "sections": "asset preparation and B.1-B.2 task metrics/hold duration"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v155/lin21a/lin21a.pdf",
+      "sections": "deformable environment/state/task organization"
+    }
+  ],
+  "repositories": [
+    {
+      "repository": "dblanm/benchmarking_cloth",
+      "commit": "178a9b9722191c51cf0dcbc3cf0dc03701b09eb3",
+      "tree_complete": true,
+      "license_paths": [
+        "LICENSE"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "git_blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "commit_url": "https://github.com/dblanm/benchmarking_cloth/blob/178a9b9722191c51cf0dcbc3cf0dc03701b09eb3/LICENSE",
+          "read_scope": "license header",
+          "lines": 675
+        },
+        {
+          "path": "bcm/__main__.py",
+          "git_blob_sha": "bb977d1f6273d053613145409d90c29445fda61f",
+          "commit_url": "https://github.com/dblanm/benchmarking_cloth/blob/178a9b9722191c51cf0dcbc3cf0dc03701b09eb3/bcm/__main__.py",
+          "read_scope": "full selected file",
+          "lines": 392
+        },
+        {
+          "path": "bcm/envs/__init__.py",
+          "git_blob_sha": "30e2af284f14e7456905770a5c5e0408a3c53dcf",
+          "commit_url": "https://github.com/dblanm/benchmarking_cloth/blob/178a9b9722191c51cf0dcbc3cf0dc03701b09eb3/bcm/envs/__init__.py",
+          "read_scope": "full selected file",
+          "lines": 37
+        },
+        {
+          "path": "bcm/utils.py",
+          "git_blob_sha": "27ad9497b9b0af65ec267c18f253685f66e5381b",
+          "commit_url": "https://github.com/dblanm/benchmarking_cloth/blob/178a9b9722191c51cf0dcbc3cf0dc03701b09eb3/bcm/utils.py",
+          "read_scope": "full selected file",
+          "lines": 141
+        }
+      ],
+      "execution": "upstream full environment not executed",
+      "reuse": "conceptual independent implementation; no upstream code copied"
+    },
+    {
+      "repository": "hwk0809/RGBench",
+      "commit": "5cc3d07209362b3bfdbfbc067168dea9a791690a",
+      "tree_complete": true,
+      "license_paths": [
+        "LICENSE"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "git_blob_sha": "c8af8e377f73d1490f39a35367d4a41016053263",
+          "commit_url": "https://github.com/hwk0809/RGBench/blob/5cc3d07209362b3bfdbfbc067168dea9a791690a/LICENSE",
+          "read_scope": "license header",
+          "lines": 22
+        },
+        {
+          "path": "rgbench/envs/base.py",
+          "git_blob_sha": "c0c4e5e370f9899a4846e5d69f6ca5b5b12b57c5",
+          "commit_url": "https://github.com/hwk0809/RGBench/blob/5cc3d07209362b3bfdbfbc067168dea9a791690a/rgbench/envs/base.py",
+          "read_scope": "full selected file",
+          "lines": 86
+        },
+        {
+          "path": "rgbench/metrics.py",
+          "git_blob_sha": "48fa71809147e17ad7b9ffdaf04b1dfd958139f6",
+          "commit_url": "https://github.com/hwk0809/RGBench/blob/5cc3d07209362b3bfdbfbc067168dea9a791690a/rgbench/metrics.py",
+          "read_scope": "full selected file",
+          "lines": 176
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "git_blob_sha": "9eccaadb13a1a747e9ecf7c7385239f98b6688b1",
+          "commit_url": "https://github.com/hwk0809/RGBench/blob/5cc3d07209362b3bfdbfbc067168dea9a791690a/scripts/run_benchmark.py",
+          "read_scope": "full selected file",
+          "lines": 384
+        }
+      ],
+      "execution": "upstream full environment not executed",
+      "reuse": "conceptual independent implementation; no upstream code copied"
+    },
+    {
+      "repository": "eth-ait/4d-dress",
+      "commit": "d1685e18b438587f00227df41ec7659e67f04df1",
+      "tree_complete": true,
+      "license_paths": [],
+      "files": [
+        {
+          "path": "dataset/README.md",
+          "git_blob_sha": "301e7014ce27511b4682f5dbc4bdf629c8272a03",
+          "commit_url": "https://github.com/eth-ait/4d-dress/blob/d1685e18b438587f00227df41ec7659e67f04df1/dataset/README.md",
+          "read_scope": "full selected file",
+          "lines": 165
+        },
+        {
+          "path": "dataset/benchmarks.py",
+          "git_blob_sha": "9f821535c76712b8a22a9d594cb0c5f65d60ad90",
+          "commit_url": "https://github.com/eth-ait/4d-dress/blob/d1685e18b438587f00227df41ec7659e67f04df1/dataset/benchmarks.py",
+          "read_scope": "full selected file",
+          "lines": 241
+        },
+        {
+          "path": "dataset/extract_garment.py",
+          "git_blob_sha": "368b698f6d91cf79b127a275dc917733dc8785d4",
+          "commit_url": "https://github.com/eth-ait/4d-dress/blob/d1685e18b438587f00227df41ec7659e67f04df1/dataset/extract_garment.py",
+          "read_scope": "full selected file",
+          "lines": 214
+        }
+      ],
+      "execution": "upstream full environment not executed",
+      "reuse": "conceptual independent implementation; no upstream code copied"
+    },
+    {
+      "repository": "GarmentLab/GarmentLab",
+      "commit": "6ee0620fddb8083d5eab554fa343cdc966c61d5f",
+      "tree_complete": true,
+      "license_paths": [],
+      "files": [
+        {
+          "path": "Env/Config/GarmentConfig.py",
+          "git_blob_sha": "05c31b7b33087ce96be6197f9bda8bd3162482e5",
+          "commit_url": "https://github.com/GarmentLab/GarmentLab/blob/6ee0620fddb8083d5eab554fa343cdc966c61d5f/Env/Config/GarmentConfig.py",
+          "read_scope": "full selected file",
+          "lines": 36
+        },
+        {
+          "path": "Env/Garment/Garment.py",
+          "git_blob_sha": "734cd9a77ad535068ad1d0a37d34b1f4d6fb61cc",
+          "commit_url": "https://github.com/GarmentLab/GarmentLab/blob/6ee0620fddb8083d5eab554fa343cdc966c61d5f/Env/Garment/Garment.py",
+          "read_scope": "full selected file",
+          "lines": 121
+        },
+        {
+          "path": "Env/env/BaseEnv.py",
+          "git_blob_sha": "8bf806749b3b8361813c3f9cf84afa5cefb53f6a",
+          "commit_url": "https://github.com/GarmentLab/GarmentLab/blob/6ee0620fddb8083d5eab554fa343cdc966c61d5f/Env/env/BaseEnv.py",
+          "read_scope": "full selected file",
+          "lines": 146
+        },
+        {
+          "path": "Env/env/FoldEnv.py",
+          "git_blob_sha": "2b6f6a12d39dfed3695eff7c26f2a73a07cc3f07",
+          "commit_url": "https://github.com/GarmentLab/GarmentLab/blob/6ee0620fddb8083d5eab554fa343cdc966c61d5f/Env/env/FoldEnv.py",
+          "read_scope": "full selected file",
+          "lines": 88
+        },
+        {
+          "path": "LearningBaseline/rl_hang/rl_utils/task_defne.py",
+          "git_blob_sha": "3de93059195e6eec0e522d346841460a0710530f",
+          "commit_url": "https://github.com/GarmentLab/GarmentLab/blob/6ee0620fddb8083d5eab554fa343cdc966c61d5f/LearningBaseline/rl_hang/rl_utils/task_defne.py",
+          "read_scope": "full selected file",
+          "lines": 136
+        }
+      ],
+      "execution": "upstream full environment not executed",
+      "reuse": "conceptual independent implementation; no upstream code copied"
+    },
+    {
+      "repository": "Xingyu-Lin/softgym",
+      "commit": "bb383f64cd488062587714abbae38f27ed9f2457",
+      "tree_complete": true,
+      "license_paths": [
+        "LICENSE.txt"
+      ],
+      "files": [
+        {
+          "path": "LICENSE.txt",
+          "git_blob_sha": "fe4e31c14c7df6989d1841f6432f00d2f806b8d1",
+          "commit_url": "https://github.com/Xingyu-Lin/softgym/blob/bb383f64cd488062587714abbae38f27ed9f2457/LICENSE.txt",
+          "read_scope": "license header",
+          "lines": 7
+        },
+        {
+          "path": "softgym/envs/cloth_flatten.py",
+          "git_blob_sha": "af53490f6d6046c6c0745c2e264fbf96646621a7",
+          "commit_url": "https://github.com/Xingyu-Lin/softgym/blob/bb383f64cd488062587714abbae38f27ed9f2457/softgym/envs/cloth_flatten.py",
+          "read_scope": "full selected file",
+          "lines": 209
+        },
+        {
+          "path": "softgym/envs/flex_env.py",
+          "git_blob_sha": "643c1496e6352186d9f1f66b0c8bba9be0a92312",
+          "commit_url": "https://github.com/Xingyu-Lin/softgym/blob/bb383f64cd488062587714abbae38f27ed9f2457/softgym/envs/flex_env.py",
+          "read_scope": "full selected file",
+          "lines": 267
+        }
+      ],
+      "execution": "upstream full environment not executed",
+      "reuse": "conceptual independent implementation; no upstream code copied"
+    }
+  ]
+}

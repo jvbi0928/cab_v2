@@ -1,0 +1,75 @@
+{
+  "graph_schema_version": "1.0",
+  "solver": {
+    "name": "C-IPC",
+    "repository_label": "solver_repo",
+    "repository_path_label": "solver_repo",
+    "inspection_status": "completed"
+  },
+  "case": {
+    "case_slug": "multilayer_sphere_contact",
+    "contract_id": "example:cipc:multilayer",
+    "task_contract": "contracts/task_contract.yaml"
+  },
+  "graph_status": "partial",
+  "created_by": "example_fixture",
+  "created_at": "2026-06-18T00:00:00Z",
+  "nodes": [
+    {
+      "node_id": "repo_cipc",
+      "node_type": "SolverRepository",
+      "label": "C-IPC repository",
+      "status": "supported",
+      "source_basis": "readme_documented",
+      "evidence": [{"evidence_type": "readme", "location_label": "README.md", "detail": "Repository setup and runner entry.", "confidence": "high"}]
+    },
+    {
+      "node_id": "runner_cipc",
+      "node_type": "Runner",
+      "label": "C-IPC FEMShell runner",
+      "status": "supported",
+      "source_basis": "native_example_field",
+      "evidence": [{"evidence_type": "runner_script", "location_label": "Projects/FEMShell", "detail": "Native FEMShell execution path.", "confidence": "medium"}]
+    },
+    {
+      "node_id": "loader_cipc",
+      "node_type": "SceneLoader",
+      "label": "mesh/config scene loader",
+      "status": "partially_supported",
+      "source_basis": "code_supported_field",
+      "evidence": [{"evidence_type": "source_file", "location_label": "source label: C-IPC scene loader", "detail": "Loads mesh assets and scene parameters.", "confidence": "medium"}],
+      "limitation": "Example fixture; full graph should be Agent-authored."
+    },
+    {
+      "node_id": "telemetry_step_time_ms",
+      "node_type": "TimingField",
+      "label": "step_time_ms",
+      "status": "unavailable",
+      "source_basis": "unavailable",
+      "evidence": [{"evidence_type": "missing_evidence", "location_label": "example fixture", "detail": "Timing exporter not recorded in minimal fixture.", "confidence": "unavailable"}],
+      "reason": "minimal fixture"
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "cipc_repo_runner",
+      "source": "repo_cipc",
+      "target": "runner_cipc",
+      "edge_type": "REPOSITORY_HAS_RUNNER",
+      "status": "supported",
+      "evidence": [{"evidence_type": "readme", "location_label": "README.md", "detail": "Runner linked from repository documentation.", "confidence": "medium"}]
+    },
+    {
+      "edge_id": "cipc_runner_loader",
+      "source": "runner_cipc",
+      "target": "loader_cipc",
+      "edge_type": "RUNNER_USES_SCENE_LOADER",
+      "status": "partially_supported",
+      "evidence": [{"evidence_type": "agent_inspection", "location_label": "example fixture", "detail": "Illustrative runner-loader edge.", "confidence": "medium"}]
+    }
+  ],
+  "canonical_requirements": [],
+  "telemetry_requirements": [],
+  "adapter_field_requirements": [],
+  "graph_summary": {}
+}

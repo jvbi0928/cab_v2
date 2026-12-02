@@ -1,0 +1,68 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "增加重力后重新收紧接缝并验证连续稳定",
+  "statement": "缝口可能在重力或其他负载加入后重新打开。所有初始化阶段都监测缝距；若静止但缝口超标，依据原生语义调整允许的缝合控制，保持当前重力并重新验证稳定窗口。不要只在最初 closing 阶段处理缝口。初始化期间的速度清零必须发生在真实观测之后；最终稳定和人体动作阶段不得清零或重新加载状态。",
+  "modules": [
+    "initialization",
+    "motion_and_time",
+    "seams_and_fit"
+  ],
+  "tags": [
+    "服装",
+    "缝合",
+    "重力",
+    "静置",
+    "稳定",
+    "重新打开",
+    "gravity",
+    "seam"
+  ],
+  "conditions": "历史 placed_ramp_v2 在正常重力下第 39 步发现约 2.06 mm 缝口，从系数 10 提至 100；随后无清零连续验证，最终约 0.3938 mm。只能作为反馈策略和该次数值参考。",
+  "limitations": "不能照抄第 39 步作为调参触发时刻；这是观测结果。改变控制使已有稳定窗口失效，不能拼接零散安静帧。短跑通过后冻结配置并沿用同一状态。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "外部维护者根据历史实验和实现记录整理；不是在线学习，也不是本轮内部 Agent 自主发现。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/garment_initialization_20261108.md",
+      "sha256": "db1d66ab429ddf94d4b6920dca53c7113ab178f58493b844ad7f6c93d71c8302"
+    },
+    {
+      "dataset_id": "historical_catalog",
+      "path": "20261109_catalog_nl_v3/short_ankle/simulation/dynamics_audit.json",
+      "sha256": "1f204a96c852873eee9073c4ef0e2e7b45d8b72f119dd8bb67d10581888ff2be"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "garment_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "garment.reclosure",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external agent, reviewed historical garment evidence"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

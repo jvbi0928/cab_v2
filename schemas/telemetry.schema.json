@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ClothBenchAgent Telemetry Schema",
+  "type": "object",
+  "required": [
+    "frame",
+    "time",
+    "step_time_ms",
+    "status_flag",
+    "success_flag",
+    "nonlinear_iters",
+    "linear_or_pcg_iters",
+    "line_search_iters",
+    "contact_proxy_count",
+    "energy",
+    "kinetic_energy",
+    "geometry_proxy",
+    "mesh_export_path",
+    "notes"
+  ],
+  "properties": {
+    "frame": {
+      "type": "string"
+    },
+    "time": {
+      "type": "string"
+    },
+    "step_time_ms": {
+      "type": "string"
+    },
+    "status_flag": {
+      "type": "string"
+    },
+    "success_flag": {
+      "type": "string"
+    },
+    "nonlinear_iters": {
+      "type": "string"
+    },
+    "linear_or_pcg_iters": {
+      "type": "string"
+    },
+    "line_search_iters": {
+      "type": "string"
+    },
+    "contact_proxy_count": {
+      "type": "string"
+    },
+    "energy": {
+      "type": "string"
+    },
+    "kinetic_energy": {
+      "type": "string"
+    },
+    "geometry_proxy": {
+      "type": "string"
+    },
+    "mesh_export_path": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

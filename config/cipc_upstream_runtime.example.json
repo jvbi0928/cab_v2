@@ -1,0 +1,8 @@
+{
+  "schema_version": "cipc-upstream-installation-v1",
+  "repository": "/absolute/path/to/reviewed-upstream/source",
+  "build": "/absolute/path/to/reviewed-upstream/build",
+  "restoration_plan": "/absolute/path/to/reviewed-upstream/plan.json",
+  "python": "/absolute/path/to/IPC/bin/python",
+  "reference": "/absolute/path/to/ClothBenchAgent/repository_references/cipc_upstream"
+}

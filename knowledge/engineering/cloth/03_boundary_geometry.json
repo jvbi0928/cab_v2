@@ -1,0 +1,72 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "固定点、整条边和有限宽夹持要检查真实集合",
+  "statement": "先用物理位置和局部坐标描述约束，再映射真实节点及目标。两角、零宽整边、有限面积夹持不是同一条件；物体旋转后夹持区域应随物体转。检查实际约束集合、是否误夹整张布、目标轨迹与约束漂移。减少固定点不保证产生更多褶皱；平铺且支撑不收拢的布可能保持近似平面。",
+  "modules": [
+    "assembly_constraints",
+    "geometry_coordinates"
+  ],
+  "tags": [
+    "固定点",
+    "夹持",
+    "整边",
+    "布带",
+    "支撑",
+    "褶皱",
+    "constraints",
+    "boundary"
+  ],
+  "conditions": "局部选择坐标、原生范围语义和实际加载顺序均明确后验证；静止约束与软移动约束误差语义分开。",
+  "limitations": "为了褶皱新增支撑收拢是新的运动任务，不是原任务材料修复。固定8/4/2节点的历史结论只适用于相应网格。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "维护者从已保存的实验记录或组件源码提炼；不是本轮内部 Agent 自主发现，不是在线学习机制。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/s02_boundary_adjustment_20261009.md",
+      "sha256": "54b7ec023d11eaa9ae2db3ff94e964c725aa688dd83936be358cae0465edb888"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/natural_clamp_20261107.md",
+      "sha256": "2885b4489882f5bdcad84ea7b756e4fa6545bbe2cb01ec1fbaaa327e96357edb"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/material_selection_20261009.md",
+      "sha256": "bea63ac31e44af748970f19ba9fa5ce54114eac02d9dbfd0cdb6976292c9966b"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "engineering_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "cloth.boundary_geometry",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external agent; source-reviewed engineering curation"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "启动报找不到文件时先区分工具路径、进程工作目录和宿主路径",
+  "statement": "文件已由工具写入但进程启动报 No such file or directory 时，先核对这次调用的挂载映射、cwd 和 argv，不能直接判定资产生成失败或求解器不支持。工具使用的工作区相对路径，不一定是子进程的相对路径。当前工作区把工具中的 work/ 映射为沙箱 /work，子进程也从 /work 启动；因此工具写 work/example.py 后，进程应调用 example.py 或 /work/example.py，而不是再加一层 work/。先用已有回执定位并修正路径，再重试同一有界诊断；不因路径错误改变几何、材料或完整实验方案。",
+  "modules": ["runtime_environment", "evidence_delivery"],
+  "tags": ["路径", "找不到文件", "工作目录", "启动", "沙箱", "cwd", "argv", "path", "No such file", "work/"],
+  "conditions": "适用于跨工具、容器或进程边界传递文件名。具体路径规则以当前工具契约和启动回执为准；所述 /work 是本框架被引用版本的例子，不是所有后端的固定约定。",
+  "limitations": "不能自动删除任意参数中的 work/ 前缀，也不能照搬宿主绝对路径绕过隔离。真正缺文件、权限不足、挂载缺失、解释器缺失需要分别诊断。此条是维护者整理的参考，未证明后续 Agent 必然采用或不再犯错。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "从两个内部试验的三次已留存路径失败、一次自主纠正和通用沙箱代码提炼；不是场景驱动答案，也不是在线学习机制。"
+  },
+  "evidence": [
+    {"dataset_id": "framework_development_docs", "path": "clothbenchagent/workspace_job.py", "sha256": "1f20c5aad2d950b888ba61e564cc163dafce88dfd5e67b15239ef935d7309886"},
+    {"dataset_id": "workspace_development", "path": "20261118_completion_tshirt_v1/workspace/owner/jobs/job_0006/process/stderr.txt", "sha256": "61e582fb5823d0188575746820afce936424b7a94240fc8e87df4c724ca474cf"},
+    {"dataset_id": "workspace_development", "path": "20261118_completion_tshirt_v1/workspace/owner/jobs/job_0022/process/stderr.txt", "sha256": "6318e4e6f3b380d39ef059a3ab3b570dd8f68dd8a854bcce3c665fc2ed1becca"},
+    {"dataset_id": "workspace_development", "path": "20261118_knowledge_tshirt_v2/workspace/owner/jobs/job_0007/spec.json", "sha256": "9d6e37588f9f4f26a603f0a435a72222d6528eb43e0ab5fbbf518a0e7ce23ad9"},
+    {"dataset_id": "workspace_development", "path": "20261118_knowledge_tshirt_v2/workspace/owner/jobs/job_0007/process/stderr.txt", "sha256": "786078e47d66136f7ae629ac1d73d854d43397cb564db843bc4574112359110d"},
+    {"dataset_id": "workspace_development", "path": "20261118_knowledge_tshirt_v2/workspace/owner/jobs/job_0008/spec.json", "sha256": "75e773b4f5baa9589d8a1baeedcae29bc3b6cc4345758745a6594196fd641ad6"},
+    {"dataset_id": "workspace_development", "path": "20261118_knowledge_tshirt_v2/workspace/owner/jobs/job_0008/process/process_result.json", "sha256": "66ebed630699bc153fe63c4d285366e44857a80aec6e573d165b964008ef4ae5"}
+  ],
+  "applicability": {
+    "stages": ["PREPARING", "READY", "EVALUATING", "REPAIRING"],
+    "source_groups": ["runtime_curated_20261119"],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {"entry_id": "runtime.path_namespaces", "number": 1, "supersedes": [], "conflicts_with": [], "editor": "external maintenance agent; repeated failure and source review"},
+  "details": {
+    "observations": [{"name": "retained_path_errors", "value": 3, "unit": "events", "scope": "两个内部试验中所引用的三个报错，不是总体失败率", "evidence_indices": [1, 2, 4]}],
+    "hypotheses": [],
+    "actions": [{"description": "先比较工具路径与真实 cwd/argv，保持试验语义不变，只修正当前启动路径。", "tool": "已有启动回执、文件清单和工具契约", "parameters": [], "preserved_conditions": "不修改场景、物理参数、权限或检查标准。", "verification": "核对纠正后的实际 argv 和退出回执；接口探测成功仍不等于完整仿真成功。"}],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

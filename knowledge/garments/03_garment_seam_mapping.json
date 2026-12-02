@@ -1,0 +1,68 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "纸样接缝对应与原生材料加载的核对方法",
+  "statement": "从纸样元数据保留裁片、边编号、边方向、端点和边内采样对应，不根据空间最近点猜缝线。统一局部和合并网格编号，核对插值权重与原生读回的接缝数量/顺序。人体固定节点与自由衣服节点分开；独立上衣和裤子没有跨衣物缝线。还要核对二维材料度量及三维摆放，防止把展开纸样直接当穿好衣物。",
+  "modules": [
+    "assembly_constraints",
+    "seams_and_fit",
+    "material_mapping"
+  ],
+  "tags": [
+    "服装",
+    "纸样",
+    "接缝",
+    "缝合",
+    "对应",
+    "方向",
+    "stitch",
+    "seam"
+  ],
+  "conditions": "已有生成器接缝语义和求解器加载接口可调查。CIPC 历史路径保留独立 v/vt 和显式 stitch，先初始化二维材料再加载三维位置；其他后端必须重新映射。",
+  "limitations": "不能把上游焊接接缝和本后端软弹簧视为相同操作。接缝数、索引基准和初始化顺序是版本相关信息，不是跨求解器硬编码规则。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "外部维护者根据历史实验和实现记录整理；不是在线学习，也不是本轮内部 Agent 自主发现。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/garment_fitting_20261108.md",
+      "sha256": "840bf73e99e12c005d8bf6ee08678acab23dc82de296951c1d64cd465d6fa041"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/outfit_initialization_search_20261109.md",
+      "sha256": "0249a9b164fc6dacce921b01b92ac701a8425d670999cc0dc58b90608221b556"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "garment_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "garment.seam_mapping",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external agent, reviewed historical garment evidence"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

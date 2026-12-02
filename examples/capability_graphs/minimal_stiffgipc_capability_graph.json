@@ -1,0 +1,66 @@
+{
+  "graph_schema_version": "1.0",
+  "solver": {
+    "name": "stiffGIPC",
+    "repository_label": "solver_repo",
+    "repository_path_label": "solver_repo",
+    "inspection_status": "completed"
+  },
+  "case": {
+    "case_slug": "gpu_contact_scalability",
+    "contract_id": "example:stiffgipc:gpu",
+    "task_contract": "contracts/task_contract.yaml"
+  },
+  "graph_status": "partial",
+  "created_by": "example_fixture",
+  "created_at": "2026-06-18T00:00:00Z",
+  "nodes": [
+    {
+      "node_id": "repo_stiffgipc",
+      "node_type": "SolverRepository",
+      "label": "stiffGIPC repository",
+      "status": "supported",
+      "source_basis": "readme_documented",
+      "evidence": [{"evidence_type": "readme", "location_label": "README.md", "detail": "GPU solver repository documentation.", "confidence": "high"}]
+    },
+    {
+      "node_id": "runner_stiffgipc",
+      "node_type": "Runner",
+      "label": "GPU contact benchmark runner",
+      "status": "partially_supported",
+      "source_basis": "native_example_field",
+      "evidence": [{"evidence_type": "native_example", "location_label": "source label: stiffGIPC benchmark scene", "detail": "Native GPU contact scene family.", "confidence": "medium"}],
+      "limitation": "Example fixture; full graph should cite exact runner source."
+    },
+    {
+      "node_id": "gpu_contact_scene",
+      "node_type": "NativeDriver",
+      "label": "track_specific_contact_scene",
+      "status": "partially_supported",
+      "source_basis": "native_example_field",
+      "evidence": [{"evidence_type": "native_example", "location_label": "source label: sorted mesh GPU scene", "detail": "Track-specific contact scene candidate.", "confidence": "medium"}]
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "stiff_repo_runner",
+      "source": "repo_stiffgipc",
+      "target": "runner_stiffgipc",
+      "edge_type": "REPOSITORY_HAS_RUNNER",
+      "status": "partially_supported",
+      "evidence": [{"evidence_type": "native_example", "location_label": "source label: stiffGIPC benchmark scene", "detail": "Illustrative edge.", "confidence": "medium"}]
+    },
+    {
+      "edge_id": "stiff_runner_driver",
+      "source": "runner_stiffgipc",
+      "target": "gpu_contact_scene",
+      "edge_type": "RUNNER_USES_NATIVE_DRIVER",
+      "status": "partially_supported",
+      "evidence": [{"evidence_type": "native_example", "location_label": "source label: sorted mesh GPU scene", "detail": "Illustrative edge.", "confidence": "medium"}]
+    }
+  ],
+  "canonical_requirements": [],
+  "telemetry_requirements": [],
+  "adapter_field_requirements": [],
+  "graph_summary": {}
+}

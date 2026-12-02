@@ -1,0 +1,18 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "repository_fact",
+  "title": "当前 CIPC 驱动：材料表与积分时钟不能只按名称映射",
+  "statement": "已阅读版本的构造器同时保存 cloth_*_iso 和另一组 cloth_* 参数表，前者另有 cloth_membEMult_iso；这些是原生参考表，不是当前任务的校准结果。advance_one_time_step(dt) 的求解器调用传 self.dt，局部 dt 还用于约束运动与时钟；当前本地驱动在启用 cba_recorder 时拒绝二者不一致。应结合实际原生示例和启动覆盖理解基础 E、膜系数与弯曲系数，不能只按相似字段名迁移或把函数实参当成唯一生效时间步。",
+  "modules": ["material_mapping", "motion_and_time", "numerics"],
+  "tags": ["repository", "CIPC", "cloth_membEMult_iso", "advance_one_time_step", "dt", "参数", "时间步", "材料表"],
+  "conditions": "仅适用于所列源码身份，主要出处为构造器 65–96 行、advance_one_time_step 的实际调用体。未指定工程值仍须由内部 Agent 比较目标尺寸、离散化、约束、载荷、接触与数值设置，再登记选择。",
+  "limitations": "没有推荐固定材料编号、统一刚度范围或通用 dt；没有证明该表适合某个目标。源码出现检查不证明另一构建也有该检查；可信状态中仍须核对实际有效值与时间。",
+  "status": "observed",
+  "origin": {"author": "external_agent", "description": "维护者于 2026-11-20 阅读配置仓库代码所得。明确源版本，不复用历史场景程序、资产或完整参数答案。"},
+  "evidence": [{"dataset_id": "configured_cipc_source", "path": "Python/Drivers/FEMDiscreteShellBase.py", "sha256": "cb55d470a0b102c2b648d63a868ab1bf223b8def8dd14bcf6a69fccb6d8ae364"}],
+  "applicability": {"stages": ["PREPARING", "READY", "EVALUATING", "REPAIRING"], "source_groups": ["repository_source_review_20261120"], "runtime_identity_digest": null, "binding_scope": "source_text_only"},
+  "case_record": null,
+  "revision": {"entry_id": "repository.cipc.material_clock", "number": 1, "supersedes": [], "conflicts_with": [], "editor": "External maintainer; retained source identity"},
+  "details": {"observations": [], "hypotheses": [], "actions": [], "dependencies": [{"kind": "source", "identity": "cb55d470a0b102c2b648d63a868ab1bf223b8def8dd14bcf6a69fccb6d8ae364", "relevance": "材料表、积分调用与本地时间一致性检查的原始来源。"}]},
+  "guidance_channel": "engineering_reference"
+}

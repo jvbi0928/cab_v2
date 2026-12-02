@@ -1,0 +1,1013 @@
+{
+  "schema_version": "repository-profile-v1",
+  "profile_id": "cipc.cpu_observer_20260924",
+  "profile_version": "1.2.0",
+  "definition_status": "confirmed",
+  "repository": {
+    "repository_id": "codim_ipc",
+    "display_name": "Codim-IPC local source with reviewed CBA observation port",
+    "source_root": "repository",
+    "version_identity": {
+      "kind": "source_manifest",
+      "value": "7af8b62628cbc458327593c7b0f070ac45252b8c33c68746afa99efc760c48d7",
+      "scope": "The 110 C++ translation/header sources recorded by the isolated observer build; Python drivers are pinned separately as source references and are not covered by this value.",
+      "dirty_state": "not_available",
+      "file_count": 110,
+      "manifest_artifact_id": "build_manifest",
+      "records_key": "source_hashes",
+      "path_mode": "absolute_under_repository",
+      "limitations": [
+        "The source directory has no Git metadata, so no commit or clean-worktree claim is made.",
+        "The build manifest is not a whole-repository manifest and excludes Python drivers and assets."
+      ]
+    },
+    "source_refs": [
+      "native_capture",
+      "runtime_snapshot",
+      "advance_capture",
+      "driver_advance"
+    ],
+    "limitations": [
+      "This profile covers the isolated double-precision CPU observation build and short audited probes only.",
+      "It is not evidence that every Codim-IPC scene, parameter domain, backend, or formal MSC task is supported."
+    ]
+  },
+  "source_refs": {
+    "native_capture": {
+      "root": "repository",
+      "path": "Library/FEM/Shell/CBA_OBSERVATION.h",
+      "sha256": "712876190e7307a02d4476140e1363c6be16a538a2fc9f6c0c31e98aca5b1a21",
+      "symbol": "CBA_Capture_Step",
+      "line": 25,
+      "context": "Stores completed-step convergence, time-step, residual, collision state and final IPC stencil data for later readback.",
+      "basis": "native_verified"
+    },
+    "runtime_snapshot": {
+      "root": "repository",
+      "path": "Library/FEM/Shell/DISCRETE_SHELL.h",
+      "sha256": "811d42556ca38add7500a4f6b24c25d3304a6c35e420dd13d9025683c54da5fd",
+      "symbol": "inline py::dict CBA_Runtime_Snapshot",
+      "line": 14,
+      "context": "Exports component mesh ranges, actual DBC state, position, velocity, mass, material, body force and completed-step observation state.",
+      "basis": "native_verified"
+    },
+    "advance_capture": {
+      "root": "repository",
+      "path": "Library/FEM/Shell/IMPLICIT_EULER.h",
+      "sha256": "779bb50ad366ccb9e78c63960ca145362dd8640a66d25110dca2e2edc56684bf",
+      "symbol": "CBA_Capture_Step",
+      "line": 1021,
+      "context": "Captures observation data at the end of the reviewed implicit-Euler step path.",
+      "basis": "native_verified"
+    },
+    "driver_advance": {
+      "root": "repository",
+      "path": "Python/Drivers/FEMDiscreteShellBase.py",
+      "sha256": "cb55d470a0b102c2b648d63a868ab1bf223b8def8dd14bcf6a69fccb6d8ae364",
+      "symbol": "Advance_One_Step_IE_Hinge_EIPC",
+      "line": 395,
+      "context": "Reviewed Python driver path invokes the instrumented implicit-Euler shell step.",
+      "basis": "native_verified"
+    },
+    "native_stack_example": {
+      "root": "repository",
+      "path": "Projects/FEMShell/18_sphere_on_cloth_stack.py",
+      "sha256": "099774f66ddb7db6d546611db2e15eb60aae131bbdee90b3782205a3ac2ddf45",
+      "symbol": "sim = Drivers.FEMDiscreteShellBase",
+      "line": 7,
+      "context": "Native example showing shell-stack and deformable-sphere construction order; its numerical values are examples, not benchmark defaults.",
+      "basis": "source_derived"
+    },
+    "controlled_stack_driver": {
+      "root": "repository",
+      "path": "Projects/FEMShell/multilayer_sphere_contact_benchmark.py",
+      "sha256": "cb656bed15b0b7a159fab278692b88077676003ba62f9362253f9a00acdde0b7",
+      "symbol": "sim = Drivers.FEMDiscreteShellBase",
+      "line": 66,
+      "context": "Configuration-driven short probe used by the recorded native observation audit.",
+      "basis": "native_verified"
+    },
+    "framework_reader": {
+      "root": "framework",
+      "path": "clothbenchagent/native_cipc.py",
+      "sha256": "7d4d409774fddea9e015dde6cdf5d6128b82d12b5c038ee640067f21bfbf7f96",
+      "symbol": "class CIPCRecorder",
+      "line": 241,
+      "context": "Validates the native ABI and audited driver modes, binds component ranges and writes raw cipc-native-v1 snapshots.",
+      "basis": "native_verified"
+    },
+    "framework_build_tool": {
+      "root": "framework",
+      "path": "tools/build_cipc_observer.py",
+      "sha256": "18d7e867c559c9d496567107427754032addd3422f85a7fbd9251654cbfb776e",
+      "symbol": "manifest =",
+      "line": 104,
+      "context": "Creates the isolated source/dependency manifest and builds without replacing the repository binary.",
+      "basis": "native_verified"
+    },
+    "framework_launcher": {
+      "root": "framework",
+      "path": "tools/launch_cipc_native.py",
+      "sha256": "b9a1772022dff1bd68dc0c48887cebe308fac6d22517d654eaaf60ede2662c34",
+      "symbol": "def validate_binary",
+      "line": 20,
+      "context": "Pins the JGSL binary hash and checks the reviewed native observation ABI before loading a confined driver.",
+      "basis": "native_verified"
+    },
+    "framework_observation_adapter": {
+      "root": "framework",
+      "path": "clothbenchagent/scene_verifier/observations.py",
+      "sha256": "897418165b966f794b2c5c82a50720ec9a9123fd109b194f1be6e6b28ec3e4be",
+      "symbol": "def _cipc_frames",
+      "line": 104,
+      "context": "Strictly reads the cipc-native-v1 JSONL stream and binds it to the execution run identity. v1.2 pins the dispatch extension for StiffGIPC; the CIPC reader itself is unchanged.",
+      "basis": "native_verified"
+    },
+    "tiny_shell_loader": {
+      "root": "repository",
+      "path": "Python/Drivers/FEMDiscreteShellBase.py",
+      "sha256": "cb55d470a0b102c2b648d63a868ab1bf223b8def8dd14bcf6a69fccb6d8ae364",
+      "symbol": "def add_shell_3D",
+      "line": 213,
+      "context": "Source-reviewed native API exercised by the registered tiny development run.",
+      "basis": "native_verified"
+    },
+    "tiny_volume_loader": {
+      "root": "repository",
+      "path": "Python/Drivers/FEMDiscreteShellBase.py",
+      "sha256": "cb55d470a0b102c2b648d63a868ab1bf223b8def8dd14bcf6a69fccb6d8ae364",
+      "symbol": "def add_object_3D",
+      "line": 255,
+      "context": "Source-reviewed native API exercised by the registered tiny development run.",
+      "basis": "native_verified"
+    },
+    "initial_dirichlet_api": {
+      "root": "repository",
+      "path": "Python/Drivers/FEMDiscreteShellBase.py",
+      "sha256": "cb55d470a0b102c2b648d63a868ab1bf223b8def8dd14bcf6a69fccb6d8ae364",
+      "symbol": "def set_DBC(",
+      "line": 326,
+      "context": "Source-reviewed native API exercised by the registered tiny development run.",
+      "basis": "native_verified"
+    },
+    "registry_geometry_auditor": {
+      "root": "framework",
+      "path": "tools/audit_registered_cipc_geometry.py",
+      "sha256": "fad21fc2169ce2a363287f2f811dd496d9ce484235f3799ec124cea7cf54d305",
+      "symbol": "def audit(",
+      "line": 17,
+      "context": "Independent authored expected coordinates/connectivity, not output reconstructed by the production reader.",
+      "basis": "native_verified"
+    }
+  },
+  "artifacts": {
+    "build_manifest": {
+      "root": "framework",
+      "path": "output/cipc_native_20260924_CQ3UqC/build/build_manifest.json",
+      "sha256": "2b6580b75fc6563ceb264ae5725003c4078bf2ca66fb0f18509720b571bd4336",
+      "media_type": "application/json",
+      "basis": "build",
+      "claim_scope": "Isolated compiler/runtime/dependency record and exact hash inventory of 110 compiled C++ sources."
+    },
+    "build_result": {
+      "root": "framework",
+      "path": "output/cipc_native_20260924_CQ3UqC/build/build_result.json",
+      "sha256": "63f53e1ac6fc78065aaa90be6bf8ea45b17732e89d612387e7bdda918205def6",
+      "media_type": "application/json",
+      "basis": "build",
+      "claim_scope": "Successful isolated compilation and unchanged source/original-binary checks; not scene acceptance."
+    },
+    "observer_binary": {
+      "root": "framework",
+      "path": "output/cipc_native_20260924_CQ3UqC/build/JGSL.cpython-310-x86_64-linux-gnu.so",
+      "sha256": "29532f60dbf336525334d6403db86cc3f0da4426ae45778219751a4c91610211",
+      "media_type": "application/x-sharedlib",
+      "basis": "build",
+      "claim_scope": "Exact isolated native module exercised by the recorded short CPU probes."
+    },
+    "native_audit": {
+      "root": "framework",
+      "path": "output/cipc_native_20260924_CQ3UqC/native_audit.json",
+      "sha256": "80309f971cc451f49a55b877921f7f76fde7288910e534457e34f8c2ef493dde",
+      "media_type": "application/json",
+      "basis": "native_run",
+      "claim_scope": "Fourteen development checks over short CPU probes; explicitly not complete or formal MSC acceptance."
+    },
+    "rebuilt_bindings": {
+      "root": "framework",
+      "path": "output/cipc_native_20260924_CQ3UqC/rebuilt_bindings.json",
+      "sha256": "18be1ae2fb3c3c6321d6c9043c2f06418f46be262c830a141ecfc938a7b2022a",
+      "media_type": "application/json",
+      "basis": "source_audit",
+      "claim_scope": "Source-symbol and binary binding record for the rebuilt observation path."
+    },
+    "contact_observations": {
+      "root": "framework",
+      "path": "output/cipc_native_20260924_CQ3UqC/contact_observe_on/observations/observations.jsonl",
+      "sha256": "cee9f76456bc268846b8c7bb466c72f4f15ce2b4567d00a4f1200ab570a50330",
+      "media_type": "application/x-ndjson",
+      "basis": "native_run",
+      "claim_scope": "Raw short-probe component state and completed-step pair-constraint observations."
+    },
+    "contact_execution": {
+      "root": "framework",
+      "path": "output/cipc_native_20260924_CQ3UqC/contact_observe_on/child_result.json",
+      "sha256": "dcbf9f32ef6146f7e4d99b11a38eac03e8fc74d1b96fa67e291020544dd36b86",
+      "media_type": "application/json",
+      "basis": "native_run",
+      "claim_scope": "Process result for the matching short contact probe."
+    },
+    "observer_on_snapshot": {
+      "root": "framework",
+      "path": "output/cipc_native_20260924_CQ3UqC/msc_observe_on/final_snapshot.json",
+      "sha256": "be8084a21ae7c613c3f9662c053f011927c969a06a2aecba607f17efaf612aa7",
+      "media_type": "application/json",
+      "basis": "native_run",
+      "claim_scope": "Final state for the short observer-enabled probe used in the bounded non-interference comparison."
+    },
+    "observer_off_snapshot": {
+      "root": "framework",
+      "path": "output/cipc_native_20260924_CQ3UqC/msc_observe_off/final_snapshot.json",
+      "sha256": "5dbddf8589630b1281e13aa0e1214e1c9ce970ef3f6ca24df79971201e26991a",
+      "media_type": "application/json",
+      "basis": "native_run",
+      "claim_scope": "Final state for the matching short observer-disabled probe; comparison is not a universal non-interference proof."
+    },
+    "registry_geometry_audit": {
+      "root": "framework",
+      "path": "output/v019_registry_native_20261103_03/known_geometry_audit_v2.json",
+      "sha256": "901b725d68aa351073f098988885e55d8350becd2e751ac99322f6fa6ce4abd2",
+      "media_type": "application/json",
+      "basis": "native_run",
+      "claim_scope": "Independent exact known vertices, connectivity, ranges and velocities for tiny OBJ/tet assets only."
+    },
+    "registry_native_run": {
+      "root": "framework",
+      "path": "output/v019_registry_native_20261103_03/scene_run/run_card.json",
+      "sha256": "4db86c2ebba78800c93a6b3e694ff5c818a516697b76d2d3abd25af34ef144ac",
+      "media_type": "application/json",
+      "basis": "native_run",
+      "claim_scope": "Registered observer real CPU development run: loaded/probe/formal, 11 checks, zero repair, .04 second window. Not MSC acceptance."
+    }
+  },
+  "builds": {
+    "isolated_cpu_double": {
+      "status": "verified",
+      "backend": {
+        "requested": "cpu",
+        "actual": "cpu",
+        "precision": "double",
+        "state_owner": "Host-resident JGSL FEM.DiscreteShell state on the reviewed serial CPU build.",
+        "completion_boundary": "The Python driver returns from Advance_One_Step_IE_Hinge_EIPC before CIPCRecorder captures the snapshot.",
+        "fallback_detection": "The build manifest and exact extension hash identify this CPU module; no GPU path is claimed by this profile."
+      },
+      "binary": {
+        "path_label": "isolated JGSL CPython 3.10 extension",
+        "sha256": "29532f60dbf336525334d6403db86cc3f0da4426ae45778219751a4c91610211"
+      },
+      "compiler": "g++ 9.4.0",
+      "runtime": "CPython 3.10.4; serial CPU dependency build",
+      "dependencies": [
+        "Exact dependency hashes are stored in build_manifest.",
+        "The isolated build reused the separately prepared successful dependency configuration."
+      ],
+      "source_refs": [
+        "framework_build_tool",
+        "framework_launcher",
+        "native_capture"
+      ],
+      "validation_artifact_ids": [
+        "build_manifest",
+        "build_result",
+        "observer_binary",
+        "native_audit"
+      ],
+      "limitations": [
+        "Only this exact CPU extension and recorded environment were built and exercised.",
+        "Compilation success alone does not grant scene or metric acceptance."
+      ]
+    }
+  },
+  "interfaces": {
+    "mesh_loaders": {
+      "category": "asset_loader",
+      "status": "partial",
+      "meaning": "Reviewed drivers load triangular shell OBJ assets and tetrahedral VTK assets in the recorded probes.",
+      "native_binding": "FEMDiscreteShellBase.add_shell_3D and add_object_3D as exercised by the pinned drivers.",
+      "units": [],
+      "prerequisites": [
+        "Use a pinned driver and asset inventory; do not infer support from a filename alone."
+      ],
+      "sampling_stage": "initialization",
+      "source_refs": [
+        "native_stack_example",
+        "controlled_stack_driver",
+        "driver_advance"
+      ],
+      "validation_artifact_ids": [
+        "native_audit",
+        "contact_observations"
+      ],
+      "supports_requirements": [
+        "triangle shell OBJ loading in the audited probe",
+        "tetrahedral VTK loading in the audited probe"
+      ],
+      "limitations": [
+        "No complete loader-format, preprocessing, remeshing, or index-preservation audit has been performed."
+      ]
+    },
+    "component_identity": {
+      "category": "object_identity",
+      "status": "verified",
+      "meaning": "Driver-returned component ranges are bound to stable task object IDs and checked against actual mesh ranges in the native snapshot.",
+      "native_binding": "CIPCRecorder.register plus CBA_Runtime_Snapshot component ranges.",
+      "units": [],
+      "prerequisites": [
+        "Register every task component before the first capture.",
+        "Retain the exact asset digest and native range."
+      ],
+      "sampling_stage": "initialization",
+      "source_refs": [
+        "runtime_snapshot",
+        "framework_reader",
+        "controlled_stack_driver"
+      ],
+      "validation_artifact_ids": [
+        "native_audit",
+        "contact_observations"
+      ],
+      "supports_requirements": [
+        "loaded object inventory",
+        "per-object mesh range",
+        "object-pair metric ownership"
+      ],
+      "limitations": [
+        "Only the audited cloth and deformable-volume representations are demonstrated by these artifacts."
+      ]
+    },
+    "coordinate_and_unit_contract": {
+      "category": "coordinates_units",
+      "status": "partial",
+      "meaning": "The adapter requires task coordinates declared in meters and emits world-coordinate observations, but the repository loader itself carries no independently verified unit metadata.",
+      "native_binding": "CIPCRecorder length_unit='m', coordinate_space='world', with explicit center_definition.",
+      "units": [
+        "m",
+        "s",
+        "kg",
+        "Pa",
+        "m/s",
+        "m/s2"
+      ],
+      "prerequisites": [
+        "The task-to-driver mapping must independently establish that input assets and parameters use the declared scale."
+      ],
+      "sampling_stage": "control_boundary",
+      "source_refs": [
+        "framework_reader",
+        "controlled_stack_driver"
+      ],
+      "validation_artifact_ids": [
+        "native_audit",
+        "contact_observations"
+      ],
+      "supports_requirements": [
+        "explicit observation coordinate space",
+        "explicit observation length unit"
+      ],
+      "limitations": [
+        "The evidence does not establish a repository-wide up axis or automatic unit conversion for arbitrary assets."
+      ]
+    },
+    "actual_dirichlet_state": {
+      "category": "index_constraints",
+      "status": "verified",
+      "meaning": "The native snapshot exposes the actual DBC vertex indices and motion state after initialization rather than trusting a requested fixed-region field.",
+      "native_binding": "CBA_Runtime_Snapshot DBC and DBCMotion output normalized by snapshot_rows.",
+      "units": [
+        "m",
+        "m/s"
+      ],
+      "prerequisites": [
+        "The selected driver path must pass CIPCRecorder's audited-mode guard."
+      ],
+      "sampling_stage": "completed_step",
+      "source_refs": [
+        "runtime_snapshot",
+        "framework_reader"
+      ],
+      "validation_artifact_ids": [
+        "native_audit",
+        "contact_observations"
+      ],
+      "supports_requirements": [
+        "actual constrained vertex set",
+        "actual static/free mode evidence"
+      ],
+      "limitations": [
+        "Alternate DBC update paths rejected by CIPCRecorder have not been audited."
+      ]
+    },
+    "effective_material_state": {
+      "category": "material_loading",
+      "status": "partial",
+      "meaning": "The native snapshot exports mass, elasticity entries and body force used by the audited path, while some higher-level shell parameters remain driver settings rather than complete native readback.",
+      "native_binding": "CBA_Runtime_Snapshot nodeAttr, elasticity, tetElasticity and bodyForce with CIPCRecorder settings.",
+      "units": [
+        "kg",
+        "Pa",
+        "m/s2"
+      ],
+      "prerequisites": [
+        "Use only the audited initialization and update path."
+      ],
+      "sampling_stage": "completed_step",
+      "source_refs": [
+        "runtime_snapshot",
+        "framework_reader",
+        "controlled_stack_driver"
+      ],
+      "validation_artifact_ids": [
+        "native_audit",
+        "contact_observations"
+      ],
+      "supports_requirements": [
+        "runtime mass and body-force evidence",
+        "bounded material-state diagnostics"
+      ],
+      "limitations": [
+        "No general equivalence mapping from other solvers' material models is established.",
+        "Not every configured shell parameter has an independent effective-state readback."
+      ]
+    },
+    "completed_step_clock": {
+      "category": "time_motion",
+      "status": "verified",
+      "meaning": "Observation records carry monotonic completed-step sequence, physical time and integrator dt for the audited path.",
+      "native_binding": "CBA_Capture_Step and CIPCRecorder.validate_snapshot_clock.",
+      "units": [
+        "s"
+      ],
+      "prerequisites": [
+        "Capture only after a returned native advance call.",
+        "Do not synthesize t=0 contact data."
+      ],
+      "sampling_stage": "completed_step",
+      "source_refs": [
+        "native_capture",
+        "advance_capture",
+        "framework_reader",
+        "driver_advance"
+      ],
+      "validation_artifact_ids": [
+        "native_audit",
+        "contact_observations"
+      ],
+      "supports_requirements": [
+        "completed-step time coverage",
+        "monotonic sampling",
+        "runtime-effective dt"
+      ],
+      "limitations": [
+        "Only the reviewed implicit-Euler driver path is accepted by this observer."
+      ]
+    },
+    "final_ipc_pair_constraints": {
+      "category": "contact",
+      "status": "verified",
+      "meaning": "For a completed, converged, collision-enabled step, final IPC stencils are assigned to registered component pairs and counted.",
+      "native_binding": "CBA_Capture_Step final constraint stencils plus CIPCRecorder vertex-owner mapping.",
+      "units": [
+        "1"
+      ],
+      "prerequisites": [
+        "collision_enabled is true",
+        "the step converged",
+        "all stencil vertices resolve to registered components"
+      ],
+      "sampling_stage": "completed_step",
+      "source_refs": [
+        "native_capture",
+        "advance_capture",
+        "framework_reader"
+      ],
+      "validation_artifact_ids": [
+        "native_audit",
+        "contact_observations",
+        "contact_execution"
+      ],
+      "supports_requirements": [
+        "registered object-pair native contact witness"
+      ],
+      "limitations": [
+        "The count is not force, impulse, penetration depth, continuous-time contact duration, or a cross-solver quality score."
+      ]
+    },
+    "cpu_execution_identity": {
+      "category": "execution",
+      "status": "verified",
+      "meaning": "The launcher loads one explicitly hash-pinned CPU JGSL extension and checks the reviewed observation ABI before executing a confined driver.",
+      "native_binding": "tools/launch_cipc_native.py validate_binary and ABI checks.",
+      "units": [],
+      "prerequisites": [
+        "Freeze repository, binary, driver, config, dependencies and assets in the candidate inventory."
+      ],
+      "sampling_stage": "initialization",
+      "source_refs": [
+        "framework_launcher",
+        "framework_build_tool"
+      ],
+      "validation_artifact_ids": [
+        "build_manifest",
+        "build_result",
+        "observer_binary",
+        "native_audit"
+      ],
+      "supports_requirements": [
+        "binary identity",
+        "reviewed native ABI availability",
+        "CPU backend identity for this build"
+      ],
+      "limitations": [
+        "No GPU or mixed backend is covered by this profile."
+      ]
+    },
+    "native_snapshot_stream": {
+      "category": "observation",
+      "status": "verified",
+      "meaning": "Raw native snapshots are written append-only as cipc-native-v1 JSONL and read under the matching execution run identity.",
+      "native_binding": "CIPCRecorder.capture and scene_verifier.observations._cipc_frames.",
+      "units": [
+        "m",
+        "s",
+        "kg",
+        "Pa",
+        "m/s",
+        "m/s2",
+        "1"
+      ],
+      "prerequisites": [
+        "The SceneSession-owned run ID and output directory must match the stream.",
+        "The exact registered reader must parse the stream."
+      ],
+      "sampling_stage": "completed_step",
+      "source_refs": [
+        "framework_reader",
+        "framework_observation_adapter"
+      ],
+      "validation_artifact_ids": [
+        "native_audit",
+        "contact_observations",
+        "contact_execution"
+      ],
+      "supports_requirements": [
+        "raw native state evidence",
+        "source-bound normalized observations"
+      ],
+      "limitations": [
+        "The non-interference comparison covers only one short CPU input and time window, not all scenes or performance."
+      ]
+    },
+    "tiny_probe_loader": {
+      "category": "asset_loader",
+      "status": "verified",
+      "meaning": "Exact known tiny OBJ triangle square and VTK single tetrahedron loaded through the pinned benchmark driver with audited indexing and world coordinates.",
+      "native_binding": "FEMDiscreteShellBase.add_shell_3D / add_object_3D (tiny probe assets only)",
+      "units": [
+        "m"
+      ],
+      "prerequisites": [
+        "Use the exact inventoried development assets and audited driver."
+      ],
+      "sampling_stage": "initialization",
+      "source_refs": [
+        "tiny_shell_loader",
+        "tiny_volume_loader",
+        "controlled_stack_driver",
+        "registry_geometry_auditor"
+      ],
+      "validation_artifact_ids": [
+        "registry_geometry_audit",
+        "registry_native_run"
+      ],
+      "supports_requirements": [
+        "development loaded object inventory and mesh topology"
+      ],
+      "limitations": [
+        "Does not establish arbitrary OBJ/VTK support, remeshing, material preservation, or MSC loader readiness."
+      ],
+      "scope_constraints": {
+        "package_ids": [
+          "cipc_registry_development_probe"
+        ],
+        "asset_sha256_allowlist": [
+          "80d3c00992b7228ce725135dab8c6f296fa433431229bd747763285bf7dd8ee6",
+          "40dcb29c796b00fe4d35790dce2af77ba7ac4d3d6be9913bdb20d66d4eba1011"
+        ]
+      }
+    },
+    "tiny_probe_constraints": {
+      "category": "index_constraints",
+      "status": "verified",
+      "meaning": "The pinned driver selects the fully loaded base before loading free components; actual DBC and all vertex positions are independently read after loading and steps.",
+      "native_binding": "FEMDiscreteShellBase.set_DBC before loading the free layer and body (tiny probe only)",
+      "units": [
+        "m"
+      ],
+      "prerequisites": [
+        "Constraint activation occurs after base load and before other components."
+      ],
+      "sampling_stage": "initialization",
+      "source_refs": [
+        "initial_dirichlet_api",
+        "controlled_stack_driver",
+        "runtime_snapshot"
+      ],
+      "validation_artifact_ids": [
+        "registry_native_run",
+        "registry_geometry_audit"
+      ],
+      "supports_requirements": [
+        "tiny probe base fixed and remaining components free"
+      ],
+      "limitations": [
+        "No arbitrary spatial-region or alternate update-path support is inferred."
+      ],
+      "scope_constraints": {
+        "package_ids": [
+          "cipc_registry_development_probe"
+        ],
+        "asset_sha256_allowlist": [
+          "80d3c00992b7228ce725135dab8c6f296fa433431229bd747763285bf7dd8ee6",
+          "40dcb29c796b00fe4d35790dce2af77ba7ac4d3d6be9913bdb20d66d4eba1011"
+        ]
+      }
+    }
+  },
+  "native_examples": {
+    "native_sphere_on_stack": {
+      "status": "partial",
+      "purpose": "Repository-native reference for constructing a fixed base shell, multiple free shells, a deformable sphere, material initialization and OIPC initialization.",
+      "entry_source_ref": "native_stack_example",
+      "related_source_refs": [
+        "driver_advance"
+      ],
+      "initialization_order": [
+        "create FEMDiscreteShellBase",
+        "add base shell and set DBC",
+        "add free shell layers and deformable sphere",
+        "set time/collision controls",
+        "initialize shell material, added object and OIPC",
+        "run"
+      ],
+      "parameter_locations": [
+        "command-line values and assignments in Projects/FEMShell/18_sphere_on_cloth_stack.py"
+      ],
+      "prerequisites": [
+        "Resolve assets relative to the native FEMShell project layout."
+      ],
+      "validation_artifact_ids": [],
+      "limitations": [
+        "The example was inspected as source but is not the exact driver represented by the 2026-09-24 native audit.",
+        "Its parameter values must not be copied as target-scene truth."
+      ]
+    },
+    "controlled_short_probe": {
+      "status": "verified",
+      "purpose": "Configuration-driven sphere-on-layered-cloth probe with explicit native observation registration and isolated outputs.",
+      "entry_source_ref": "controlled_stack_driver",
+      "related_source_refs": [
+        "framework_reader",
+        "framework_launcher",
+        "driver_advance"
+      ],
+      "initialization_order": [
+        "load strict JSON configuration",
+        "create FEMDiscreteShellBase and enable reviewed observer when authorized",
+        "load/register base shell, free layers and deformable sphere",
+        "set time and collision controls",
+        "initialize shell material, added object and OIPC",
+        "run and write isolated artifacts"
+      ],
+      "parameter_locations": [
+        "frozen JSON configuration consumed by the pinned controlled driver"
+      ],
+      "prerequisites": [
+        "Use the exact observer binary and launcher identity in this profile.",
+        "Keep the short-probe scope separate from formal MSC acceptance."
+      ],
+      "validation_artifact_ids": [
+        "native_audit",
+        "contact_observations",
+        "contact_execution"
+      ],
+      "limitations": [
+        "Only the recorded short CPU configurations and time window were validated."
+      ]
+    }
+  },
+  "metrics": {
+    "ipc_final_constraint_count": {
+      "metric_version": "1.0.0",
+      "status": "verified",
+      "quantity_kind": "count",
+      "unit": "1",
+      "object_scope": "object_pair",
+      "sampling_stage": "completed_step",
+      "prerequisites": [
+        "collision enabled",
+        "native step converged",
+        "completed-step capture",
+        "registered component ownership for every stencil vertex"
+      ],
+      "meaning": "Number of stencils in the final Newton IPC constraint set whose vertices belong to the specified two registered components.",
+      "reader_id": "cipc_native_jsonl",
+      "observation_kind": "contact",
+      "check_use": "predicate_evidence",
+      "supported_predicates": [
+        "interaction.contact_occurrence@1.1"
+      ],
+      "source_refs": [
+        "native_capture",
+        "advance_capture",
+        "framework_reader",
+        "framework_observation_adapter"
+      ],
+      "validation_artifact_ids": [
+        "native_audit",
+        "contact_observations",
+        "contact_execution"
+      ],
+      "limitations": [
+        "No value is emitted at initialization or for non-converged/collision-disabled steps.",
+        "Zero on an eligible sampled step is not a continuous-time no-contact proof.",
+        "The value is not force, impulse, penetration or contact quality."
+      ]
+    },
+    "actual_dirichlet_vertex_state": {
+      "metric_version": "1.0.0",
+      "status": "verified",
+      "quantity_kind": "state",
+      "unit": "1",
+      "object_scope": "component",
+      "sampling_stage": "completed_step",
+      "prerequisites": [
+        "audited driver mode",
+        "component range and actual DBC readback available"
+      ],
+      "meaning": "Per-component membership and motion state derived from the actual native DBC arrays, not the requested selector.",
+      "reader_id": "cipc_native_jsonl",
+      "observation_kind": "constraint",
+      "check_use": "diagnostic_only",
+      "supported_predicates": [],
+      "source_refs": [
+        "runtime_snapshot",
+        "framework_reader",
+        "framework_observation_adapter"
+      ],
+      "validation_artifact_ids": [
+        "native_audit",
+        "contact_observations"
+      ],
+      "limitations": [
+        "A task-specific selector-to-vertex comparison remains necessary before using this state for a formal boundary-condition verdict."
+      ]
+    }
+  },
+  "observers": {
+    "cipc_native_v1": {
+      "observer_version": "1.0.0",
+      "status": "verified",
+      "reader_id": "cipc_native_jsonl",
+      "repository_version_values": [
+        "7af8b62628cbc458327593c7b0f070ac45252b8c33c68746afa99efc760c48d7"
+      ],
+      "execution_modes": [
+        "cpu"
+      ],
+      "configuration_fields": {
+        "adapter": {
+          "type": "string",
+          "required": true,
+          "allowed_values": [
+            "cipc-native-v1"
+          ],
+          "unit": null,
+          "meaning": "Selects the reviewed adapter identity; this profile does not itself authorize runtime dispatch."
+        },
+        "center_definition": {
+          "type": "string",
+          "required": true,
+          "allowed_values": [
+            "centroid",
+            "bbox_center",
+            "center_of_mass"
+          ],
+          "unit": null,
+          "meaning": "Explicit definition used for normalized object-center observations."
+        },
+        "length_unit": {
+          "type": "string",
+          "required": true,
+          "allowed_values": [
+            "m"
+          ],
+          "unit": null,
+          "meaning": "Declared task-coordinate length unit accepted by this first adapter."
+        }
+      },
+      "output_artifacts": [
+        "native/observations.jsonl with cipc-native-v1 records"
+      ],
+      "observation_kinds": [
+        "object_state",
+        "constraint",
+        "effective_parameter",
+        "metric",
+        "contact",
+        "position",
+        "bounds",
+        "vertex_positions",
+        "mesh_topology",
+        "constraint_dofs",
+        "numerical_state"
+      ],
+      "authoritative_state": "Native FEM.DiscreteShell arrays and completed-step observation state returned by the hash-pinned JGSL module.",
+      "sampling_stage": "completed_step",
+      "completion_boundary": "Synchronous return from the reviewed native advance call followed by recorder capture.",
+      "readback": "In-process pybind snapshot copied into append-only JSONL, then strict execution-owned parsing.",
+      "source_refs": [
+        "native_capture",
+        "runtime_snapshot",
+        "advance_capture",
+        "driver_advance",
+        "framework_reader",
+        "framework_launcher",
+        "framework_observation_adapter"
+      ],
+      "validation_artifact_ids": [
+        "observer_binary",
+        "native_audit",
+        "contact_observations",
+        "contact_execution",
+        "observer_on_snapshot",
+        "observer_off_snapshot",
+        "registry_native_run",
+        "registry_geometry_audit"
+      ],
+      "limitations": [
+        "Alternate static, split, flow, sequential-DBC and other rejected update paths are not audited.",
+        "GPU and mixed execution are not registered.",
+        "Non-interference is bounded to the recorded short CPU comparison."
+      ]
+    }
+  },
+  "readiness": {
+    "capability": {
+      "status": "partial",
+      "validated_scope": "The audited CPU path expressed layered shell cloth, a free deformable sphere, collision, actual DBC state and completed-step native state for short probes.",
+      "source_refs": [
+        "native_stack_example",
+        "controlled_stack_driver",
+        "runtime_snapshot",
+        "driver_advance"
+      ],
+      "validation_artifact_ids": [
+        "native_audit",
+        "contact_observations"
+      ],
+      "gaps": [
+        "whole_repository_identity",
+        "general_loader_and_units",
+        "formal_msc_scope"
+      ]
+    },
+    "adaptation": {
+      "status": "partial",
+      "validated_scope": "One configuration-driven multilayer-sphere driver and isolated CPU build/launch path were exercised.",
+      "source_refs": [
+        "controlled_stack_driver",
+        "framework_build_tool",
+        "framework_launcher"
+      ],
+      "validation_artifact_ids": [
+        "build_manifest",
+        "build_result",
+        "observer_binary",
+        "native_audit"
+      ],
+      "gaps": [
+        "general_driver_modes",
+        "formal_msc_scope"
+      ]
+    },
+    "observation": {
+      "status": "partial",
+      "validated_scope": "Short CPU probes produced source-bound component, DBC, state, time and final pair-constraint evidence with a bounded on/off comparison.",
+      "source_refs": [
+        "native_capture",
+        "runtime_snapshot",
+        "advance_capture",
+        "framework_reader",
+        "framework_observation_adapter"
+      ],
+      "validation_artifact_ids": [
+        "native_audit",
+        "contact_observations",
+        "observer_on_snapshot",
+        "observer_off_snapshot"
+      ],
+      "gaps": [
+        "general_driver_modes",
+        "gpu_observation",
+        "formal_msc_scope"
+      ]
+    }
+  },
+  "gaps": {
+    "whole_repository_identity": {
+      "area": "identity",
+      "status": "open",
+      "description": "No Git metadata or whole-tree manifest exists; compiled C++ sources and cited Python drivers are pinned separately.",
+      "blocking_for": [
+        "claiming a commit identity",
+        "claiming an unchanged whole repository"
+      ],
+      "source_refs": [
+        "framework_build_tool",
+        "controlled_stack_driver"
+      ],
+      "artifact_refs": [
+        "build_manifest"
+      ]
+    },
+    "general_loader_and_units": {
+      "area": "capability",
+      "status": "open",
+      "description": "The complete loader/preprocessing behavior, repository-wide axis convention and automatic unit semantics have not been audited.",
+      "blocking_for": [
+        "unqualified arbitrary asset support",
+        "implicit coordinate or unit conversion"
+      ],
+      "source_refs": [
+        "native_stack_example",
+        "controlled_stack_driver"
+      ],
+      "artifact_refs": [
+        "native_audit"
+      ]
+    },
+    "general_driver_modes": {
+      "area": "adaptation",
+      "status": "open",
+      "description": "Several alternate update paths are deliberately rejected by CIPCRecorder and have no validated observation adapter.",
+      "blocking_for": [
+        "alternate DBC modes",
+        "static, split, flow and other rejected driver paths"
+      ],
+      "source_refs": [
+        "framework_reader",
+        "driver_advance"
+      ],
+      "artifact_refs": [
+        "native_audit"
+      ]
+    },
+    "gpu_observation": {
+      "area": "backend",
+      "status": "open",
+      "description": "No GPU or mixed C-IPC build, backend-state proof, completion event or readback path is covered by this evidence set.",
+      "blocking_for": [
+        "GPU execution claims",
+        "GPU observation registration",
+        "CPU/GPU performance comparison"
+      ],
+      "source_refs": [
+        "framework_build_tool",
+        "framework_reader"
+      ],
+      "artifact_refs": [
+        "build_manifest",
+        "native_audit"
+      ]
+    },
+    "formal_msc_scope": {
+      "area": "validation",
+      "status": "open",
+      "description": "The native audit explicitly covers short development probes and is not complete or formal MSC acceptance.",
+      "blocking_for": [
+        "formal MSC acceptance",
+        "universal observer non-interference",
+        "full parameter-domain validation"
+      ],
+      "source_refs": [
+        "controlled_stack_driver",
+        "framework_reader"
+      ],
+      "artifact_refs": [
+        "native_audit",
+        "observer_on_snapshot",
+        "observer_off_snapshot"
+      ]
+    }
+  }
+}

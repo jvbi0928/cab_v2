@@ -1,0 +1,67 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "人体衣物摆放先统一量体与仿真坐标",
+  "statement": "人体是摆放和碰撞参照，接缝连接衣片而不是把衣服固定到人体。先读量体、导出人体、动作首帧与衣片的单位、轴向、原点和变换；在统一坐标中比较包围盒及颈肩腰胯参照，再核对实际加载结果。无表面相交不等于衣服包围人体。旧失败中衣片 Y=0.924..1.264 m、人体 Y=-0.750..0.739 m，不能先归因于缝合刚度。",
+  "modules": [
+    "geometry_coordinates",
+    "assembly_constraints"
+  ],
+  "tags": [
+    "服装",
+    "人体",
+    "衣服",
+    "对齐",
+    "摆放",
+    "body",
+    "garment",
+    "coordinates"
+  ],
+  "conditions": "可复用量体与原生坐标转换知识；人体版本、姿态或生成器坐标改变时重新测量。标志点区分实测、声明和估计。",
+  "limitations": "不能把旧人体的绝对位置或上下偏移作为任意人体默认；不要同时在导出和原生加载时重复变换。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "外部维护者根据历史实验和实现记录整理；不是在线学习，也不是本轮内部 Agent 自主发现。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/development/garment_experience_review_20261117.md",
+      "sha256": "2fbdcd1f0a2bc3092f7a50f47a354d69199d1563332eb7981789ffb05fd13614"
+    },
+    {
+      "dataset_id": "historical_catalog",
+      "path": "20261109_catalog_nl_v3/short_ankle/production/measurement_body_binding.json",
+      "sha256": "bb96c814dd4b616bcb8e133d414232a7515af1eb0e123b640d1ca703e5991e21"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "garment_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "garment.body_frames",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external agent, reviewed historical garment evidence"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

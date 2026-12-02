@@ -1,0 +1,36 @@
+{
+  "task_id": "case_demo_drag",
+  "case_name": "Demo Drag Case",
+  "agent_actions": [
+    "inspect repository-facing artifact labels",
+    "prepare benchmark-facing telemetry requirements",
+    "construct audit and summary package"
+  ],
+  "files_inspected": [
+    "not recorded"
+  ],
+  "files_created": [
+    "task spec",
+    "audit report",
+    "summary package"
+  ],
+  "scripts_generated": [
+    "unavailable"
+  ],
+  "commands_executed": [
+    "not recorded"
+  ],
+  "issues_detected": [
+    "geometry quantity must remain a diagnostic proxy"
+  ],
+  "warnings": [
+    "Agent did not validate physical correctness autonomously.",
+    "Agent did not modify physical solver logic."
+  ],
+  "human_review_items": [
+    "confirm geometry proxy wording",
+    "confirm no physical logic was modified"
+  ],
+  "final_status": "requires final author confirmation",
+  "notes": "Example work log for framework testing."
+}

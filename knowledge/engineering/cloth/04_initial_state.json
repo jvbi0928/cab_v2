@@ -1,0 +1,67 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "初始模型进入求解器后仍要核对参考形状和物理量",
+  "statement": "区分资产几何、原生加载状态和第一次积分实际输入。按当前材料模型检查单位/缩放、拓扑、静止参考形状、质量、外力、约束及可用弯曲邻接。历史平面壳逐项重算均吻合仍出现停动，故初始化正确不证明后续数值正确。完整初态还可能依赖进程缓存；清空观测日志不能冒充新进程或完整恢复。",
+  "modules": [
+    "initialization",
+    "mesh_discretization",
+    "material_mapping"
+  ],
+  "tags": [
+    "初态",
+    "初始化",
+    "参考形状",
+    "质量",
+    "缓存",
+    "rest",
+    "initialization"
+  ],
+  "conditions": "使用当前求解器已核验的原生读取能力；没有某项证据则记缺失，不拿配置自报值替代。",
+  "limitations": "平面壳零应变和面积质量关系不能套用有预应变服装或体网格。缓存限制来自特定实现，不要求所有求解器每次重启。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "维护者从已保存的实验记录或组件源码提炼；不是本轮内部 Agent 自主发现，不是在线学习机制。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/cipc_initial_state_material_20261105.md",
+      "sha256": "9801d00180a3c13d3c85106224e96e1c307fb2eab60492bdcf7a295af7559f30"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/development/workspace_diagnostics_resume_20261116.md",
+      "sha256": "3da8913ce45d477a2a4c5cb797c52b8b2de982f50e4023ca0d24df070fd300c1"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "engineering_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "cloth.initial_state",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external agent; source-reviewed engineering curation"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

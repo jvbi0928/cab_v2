@@ -1,0 +1,136 @@
+{
+  "case_name": "Demo Drag Case",
+  "task_id": "case_demo_drag",
+  "task_type": "geometry_audit_and_proxy_normalization",
+  "mode": "artifact-construction mode",
+  "solver": "DemoSolver",
+  "scene": "Example localized contact case",
+  "input_labels": [
+    "demo sharp-edge execution artifacts",
+    "demo telemetry instrumentation outputs"
+  ],
+  "required_outputs": [
+    "paper-safe summary table",
+    "geometry audit note"
+  ],
+  "allowed_agent_actions": [
+    "repository inspection",
+    "non-physical telemetry instrumentation",
+    "export standardization",
+    "parser generation",
+    "summary construction",
+    "audit-package generation"
+  ],
+  "forbidden_physical_modifications": [
+    "contact formulation",
+    "friction law",
+    "material model",
+    "time integration scheme",
+    "solver stopping criteria",
+    "collision response logic"
+  ],
+  "required_telemetry": [
+    "frame",
+    "time",
+    "step_time_ms",
+    "status_flag",
+    "geometry_proxy"
+  ],
+  "required_benchmark_artifacts": [
+    "task spec",
+    "telemetry index row",
+    "audit report",
+    "paper-safe table row"
+  ],
+  "success_criteria": [
+    "telemetry availability is declared",
+    "proxy wording is benchmark-safe",
+    "human review checkpoint is prepared"
+  ],
+  "failure_conditions": [
+    "required telemetry unavailable",
+    "required benchmark artifacts unavailable",
+    "metric-safety or claim-boundary risk unresolved",
+    "human review checkpoint not prepared"
+  ],
+  "human_review_checkpoints": [
+    "confirm geometry proxy wording",
+    "confirm no physical logic was modified"
+  ],
+  "agent_output_label": "benchmark-level demo drag artifact package",
+  "notes": "benchmark-level artifacts generated through the ClothBenchAgent workflow from solver repositories, agent-instrumented outputs, and case-study execution artifacts.",
+  "completeness": {
+    "raw_data": "yes",
+    "task_spec": "yes",
+    "normalized_telemetry": "yes",
+    "audit_report": "yes",
+    "plot_source_csv": "no",
+    "keyframes": "no",
+    "human_review": "yes",
+    "final_paper_table": "yes"
+  },
+  "telemetry_coverage": {
+    "frame": "yes",
+    "time": "yes",
+    "step_time": "yes",
+    "iterations": "unavailable",
+    "contact_proxy": "unavailable",
+    "energy_or_kinetic": "unavailable",
+    "geometry_proxy": "yes",
+    "status_or_failure_report": "yes",
+    "mesh_or_keyframe": "unavailable",
+    "missing_fields": "iterations; contact proxy count; keyframe bundle unavailable"
+  },
+  "instrumentation_summary": {
+    "missing_required_telemetry": "standardized geometry-proxy export and paper-safe summary fields",
+    "modified_file_type": "logging routine / parser script / summary generator",
+    "agent_patch_description": "telemetry parser generation, export standardization, summary construction, and audit-package generation for a localized contact benchmark case",
+    "physical_logic_modified": "No",
+    "generated_output_artifact": "benchmark-level demo drag artifact package",
+    "human_verification": "requires final author confirmation",
+    "evidence_location": "demo telemetry instrumentation outputs + Demo Drag Case audit report"
+  },
+  "before_after_metric_audit": [
+    {
+      "initial_risk_or_unsafe_interpretation": "geometry quantity could be overclaimed as a strict contact guarantee",
+      "agent_assisted_audit_finding": "available evidence supports external diagnostic proxy wording only",
+      "revised_metric_or_wording": "geometry diagnostic proxy",
+      "benchmark_artifact_updated": "benchmark-level demo drag artifact package",
+      "human_decision": "requires final author confirmation"
+    }
+  ],
+  "action_trace_examples": [
+    {
+      "step_index": 1,
+      "agent_action": "inspect repository and artifact labels",
+      "input_artifact": "demo sharp-edge execution artifacts",
+      "output_artifact": "artifact inventory",
+      "human_check": "required"
+    },
+    {
+      "step_index": 2,
+      "agent_action": "construct paper-safe audit and summary artifacts",
+      "input_artifact": "artifact inventory",
+      "output_artifact": "benchmark-level demo drag artifact package",
+      "human_check": "required"
+    }
+  ],
+  "human_review_outcomes": [
+    {
+      "review_item": "confirm geometry proxy wording",
+      "agent_generated_recommendation": "benchmark-level demo drag artifact package",
+      "author_decision": "requires final author confirmation",
+      "final_status": "requires final author confirmation",
+      "manuscript_action": "confirm wording before submission",
+      "notes": "not recorded"
+    },
+    {
+      "review_item": "confirm no physical logic was modified",
+      "agent_generated_recommendation": "benchmark-level demo drag artifact package",
+      "author_decision": "requires final author confirmation",
+      "final_status": "requires final author confirmation",
+      "manuscript_action": "confirm instrumentation boundary before submission",
+      "notes": "not recorded"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "裁片初始摆放检查接缝路径而不只检查穿插",
+  "statement": "按裁片语义和人体表面放置前后身片、袖片、裤片，保留纸样材料坐标、缝边身份和方向。可调用 garment.place 做刚性摆放；它不是穿衣成功保证。比较初始缝距最大值/RMS、人体和非邻接布片交叉、缝合连线是否穿过人体，初步通过后仍检查最早真实积分状态。改善初态仅在新候选积分前执行，不能移动运行中的布片掩盖失败。",
+  "modules": [
+    "geometry_coordinates",
+    "seams_and_fit",
+    "contact_friction"
+  ],
+  "tags": [
+    "服装",
+    "裁片",
+    "摆放",
+    "初态",
+    "缝合",
+    "人体",
+    "placement",
+    "seam"
+  ],
+  "conditions": "适用于保持材料度量的纸样装配。旧平面工具只沿法向刚性平移；需旋转时保持长度、绕向、拓扑并重新审计。",
+  "limitations": "历史初始最大缝距从 0.55 m 降至 0.2267 m 只证明该次摆放改善，不是通用最佳缝距。初态零交叉不能保证后续缝合零交叉。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "外部维护者根据历史实验和实现记录整理；不是在线学习，也不是本轮内部 Agent 自主发现。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/garment_initialization_20261108.md",
+      "sha256": "db1d66ab429ddf94d4b6920dca53c7113ab178f58493b844ad7f6c93d71c8302"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/development/garment_experience_review_20261117.md",
+      "sha256": "2fbdcd1f0a2bc3092f7a50f47a354d69199d1563332eb7981789ffb05fd13614"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "garment_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "garment.placement",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external agent, reviewed historical garment evidence"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

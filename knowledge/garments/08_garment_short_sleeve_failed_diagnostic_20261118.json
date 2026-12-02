@@ -1,0 +1,90 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "case",
+  "title": "失败案例 短袖缝距闭合仍有初始化早期交叉",
+  "statement": "内部短袖诊断把缝距降到第二步约 0.29424 mm、第三步约 0.11294 mm，但第一步有 9 对非邻接衣片交叉，未提交完整目标，也未执行静置和人体动作。另一个每步按固定表递增缝合系数的诊断在第三步出现 3 对交叉，不能据此否定观测驱动的全部渐进策略。",
+  "modules": [
+    "initialization",
+    "seams_and_fit",
+    "contact_friction"
+  ],
+  "tags": [
+    "服装",
+    "短袖",
+    "失败",
+    "缝合",
+    "初始化",
+    "穿插",
+    "ramp",
+    "seam"
+  ],
+  "conditions": "20261118 内部试验的新生成短袖、当前构建及每状态几何政策。Agent handoff 中的结果表和实际诊断程序可定位；没有完整仿真成功。",
+  "limitations": "handoff 对第二三步 raw seam-related 非零的解释过度；其 nonadjacent 已为零。保留第一步真实失败，不以 raw 计数增加失败理由。外部纠正解释不改写旧结果，根因尚未确定。",
+  "status": "observed",
+  "origin": {
+    "author": "internal_agent",
+    "description": "试验由内部 Agent 编写；外部维护者按已留存表格、程序和旧成功审计整理并纠正指标解释。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "workspace_development",
+      "path": "20261118_completion_tshirt_v1/workspace/work/handoff.md",
+      "sha256": "ebd94fe3a3cffa15afbddba26e9f1bcec0d0acd1a25fbbd25a03afaf06beb9fd"
+    },
+    {
+      "dataset_id": "workspace_development",
+      "path": "20261118_completion_tshirt_v1/workspace/work/probe_gradual_stitch.py",
+      "sha256": "f37fadfdfbab284d909afb05fbb675706d0c94a6cfa1b4dc9ff23314db4ee1c4"
+    },
+    {
+      "dataset_id": "historical_catalog",
+      "path": "20261109_catalog_nl_v3/short_ankle/simulation/dynamics_audit.json",
+      "sha256": "1f204a96c852873eee9073c4ef0e2e7b45d8b72f119dd8bb67d10581888ff2be"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "garment_curated_20261118"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": {
+    "raw_status": "STOPPED",
+    "initialization_gate_passed": null,
+    "dynamics_gate_passed": null,
+    "errors": null,
+    "source_schema": "workspace diagnostic handoff",
+    "evidence_scope": "诊断前缀和作者交接；没有正式目标验收，不能把诊断完成等同完整仿真。"
+  },
+  "revision": {
+    "entry_id": "garment.short_sleeve_failed_diagnostic_20261118",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external agent, reviewed historical garment evidence"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [
+      {
+        "claim": "只要最终缝距闭合，初始化过程便合格",
+        "status": "rejected",
+        "support": [],
+        "counterevidence": [
+          0
+        ],
+        "discriminating_check": "核对最早异常状态的人体和非邻接布片交叉，不能只看最后一帧。"
+      }
+    ],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

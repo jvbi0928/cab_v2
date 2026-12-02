@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ClothBenchAgent Human Review Schema",
+  "type": "object",
+  "required": [
+    "review_item",
+    "agent_generated_recommendation",
+    "author_decision",
+    "final_status",
+    "manuscript_action",
+    "notes"
+  ],
+  "properties": {
+    "review_item": {
+      "type": "string"
+    },
+    "agent_generated_recommendation": {
+      "type": "string"
+    },
+    "author_decision": {
+      "type": "string"
+    },
+    "final_status": {
+      "type": "string",
+      "enum": [
+        "accepted",
+        "accepted with wording revision",
+        "not used in main text",
+        "rejected",
+        "requires final author confirmation"
+      ]
+    },
+    "manuscript_action": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

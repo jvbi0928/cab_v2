@@ -1,0 +1,528 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ClothBenchAgent repository semantic profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_id",
+    "profile_version",
+    "definition_status",
+    "repository",
+    "source_refs",
+    "artifacts",
+    "builds",
+    "interfaces",
+    "native_examples",
+    "metrics",
+    "observers",
+    "readiness",
+    "gaps"
+  ],
+  "properties": {
+    "schema_version": {"enum": ["repository-profile-v1"]},
+    "profile_id": {"$ref": "#/definitions/identifier"},
+    "profile_version": {"$ref": "#/definitions/version"},
+    "definition_status": {"enum": ["draft", "confirmed"]},
+    "repository": {"$ref": "#/definitions/repository"},
+    "source_refs": {"$ref": "#/definitions/source_ref_map"},
+    "artifacts": {"$ref": "#/definitions/artifact_map"},
+    "builds": {"$ref": "#/definitions/build_map"},
+    "interfaces": {"$ref": "#/definitions/interface_map"},
+    "native_examples": {"$ref": "#/definitions/example_map"},
+    "metrics": {"$ref": "#/definitions/metric_map"},
+    "observers": {"$ref": "#/definitions/observer_map"},
+    "adapter_qualification": {"$ref": "#/definitions/adapter_qualification"},
+    "readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capability", "adaptation", "observation"],
+      "properties": {
+        "capability": {"$ref": "#/definitions/readiness_axis"},
+        "adaptation": {"$ref": "#/definitions/readiness_axis"},
+        "observation": {"$ref": "#/definitions/readiness_axis"}
+      }
+    },
+    "gaps": {"$ref": "#/definitions/gap_map"}
+  },
+  "definitions": {
+    "adapter_qualification": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "bundle_digest", "environment_identity", "validation_artifact_id", "capability_states", "trial", "limitations"],
+      "properties": {
+        "schema_version": {"enum": ["adapter-qualification-v1"]},
+        "bundle_digest": {"$ref": "#/definitions/sha256"},
+        "environment_identity": {"$ref": "#/definitions/sha256"},
+        "validation_artifact_id": {"$ref": "#/definitions/identifier"},
+        "capability_states": {
+          "type": "object", "minProperties": 1,
+          "additionalProperties": {"enum": ["DRAFT", "BASE_VALIDATED", "TRIAL_ADMITTED"]}
+        },
+        "trial": {
+          "oneOf": [{"type": "null"}, {
+            "type": "object", "additionalProperties": false,
+            "required": ["activity_id", "request_artifact_id", "capabilities", "scope"],
+            "properties": {
+              "activity_id": {"$ref": "#/definitions/sha256"},
+              "request_artifact_id": {"$ref": "#/definitions/identifier"},
+              "capabilities": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+              "scope": {"enum": ["this_integration_target_only_not_reusable_registration"]}
+            }
+          }]
+        },
+        "limitations": {"$ref": "#/definitions/nonempty_strings"}
+      }
+    },
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "relative_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+    },
+    "nonempty_strings": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "id_refs": {
+      "type": "array",
+      "items": {"$ref": "#/definitions/identifier"},
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": ["verified", "partial", "unsupported", "unknown"]
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository_id",
+        "display_name",
+        "source_root",
+        "version_identity",
+        "source_refs",
+        "limitations"
+      ],
+      "properties": {
+        "repository_id": {"$ref": "#/definitions/identifier"},
+        "display_name": {"type": "string", "minLength": 1},
+        "source_root": {"$ref": "#/definitions/identifier"},
+        "version_identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "value",
+            "scope",
+            "dirty_state",
+            "file_count",
+            "manifest_artifact_id",
+            "records_key",
+            "path_mode",
+            "limitations"
+          ],
+          "properties": {
+            "kind": {"enum": ["git_commit", "source_manifest"]},
+            "value": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"},
+            "scope": {"type": "string", "minLength": 1},
+            "dirty_state": {"enum": ["clean", "modified", "not_available"]},
+            "file_count": {"type": ["integer", "null"], "minimum": 1},
+            "manifest_artifact_id": {
+              "anyOf": [{"$ref": "#/definitions/identifier"}, {"type": "null"}]
+            },
+            "records_key": {"type": ["string", "null"], "minLength": 1},
+            "path_mode": {
+              "enum": ["absolute_under_repository", "repository_relative", "not_applicable"]
+            },
+            "limitations": {"$ref": "#/definitions/nonempty_strings"}
+          }
+        },
+        "source_refs": {"$ref": "#/definitions/id_refs"},
+        "limitations": {"$ref": "#/definitions/nonempty_strings"}
+      }
+    },
+    "source_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["root", "path", "sha256", "symbol", "line", "context", "basis"],
+      "properties": {
+        "root": {"$ref": "#/definitions/identifier"},
+        "path": {"$ref": "#/definitions/relative_path"},
+        "sha256": {"$ref": "#/definitions/sha256"},
+        "symbol": {"type": "string", "minLength": 1},
+        "line": {"type": "integer", "minimum": 1},
+        "context": {"type": "string", "minLength": 1},
+        "basis": {"enum": ["document_claim", "source_derived", "native_verified"]}
+      }
+    },
+    "source_ref_map": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*$": {"$ref": "#/definitions/source_ref"}
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["root", "path", "sha256", "media_type", "basis", "claim_scope"],
+      "properties": {
+        "root": {"$ref": "#/definitions/identifier"},
+        "path": {"$ref": "#/definitions/relative_path"},
+        "sha256": {"$ref": "#/definitions/sha256"},
+        "media_type": {"type": "string", "minLength": 1},
+        "basis": {
+          "enum": ["source_audit", "build", "native_run", "synthetic_fixture", "historical_output"]
+        },
+        "claim_scope": {"type": "string", "minLength": 1}
+      }
+    },
+    "artifact_map": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*$": {"$ref": "#/definitions/artifact"}
+      }
+    },
+    "backend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requested",
+        "actual",
+        "precision",
+        "state_owner",
+        "completion_boundary",
+        "fallback_detection"
+      ],
+      "properties": {
+        "requested": {"enum": ["cpu", "gpu", "mixed", "unspecified"]},
+        "actual": {"enum": ["cpu", "gpu", "mixed", "unknown"]},
+        "precision": {"type": "string", "minLength": 1},
+        "state_owner": {"type": "string", "minLength": 1},
+        "completion_boundary": {"type": "string", "minLength": 1},
+        "fallback_detection": {"type": "string", "minLength": 1},
+        "state_contract": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["registration_id", "definition_digest", "source_refs", "validation_artifact_ids"],
+          "properties": {
+            "registration_id": {"type": "string", "minLength": 1},
+            "definition_digest": {"$ref": "#/definitions/sha256"},
+            "source_refs": {"$ref": "#/definitions/id_refs"},
+            "validation_artifact_ids": {"$ref": "#/definitions/id_refs"}
+          }
+        }
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "backend",
+        "binary",
+        "compiler",
+        "runtime",
+        "dependencies",
+        "source_refs",
+        "validation_artifact_ids",
+        "limitations"
+      ],
+      "properties": {
+        "status": {"$ref": "#/definitions/status"},
+        "backend": {"$ref": "#/definitions/backend"},
+        "binary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path_label", "sha256"],
+          "properties": {
+            "path_label": {"type": "string", "minLength": 1},
+            "sha256": {"$ref": "#/definitions/sha256"}
+          }
+        },
+        "compiler": {"type": "string", "minLength": 1},
+        "runtime": {"type": "string", "minLength": 1},
+        "dependencies": {"$ref": "#/definitions/nonempty_strings"},
+        "source_refs": {"$ref": "#/definitions/id_refs"},
+        "validation_artifact_ids": {"$ref": "#/definitions/id_refs"},
+        "limitations": {"$ref": "#/definitions/nonempty_strings"}
+      }
+    },
+    "build_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*$": {"$ref": "#/definitions/build"}
+      }
+    },
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "status",
+        "meaning",
+        "native_binding",
+        "units",
+        "prerequisites",
+        "sampling_stage",
+        "source_refs",
+        "validation_artifact_ids",
+        "supports_requirements",
+        "limitations"
+      ],
+      "properties": {
+        "category": {
+          "enum": [
+            "asset_loader",
+            "object_identity",
+            "coordinates_units",
+            "index_constraints",
+            "material_loading",
+            "time_motion",
+            "contact",
+            "execution",
+            "observation"
+          ]
+        },
+        "status": {"$ref": "#/definitions/status"},
+        "meaning": {"type": "string", "minLength": 1},
+        "native_binding": {"type": "string", "minLength": 1},
+        "units": {"$ref": "#/definitions/nonempty_strings"},
+        "prerequisites": {"$ref": "#/definitions/nonempty_strings"},
+        "sampling_stage": {
+          "enum": ["initialization", "completed_step", "control_boundary", "not_applicable", "unknown"]
+        },
+        "source_refs": {"$ref": "#/definitions/id_refs"},
+        "validation_artifact_ids": {"$ref": "#/definitions/id_refs"},
+        "supports_requirements": {"$ref": "#/definitions/nonempty_strings"},
+        "scope_constraints": {
+          "type": "object", "additionalProperties": false,
+          "required": ["package_ids", "asset_sha256_allowlist"],
+          "properties": {
+            "package_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+            "asset_sha256_allowlist": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+          }
+        },
+        "limitations": {"$ref": "#/definitions/nonempty_strings"}
+      }
+    },
+    "interface_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*$": {"$ref": "#/definitions/interface"}
+      }
+    },
+    "native_example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "purpose",
+        "entry_source_ref",
+        "related_source_refs",
+        "initialization_order",
+        "parameter_locations",
+        "prerequisites",
+        "validation_artifact_ids",
+        "limitations"
+      ],
+      "properties": {
+        "status": {"$ref": "#/definitions/status"},
+        "purpose": {"type": "string", "minLength": 1},
+        "entry_source_ref": {"$ref": "#/definitions/identifier"},
+        "related_source_refs": {"$ref": "#/definitions/id_refs"},
+        "initialization_order": {"$ref": "#/definitions/nonempty_strings"},
+        "parameter_locations": {"$ref": "#/definitions/nonempty_strings"},
+        "prerequisites": {"$ref": "#/definitions/nonempty_strings"},
+        "validation_artifact_ids": {"$ref": "#/definitions/id_refs"},
+        "limitations": {"$ref": "#/definitions/nonempty_strings"}
+      }
+    },
+    "example_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*$": {"$ref": "#/definitions/native_example"}
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric_version",
+        "status",
+        "quantity_kind",
+        "unit",
+        "object_scope",
+        "sampling_stage",
+        "prerequisites",
+        "meaning",
+        "reader_id",
+        "observation_kind",
+        "check_use",
+        "supported_predicates",
+        "source_refs",
+        "validation_artifact_ids",
+        "limitations"
+      ],
+      "properties": {
+        "metric_version": {"$ref": "#/definitions/version"},
+        "status": {"$ref": "#/definitions/status"},
+        "quantity_kind": {
+          "enum": ["count", "force", "impulse", "distance", "residual", "state", "time", "other"]
+        },
+        "unit": {"type": "string", "minLength": 1},
+        "object_scope": {"enum": ["object_pair", "object", "component", "global"]},
+        "sampling_stage": {
+          "enum": ["initialization", "completed_step", "control_boundary", "unknown"]
+        },
+        "prerequisites": {"$ref": "#/definitions/nonempty_strings"},
+        "meaning": {"type": "string", "minLength": 1},
+        "reader_id": {"$ref": "#/definitions/identifier"},
+        "observation_kind": {"type": "string", "minLength": 1},
+        "check_use": {"enum": ["predicate_evidence", "diagnostic_only", "none"]},
+        "supported_predicates": {"$ref": "#/definitions/nonempty_strings"},
+        "source_refs": {"$ref": "#/definitions/id_refs"},
+        "validation_artifact_ids": {"$ref": "#/definitions/id_refs"},
+        "limitations": {"$ref": "#/definitions/nonempty_strings"}
+      }
+    },
+    "metric_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*$": {"$ref": "#/definitions/metric"}
+      }
+    },
+    "configuration_field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "required", "allowed_values", "unit", "meaning"],
+      "properties": {
+        "type": {"enum": ["string", "boolean", "integer", "number"]},
+        "required": {"type": "boolean"},
+        "allowed_values": {
+          "type": "array",
+          "items": {"type": ["string", "boolean", "integer", "number"]},
+          "uniqueItems": true
+        },
+        "unit": {"type": ["string", "null"], "minLength": 1},
+        "meaning": {"type": "string", "minLength": 1}
+      }
+    },
+    "configuration_field_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*$": {"$ref": "#/definitions/configuration_field"}
+      }
+    },
+    "observer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observer_version",
+        "status",
+        "reader_id",
+        "repository_version_values",
+        "execution_modes",
+        "configuration_fields",
+        "output_artifacts",
+        "observation_kinds",
+        "authoritative_state",
+        "sampling_stage",
+        "completion_boundary",
+        "readback",
+        "source_refs",
+        "validation_artifact_ids",
+        "limitations"
+      ],
+      "properties": {
+        "observer_version": {"$ref": "#/definitions/version"},
+        "status": {"$ref": "#/definitions/status"},
+        "reader_id": {"$ref": "#/definitions/identifier"},
+        "repository_version_values": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "execution_modes": {
+          "type": "array",
+          "items": {"enum": ["cpu", "gpu", "mixed"]},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "configuration_fields": {"$ref": "#/definitions/configuration_field_map"},
+        "output_artifacts": {"$ref": "#/definitions/nonempty_strings"},
+        "observation_kinds": {"$ref": "#/definitions/nonempty_strings"},
+        "authoritative_state": {"type": "string", "minLength": 1},
+        "sampling_stage": {
+          "enum": ["initialization", "completed_step", "control_boundary", "unknown"]
+        },
+        "completion_boundary": {"type": "string", "minLength": 1},
+        "readback": {"type": "string", "minLength": 1},
+        "source_refs": {"$ref": "#/definitions/id_refs"},
+        "validation_artifact_ids": {"$ref": "#/definitions/id_refs"},
+        "limitations": {"$ref": "#/definitions/nonempty_strings"}
+      }
+    },
+    "observer_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*$": {"$ref": "#/definitions/observer"}
+      }
+    },
+    "readiness_axis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "validated_scope", "source_refs", "validation_artifact_ids", "gaps"],
+      "properties": {
+        "status": {"$ref": "#/definitions/status"},
+        "validated_scope": {"type": "string", "minLength": 1},
+        "source_refs": {"$ref": "#/definitions/id_refs"},
+        "validation_artifact_ids": {"$ref": "#/definitions/id_refs"},
+        "gaps": {"$ref": "#/definitions/id_refs"}
+      }
+    },
+    "gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["area", "status", "description", "blocking_for", "source_refs", "artifact_refs"],
+      "properties": {
+        "area": {
+          "enum": ["identity", "capability", "adaptation", "observation", "backend", "validation"]
+        },
+        "status": {"enum": ["open", "resolved"]},
+        "description": {"type": "string", "minLength": 1},
+        "blocking_for": {"$ref": "#/definitions/nonempty_strings"},
+        "source_refs": {"$ref": "#/definitions/id_refs"},
+        "artifact_refs": {"$ref": "#/definitions/id_refs"}
+      }
+    },
+    "gap_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*$": {"$ref": "#/definitions/gap"}
+      }
+    }
+  }
+}

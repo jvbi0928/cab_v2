@@ -1,0 +1,101 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "初态正常但第一步相交：检查首次坏转移再验证渐进初始化",
+  "statement": "初态无相交不保证施加载荷或缝合后安全。定位最早相交状态，比较其前后几何、接缝对应、原生控制和实际位移。先排查配对与布局，再在保留最终任务条件下验证渐进加载等候选方法。单纯减小时间步或系数没有单调安全保证；后续帧恢复正常不能抹掉检查范围内的早期违规。",
+  "modules": [
+    "initialization",
+    "contact_friction",
+    "seams_and_fit",
+    "geometry_coordinates"
+  ],
+  "tags": [
+    "相交",
+    "第一步",
+    "渐进",
+    "缝合",
+    "surface",
+    "intersections",
+    "nonadjacent_cloth_intersections",
+    "seam",
+    "initialization",
+    "step",
+    "ramp"
+  ],
+  "conditions": "已经有初态与早期真实状态，且相交定义排除了真实拓扑邻接；需要结合本次阶段检查声明。",
+  "limitations": "接缝相关不自动等于可豁免，初始化也不自动豁免穿插。渐进方法在已观察条件下有效，不提供跨求解器固定系数、帧数或通用成功保证。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "外部维护者从已留存开发实验与复核记录提炼预防/排错规范；不是内部 Agent 在线学习，也不是未见场景成功率证明。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/development/garment_experience_review_20261117.md",
+      "sha256": "2fbdcd1f0a2bc3092f7a50f47a354d69199d1563332eb7981789ffb05fd13614"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "output/tshirt_owner_handoff_20261119/findings.json",
+      "sha256": "c807c1a59c11531d9873eb0cc002f61bdfc22e3d5dff0ee405202eb51d2bff00"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "output/tshirt_owner_handoff_20261119/review.json",
+      "sha256": "339f1105c6ce715c3a090535cfb28f0cd90b5f78153d23d4603cdfd240dec7ef"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "prevention_repair_20261119"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "repair.first_bad_transition",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external maintenance agent; explicit source and counterexample review"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [
+      {
+        "claim": "单纯同时减小时间步和缝合系数就能消除第一步相交。",
+        "status": "rejected",
+        "support": [],
+        "counterevidence": [
+          1
+        ],
+        "discriminating_check": "在相同资产上比较首次真实积分后的相交与位移；本轮较小设置反而更差，不推广为所有较小设置无效。"
+      }
+    ],
+    "actions": [
+      {
+        "description": "预防：对存在收拢、接触或加载风险的初态，关注最早响应而不只检查闭合终点。",
+        "tool": "已有几何检查、状态摘要和控制记录。",
+        "parameters": [],
+        "preserved_conditions": "保持纸样、原长、接缝对应和用户要求，不靠放宽阈值消除问题。",
+        "verification": "核对初态和最早施加控制后的真实几何。"
+      },
+      {
+        "description": "修复：围绕首次坏转移比较少量有依据的控制策略，检查中间状态。",
+        "tool": "有界原生诊断与独立几何算法。",
+        "parameters": [],
+        "preserved_conditions": "诊断与正式候选分别计账，保留最终材料、载荷和完整验收。",
+        "verification": "诊断通过只支持该局部问题；随后仍需完整短跑、冻结和同状态长跑。"
+      }
+    ],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "逐条对齐阶段、控制记录与告警，不把一种解释套给全部异常",
+  "statement": "诊断出现动能骤降或其他筛查告警时，按每个告警的步号、前后状态、阶段和实际控制调用逐条核对。初始化允许某种操作，不证明每次异常都由该操作造成。一次内部交接把三次初始化动能下降都归为速度清零，但原生诊断只在其中两步记录 reset_initialization_velocity，另一步没有清零记录。应分别报告证据支持的关联与未解释的现象；同样，任务检查通过不自动消除诊断告警，筛查告警也不自动等于仿真失败。",
+  "modules": ["numerics", "initialization", "evidence_delivery"],
+  "tags": ["告警", "归因", "证据", "动能骤降", "速度清零", "初始化", "阶段", "kinetic", "reset", "diagnostic"],
+  "conditions": "使用带真实时间、阶段与控制调用记录的观测。先核对控制事件写入当前步还是下一步，必要时读前后样本或调用账本；工具未提供控制观测时保留不可判定。",
+  "limitations": "控制操作与告警同一步仅支持关联，不是完整因果证明。不能把缺少控制记录当作任何后端都不存在操作；所引用运行的该字段确有观测。不得通过删告警、改阈值或修改旧报告制造通过。",
+  "status": "observed",
+  "origin": {"author": "external_agent", "description": "维护者对内部交接与独立逐步诊断作交叉审查后提炼；保留内部原文，不将外部解释冒充内部自主结论。"},
+  "evidence": [
+    {"dataset_id": "workspace_development", "path": "20261118_knowledge_tshirt_v2/workspace/work/handoff.md", "sha256": "2265cadba45a6c0cd6a07b1230db8dcfa0021c52647360662651c316a1d984c7"},
+    {"dataset_id": "workspace_development", "path": "20261118_knowledge_tshirt_v2/workspace/evidence/diagnostics_job_0011/summary.json", "sha256": "16a14e4a642bd98eedab84b0d41b2ffed391d11a7692009383dece9f741055bb"},
+    {"dataset_id": "workspace_development", "path": "20261118_knowledge_tshirt_v2/workspace/evidence/diagnostics_job_0011/metrics.jsonl", "sha256": "c315ff760ce8518a11c9f77fc189168c0c3835d7365cda8e2860af65d96ac0cb"},
+    {"dataset_id": "workspace_development", "path": "20261118_knowledge_tshirt_v2/workspace/owner/scene_checks/job_0011/scene_check.json", "sha256": "8b498ffffe7836041b8b4d01a0329d3c1c5e1ac7f91ef51c0a38ffd0acdfa641"}
+  ],
+  "applicability": {"stages": ["PREPARING", "EVALUATING", "REPAIRING", "PACKAGING"], "source_groups": ["runtime_curated_20261119"], "runtime_identity_digest": null},
+  "case_record": null,
+  "revision": {"entry_id": "diagnostics.phase_control_attribution", "number": 1, "supersedes": [], "conflicts_with": [], "editor": "external maintenance agent; per-state evidence audit"},
+  "details": {
+    "observations": [{"name": "initialization_screen_flags", "value": 3, "unit": "events", "scope": "引用运行中的筛查提示，不是三个已证实的物理错误", "evidence_indices": [1, 2]}],
+    "hypotheses": [{"claim": "引用运行的三次动能下降都有速度清零记录对应", "status": "rejected", "support": [], "counterevidence": [1, 2], "discriminating_check": "逐行核对步骤9、18、25的控制记录及前后状态；9为空，18和25记录清零。第9步原因仍未确定。"}],
+    "actions": [{"description": "对每条告警建立步号到控制调用和阶段的对应关系，分别给出有证据的解释及未知项。", "tool": "已有逐步诊断或定向观测查询", "parameters": [], "preserved_conditions": "原始轨迹、检查标准、告警与作者报告均保留；不重跑正常完成的仿真来替换证据。", "verification": "解释必须逐条有对应证据；独立检查通过与未解释的筛查提示分别呈现。"}],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

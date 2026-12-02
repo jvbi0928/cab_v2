@@ -1,0 +1,72 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "repository_fact",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "2026-11-24 维护者复核历史记录与当前源码后整理；不是在线学习或内部 Agent 新发现。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "verified_upstream_cipc_source",
+      "path": "Library/FEM/Shell/IMPLICIT_EULER.h",
+      "sha256": "e660df1dabc63e5bdf31ac8a50e729fba6590818220f6e90a43914e471117819"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "sewing_adaptation_20261124"
+    ],
+    "runtime_identity_digest": null,
+    "binding_scope": "source_text_only"
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "repository.cipc.upstream.seam_collision",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "External maintainer; method versus build-bound behavior explicitly separated"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": [
+      {
+        "kind": "source",
+        "identity": "e660df1dabc63e5bdf31ac8a50e729fba6590818220f6e90a43914e471117819",
+        "relevance": "精确官方源码的直接接缝碰撞排除规则；不是运行行为认证。"
+      }
+    ]
+  },
+  "guidance_channel": "engineering_reference",
+  "title": "官方 CIPC 接缝两端点碰撞排除 / upstream weighted seam exclusions",
+  "statement": "所绑定 IMPLICIT_EULER.h 的 stitchInfo 循环向 NNExclusion 双向加入点到边两个端点的排除，不读取 stitchRatio。因而 t=0/1 时也会排除零权重端点。这是当前源码事实，不等于每次都会产生穿插；同一文件关于间接排除的注释不能当作本次直接排除的因果证明。",
+  "modules": [
+    "seams_and_fit",
+    "contact_friction",
+    "initialization"
+  ],
+  "tags": [
+    "CIPC",
+    "upstream",
+    "weighted",
+    "stitches",
+    "seam",
+    "endpoint",
+    "collision",
+    "NNExclusion",
+    "官方",
+    "接缝",
+    "碰撞"
+  ],
+  "conditions": "只适用于摘要匹配的官方源码；须核对实际构建和执行分支。源版本或碰撞实现变化后重新调查。",
+  "limitations": "旧 bc25e52d 构建使用权重相关排除，是数值行为修改，不是只读观测；不能复用作官方结果。当前有真实相交但尚无隔离因果实验。合法等价表示能否避开额外排除尚未证明；本条不授权改内核或提供目标驱动。"
+}

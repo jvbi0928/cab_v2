@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "package_id": "multilayer_sphere_compression",
+  "package_version": "0.1.2",
+  "definition_status": "draft",
+  "notes": "Author confirmed gravity-driven free falling ball, five free cloth layers, one fixed base and mandatory centered loading on 2026-09-14, then selected this single scene as the first complete package on 2026-09-16. Version 0.1.2 normalizes the fixed base representation to cloth with static mode; it does not change the physical task. Partial confirmation is NOT full registration or execution approval. Measurement definitions, tolerances, observations and budgets remain unresolved.",
+  "sources": {
+    "canonical_msc": {"visibility": "construction", "path": "canonical_scenes/multilayer_sphere_contact.yaml", "kind": "existing_author_scene", "section": "physical_parameters / scene_role_contract / reference_settings"},
+    "implementation_v09": {"visibility": "construction", "kind": "author_design", "section": "framework implementation plan v0.9 sections 19.5.1, 19.10.1"},
+    "author_msc_focus_20260916": {"visibility": "construction", "kind": "user_confirmation", "confirmed_on": "2026-09-16", "response": "也就是做我们目前是用自由下落球+5层自由布+固定地层+必须中心加载的场景测试，那我们就直接专心做这个场景包，并不断完善，后续添加场景包就有经验了", "scope": ["focus implementation on this MSC package before expanding the scene pool", "retain the already confirmed four semantic requirements"], "not_confirmed": ["remaining numeric acceptance parameters", "all historical reference settings", "solver/model execution budgets"]},
+    "author_msc_layout_20260914": {"visibility": "construction", "kind": "user_confirmation", "confirmed_on": "2026-09-14", "question": "首个MSC是否沿用自由下落球＋5个自由布层＋固定底层，并把中心加载作为必需条件？", "response": "是的", "scope": ["gravity-driven free falling ball, not prescribed playback", "five free cloth layers", "one fixed base layer", "mandatory centered loading"], "not_confirmed": ["center measurement definition", "coordinate/unit convention", "numerical tolerances", "allowed body representations", "interaction pairs and sampling windows", "solver/model execution budgets"]}
+  },
+  "parameters": {
+    "layer_count": {"type": "integer", "unit": "1", "required": true, "override_allowed": false, "default": 5, "default_source_refs": ["canonical_msc", "author_msc_layout_20260914"], "source_refs": ["canonical_msc", "author_msc_layout_20260914"], "value_confirmation": {"value": 5, "source_ref": "author_msc_layout_20260914"}},
+    "layer_spacing": {"type": "number", "unit": "m", "required": true, "override_allowed": false, "default": 0.1, "default_source_refs": ["canonical_msc"], "source_refs": ["canonical_msc"], "confirmation_needed": "0.1 is an existing reference value; confirm task length units and whether this reference spacing is retained before registration"},
+    "alignment_tolerance": {"type": "number", "unit": "m", "required": true, "override_allowed": false, "source_refs": ["implementation_v09"]},
+    "alignment_center_definition": {"type": "string", "unit": "1", "required": true, "override_allowed": false, "source_refs": ["implementation_v09"], "confirmation_needed": "geometric center, vertex centroid and center of mass are not interchangeable; choose a source-backed common definition"},
+    "alignment_up_axis": {"type": "string", "unit": "1", "required": true, "override_allowed": false, "source_refs": ["canonical_msc"], "confirmation_needed": "choose explicit task-space up axis and record solver coordinate mapping; native C-IPC uses Y"},
+    "probe_end_seconds": {"type": "number", "unit": "s", "required": true, "override_allowed": false, "source_refs": ["implementation_v09"]},
+    "formal_end_seconds": {"type": "number", "unit": "s", "required": true, "override_allowed": false, "source_refs": ["implementation_v09"]},
+    "max_sample_gap": {"type": "number", "unit": "s", "required": true, "override_allowed": false, "source_refs": ["implementation_v09"]},
+    "time_tolerance": {"type": "number", "unit": "s", "required": true, "override_allowed": false, "source_refs": ["implementation_v09"]}
+  },
+  "roles": {
+    "base_support": {"count": 1, "mode": "static", "representations": ["cloth"], "source_refs": ["canonical_msc", "author_msc_layout_20260914"], "note": "The base is cloth; fixed behavior is expressed by static mode and must be verified by actual whole-base constraint evidence, not a separate fixed_cloth representation."},
+    "free_layers": {"count": {"parameter_ref": "layer_count"}, "mode": "free_dynamics", "representations": ["cloth"], "source_refs": ["canonical_msc", "author_msc_layout_20260914"]},
+    "loading_body": {"count": 1, "mode": "free_dynamics", "representations": ["deformable"], "source_refs": ["canonical_msc", "author_msc_layout_20260914"], "confirmation_needed": "free dynamics is confirmed; deformable is the prior-source candidate, but the allowed representation set has not been explicitly confirmed"}
+  },
+  "requirements": [
+    {"requirement_id": "objects_and_modes", "mandatory": true, "source_refs": ["canonical_msc", "author_msc_layout_20260914"]},
+    {"requirement_id": "initial_loading_region", "mandatory": true, "source_refs": ["canonical_msc", "author_msc_layout_20260914"], "description": "Centered loading is required: fixed base, each of the five free layers and loading body share the projected stack center. This is not a diagnostic-only preference; center definition, axis and tolerance must be frozen before evaluation."},
+    {"requirement_id": "layer_order_spacing_rotations", "mandatory": true, "source_refs": ["canonical_msc"], "gap": "component geometry/rotation predicate binding and tolerances need source-backed instantiation"},
+    {"requirement_id": "fixed_base_and_support_extent", "mandatory": true, "source_refs": ["canonical_msc"], "gap": "actual vertex/region IDs, footprint relation and tolerance require confirmation"},
+    {"requirement_id": "downward_gravity_loading", "mandatory": true, "source_refs": ["canonical_msc", "author_msc_layout_20260914"], "gap": "gravity-driven free dynamics is confirmed; motion center definition, minimum displacement, phase and actual runtime dynamics evidence remain unresolved"},
+    {"requirement_id": "target_pair_interaction", "mandatory": true, "source_refs": ["canonical_msc", "implementation_v09"], "gap": "sphere-layer versus layer-layer alternatives, occurrence/persistence, sampling and metric exporter must be frozen"},
+    {"requirement_id": "material_friction_and_time_step", "mandatory": true, "source_refs": ["canonical_msc"], "gap": "effective pair friction/material and actual step binding predicate not yet instantiated"}
+  ],
+  "phases": {
+    "loaded": {"stage": "loaded", "time_unit": "s", "start": 0, "end": 0, "max_sample_gap": {"parameter_ref": "max_sample_gap"}, "time_tolerance": {"parameter_ref": "time_tolerance"}, "source_refs": ["implementation_v09"]},
+    "probe": {"stage": "probe", "time_unit": "s", "start": 0, "end": {"parameter_ref": "probe_end_seconds"}, "max_sample_gap": {"parameter_ref": "max_sample_gap"}, "time_tolerance": {"parameter_ref": "time_tolerance"}, "source_refs": ["implementation_v09"]},
+    "formal": {"stage": "formal", "time_unit": "s", "start": 0, "end": {"parameter_ref": "formal_end_seconds"}, "max_sample_gap": {"parameter_ref": "max_sample_gap"}, "time_tolerance": {"parameter_ref": "time_tolerance"}, "source_refs": ["implementation_v09"]}
+  },
+  "checks": [
+    {"check_id": "loaded_objects_and_modes", "requirement_refs": ["objects_and_modes"], "predicate_id": "object.inventory", "predicate_version": "1.0", "subjects": ["base_support", "free_layers", "loading_body"], "stage": "loaded", "phase_ref": "loaded", "parameters": {}, "evidence_requirements": ["object_state"], "mandatory": true, "dependencies": [], "source_refs": ["canonical_msc", "implementation_v09", "author_msc_layout_20260914"]},
+    {"check_id": "loaded_stack_center_alignment", "requirement_refs": ["initial_loading_region"], "predicate_id": "spatial.transverse_alignment", "predicate_version": "1.0", "subjects": ["base_support", "free_layers", "loading_body"], "stage": "loaded", "phase_ref": "loaded", "parameters": {"axis": {"parameter_ref": "alignment_up_axis"}, "center_definition": {"parameter_ref": "alignment_center_definition"}, "tolerance": {"parameter_ref": "alignment_tolerance"}, "unit": "m"}, "evidence_requirements": ["position"], "mandatory": true, "dependencies": ["loaded_objects_and_modes"], "source_refs": ["canonical_msc", "author_msc_layout_20260914", "implementation_v09"]}
+  ],
+  "assets": [
+    {"asset_id": "msc_base_square21", "path": "canonical/square21.obj", "sha256": "27b2c182d6ae3a52f4e496d505db5afb8d9856f435bb5be68dcbb9fea233fc67", "visibility": "construction", "kind": "input_mesh", "role_ref": "base_support", "source_refs": ["canonical_msc"], "note": "Existing canonical base mesh, 441 asset-local vertices; a draft asset reference, not loaded-state or constraint evidence."},
+    {"asset_id": "msc_layer_square29", "path": "canonical/square29.obj", "sha256": "c71156bc349fc9b6a2c75425068d65bfc7d81e9797e2ce20f6c4ff74a4d278c8", "visibility": "construction", "kind": "input_mesh", "role_ref": "free_layers", "source_refs": ["canonical_msc"], "note": "Existing canonical layer mesh, reused by five instances; one asset file does not imply one semantic layer."},
+    {"asset_id": "msc_loading_sphere_volume", "path": "canonical/sphere1K.vtk", "sha256": "b04cdadc9a338f57dabdf31083ae231ee6901a50b3addff545c4e8e8a0edb4dc", "visibility": "construction", "kind": "input_mesh", "role_ref": "loading_body", "source_refs": ["canonical_msc"], "confirmation_needed": "Existing reference volume-sphere asset is now identified; using it as the physical loading body still awaits the allowed-representation decision. This is not a claim of native loading or runtime mass/center validity."}
+  ],
+  "references": [],
+  "asset_gaps": ["Canonical input identities are recorded; confirm the loading-body representation before registration, then bind actual loader/component identities and conversion provenance. No target-solver correct driver is attached."],
+  "access": {"cohort": "shared_task", "construction_asset_ids": ["msc_base_square21", "msc_layer_square29", "msc_loading_sphere_volume"]},
+  "budgets": {"max_repair_attempts": 3, "max_solver_executions": null, "max_solver_seconds": null, "max_agent_calls": null, "max_agent_seconds": null},
+  "metrics": [{"metric_id": "solver_time", "status": "definition_pending", "required_confirmation": "solver-only versus IO/render-inclusive timing"}, {"metric_id": "native_convergence", "status": "definition_pending", "required_confirmation": "native residual/constraint error and unit"}, {"metric_id": "pair_contact", "status": "definition_pending", "required_confirmation": "target pair and sampled metric"}]
+}

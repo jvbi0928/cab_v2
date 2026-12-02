@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ClothBenchAgent Solver Capability Graph",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "graph_schema_version",
+    "solver",
+    "case",
+    "graph_status",
+    "created_by",
+    "created_at",
+    "nodes",
+    "edges",
+    "canonical_requirements",
+    "telemetry_requirements",
+    "adapter_field_requirements",
+    "graph_summary"
+  ],
+  "properties": {
+    "graph_schema_version": {"type": "string"},
+    "solver": {
+      "type": "object",
+      "required": ["name", "repository_label", "repository_path_label", "inspection_status"]
+    },
+    "case": {
+      "type": "object",
+      "required": ["case_slug", "contract_id", "task_contract"]
+    },
+    "graph_status": {
+      "type": "string",
+      "enum": ["complete", "partial", "unavailable", "invalid", "requires_author_decision"]
+    },
+    "created_by": {"type": "string"},
+    "created_at": {"type": "string"},
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["node_id", "node_type", "label", "status", "source_basis", "evidence"],
+        "properties": {
+          "node_id": {"type": "string"},
+          "node_type": {"type": "string"},
+          "label": {"type": "string"},
+          "status": {
+            "type": "string",
+            "enum": ["supported", "partially_supported", "unavailable", "requires_author_decision", "not_applicable", "forbidden", "unknown"]
+          },
+          "source_basis": {
+            "type": "string",
+            "enum": ["native_example_field", "code_supported_field", "canonical_required_field", "readme_documented", "command_line_help", "agent_inferred", "author_supplied", "unavailable", "requires_author_decision"]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["evidence_type", "location_label", "detail", "confidence"]
+            }
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["edge_id", "source", "target", "edge_type", "status", "evidence"]
+      }
+    },
+    "canonical_requirements": {"type": "array"},
+    "telemetry_requirements": {"type": "array"},
+    "adapter_field_requirements": {"type": "array"},
+    "graph_summary": {"type": "object"}
+  }
+}

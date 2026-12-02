@@ -1,0 +1,17 @@
+# ClothAgentBench Argus adapter asset
+# Axis remap from canonical (x,y,z) to Argus (x,z,y); face winding may be flipped below.
+v -0.5 -1 -0.4
+v 0.5 -1 -0.4
+v 0 -1 0
+v -0.5 1 -0.4
+v 0.5 1 -0.4
+v 0 1 0
+
+f 1 2 3
+f 4 6 5
+f 1 5 2
+f 1 4 5
+f 2 6 3
+f 2 5 6
+f 1 6 4
+f 1 3 6

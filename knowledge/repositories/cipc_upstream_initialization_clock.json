@@ -1,0 +1,18 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "repository_fact",
+  "title": "官方 CIPC 驱动：初始化顺序、碰撞开关、材料表与积分时钟",
+  "statement": "已核对的官方 FEMDiscreteShellBase 构造器默认 withCollision=False，调用 initialize_OIPC 本身不会开启碰撞；应由场景驱动显式选择，并核对实际积分输入。initialize 消耗当时的 gravity 与 self.dt 来建立质量、体力和材料相关量，caseI 非零会把重力置零；改变初始化前后的参数并不等价。advance_one_time_step(dt) 向核心积分器传 self.dt，却用实参 dt 更新运动与 self.t；官方 Python 不含旧本地版本的时间一致性保护。构造器含两组不同材料表，基础 E、膜系数、弯曲倍数须结合原生示例及 batch/CLI 覆盖理解，不能只按字段名拼接。",
+  "modules": ["material_mapping", "motion_and_time", "numerics", "initialization", "contact_friction"],
+  "tags": ["repository", "CIPC", "upstream", "initialize", "collision", "withCollision", "dt", "初始化", "碰撞", "参数"],
+  "conditions": "仅适用于所绑定的官方源码字节。出处为构造器、initialize、initialize_OIPC 和 advance_one_time_step；完整程序仍须由内部 Agent 根据当前任务调查与编写。",
+  "limitations": "不指定某个场景的材料编号、刚度、步长或驱动调用答案。不证明某个初态或参数适用于当前任务，不替代实际观测。旧修改版的额外检查不能当作官方原生能力。",
+  "status": "observed",
+  "origin": {"author": "external_agent", "description": "维护者于 2026-11-20 重新阅读已校验的上游源码后形成的仓库事实；知识库维护，不是运行中在线学习或隐藏目标驱动。"},
+  "evidence": [{"dataset_id": "verified_upstream_cipc_source", "path": "Python/Drivers/FEMDiscreteShellBase.py", "sha256": "e2dd683846530b1325f0fa82fe0f9950f80375701ffbd1dc60e44c2de18417c6"}],
+  "applicability": {"stages": ["PREPARING", "READY", "EVALUATING", "REPAIRING"], "source_groups": ["upstream_source_review_20261120"], "runtime_identity_digest": null, "binding_scope": "source_text_only"},
+  "case_record": null,
+  "revision": {"entry_id": "repository.cipc.upstream.initialization_clock", "number": 1, "supersedes": [], "conflicts_with": [], "editor": "External maintainer; upstream source identity retained separately from historical local facts"},
+  "details": {"observations": [], "hypotheses": [], "actions": [], "dependencies": [{"kind": "source", "identity": "e2dd683846530b1325f0fa82fe0f9950f80375701ffbd1dc60e44c2de18417c6", "relevance": "官方默认开关、初始化消耗量和双时间步调用语义。"}]},
+  "guidance_channel": "engineering_reference"
+}

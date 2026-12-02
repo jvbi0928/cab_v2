@@ -1,0 +1,113 @@
+contract_version: "1.0"
+contract_id: example:sharp_edge_drag
+created_at: "2026-06-18T00:00:00Z"
+created_by: ClothBenchAgent
+solver:
+  name: ExampleSolver
+  repository_path_label: solver_repo
+  repository_path_private: unavailable
+  solver_role: controlled_diagnostic
+  expected_execution_mode: [native_driver, wrapper_script]
+  physical_logic_modified_allowed: false
+case:
+  case_slug: sharp_edge_drag
+  case_family: sharp_edge_drag
+  case_display_name: Sharp-Edge Drag
+  target_use: completed_run
+  built_in_case: true
+canonical_scene:
+  source: human_defined
+  scene_spec_version: scene-spec-v0.4
+  path: canonical_scene_spec.yaml
+  required_objects:
+    - object_id: cloth_patch
+      semantic_role: cloth
+      required: true
+      acceptable_solver_equivalent: cloth mesh patch
+    - object_id: clean_wedge
+      semantic_role: sharp_edge_obstacle
+      required: true
+      acceptable_solver_equivalent: sharp-edge body with drag motion
+  required_actions:
+    - action_id: hold_then_wedge_drag
+      evidence_required: [obstacle_motion_trace, contact_proxy, per_frame_mesh]
+      blocking_if_missing: true
+  physical_parameters: {frame_count: 300}
+  boundary_conditions: {}
+  contact_requirements: contact evidence during hold or drag window
+  motion_requirements: wedge or equivalent sharp body moves along drag path
+  invalid_scene_conditions: [missing wedge motion, missing contact window]
+experiment_plan:
+  frame_count: 300
+  declared_variables: [resolution, friction, frame_count]
+  combinations:
+    - combo_id: sharp_primary_medium
+      tier: primary
+      declared_values: {resolution: square29, friction: 0.4, frame_count: 300}
+      expected_paper_use: main_text_candidate
+asset_policy:
+  asset_manifest: asset_manifest.yaml
+  canonical_asset_inventory: canonical_asset_inventory.csv
+  solver_reference_asset_inventory: solver_reference_asset_inventory.csv
+  asset_format_candidates: asset_format_candidates.csv
+  selection_priority: [official_same_format_solver_asset, registered_same_format_candidate, allowed_logged_conversion, requires_author_decision]
+  silent_geometry_substitution_allowed: false
+  orientation_check_required: true
+  conversion_provenance_required: true
+environment_policy:
+  inspect_readme: true
+  inspect_build_files: true
+  detect_existing_build_artifact: true
+  skip_build_if_existing_artifact_valid: true
+  readme_guided_setup_allowed: true
+  unbounded_environment_repair_allowed: false
+  manual_setup_status_allowed: true
+  required_outputs: [environment_report.md, build_artifact_inventory.csv]
+execution_policy:
+  mode: execute
+  preflight_required: true
+  short_probe_required: true
+  formal_execution_requires_probe_pass: true
+  max_repair_attempts: 2
+  formal_combo_timeout_seconds: 3600
+  timeout_status: execution_limited
+  returncode_zero_means_physical_validity: false
+  required_outputs: [preflight_check_report.md, probe_execution_log_attempt_0.txt, scene_integrity_attempt_0.csv, execution_log.txt, run_manifest.json, execution_provenance.json, execution_limited_summary.csv]
+allowed_agent_actions: [inspect_repository, inspect_readme_and_build_files, detect_existing_build_artifact, follow_readme_build_instructions, discover_native_drivers, extract_source_code_capabilities, generate_solver_specific_scene_adapter, bind_assets_and_paths, add_logging_export_parser_postprocess, run_preflight, run_short_probe, perform_bounded_non_physical_repair, orchestrate_solver_execution, collect_outputs, normalize_telemetry, generate_claim_gate_report, generate_human_review_package]
+forbidden_physical_modifications: [contact_formulation, friction_law, material_model, time_integration_scheme, collision_response_logic, solver_stopping_criteria]
+allowed_repair_operations: [asset_path_or_supported_format_selection, coordinate_axis_mapping, mesh_face_winding_correction, scale_translate_rotate_in_scene_adapter, scene_adapter_field_name_binding, runner_argument_binding, fixed_handle_or_dbc_scene_mapping, obstacle_sphere_wedge_plane_binding, logging_export_parser_postprocess]
+forbidden_repair_operations: [contact_formulation, friction_law, material_model, time_integration_scheme, collision_response_logic, solver_stopping_criteria]
+required_evidence_artifacts:
+  - artifact: source_inspection_log.md
+    phase: source_inspection
+    required: true
+    expected_location: agent_runs/agent_sharp_edge_drag/source_inspection_log.md
+    paper_role: execution_evidence
+    missing_policy: fail_contract
+telemetry_contract:
+  normalized_telemetry_required: true
+  missing_field_policy: write_unavailable
+  not_applicable_policy: write_not_applicable
+  required_fields: [case_slug, solver, combo_id, run_id, frame, time, step_time_ms, status_flag, success_flag, frames_completed, target_frames, notes]
+  optional_fields: [nonlinear_iters, linear_or_pcg_iters, line_search_iters, contact_proxy_count, kinetic_energy, geometry_proxy, mesh_export_path]
+claim_boundary_policy:
+  agent_validates_physical_correctness: false
+  returncode_zero_is_execution_status_only: true
+  diagnostic_proxy_not_strict_penetration: true
+  timeout_not_method_failure: true
+  scalability_not_production_scale_proof: true
+  required_outputs: [claim_gate_report.md, claim_gate_summary.csv]
+human_review_policy:
+  required: true
+  agent_recommendation_allowed: true
+  agent_final_decision_allowed: false
+  final_status_values: [accepted, accepted with wording revision, rejected, not used in main text, requires final author confirmation]
+  required_outputs: [execution_human_review.md, author_decision_template.csv]
+paper_use_policy:
+  completed_run: {default: main_text_candidate, requires_human_review: true}
+  timeout: {default: capability_boundary_evidence, exclude_from_runtime_ranking: true}
+  manual_setup_required: {default: environment_limitation}
+  fail_after_repair: {default: mapping_failure_evidence_only}
+  scene_integrity_failure: {default: not_used_as_physical_result}
+  unsupported_solver_capability: {default: capability_boundary_evidence}
+contract_validation: {status: example_fixture}

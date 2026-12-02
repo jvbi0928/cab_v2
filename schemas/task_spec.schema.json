@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ClothBenchAgent Task Spec Schema",
+  "type": "object",
+  "required": [
+    "task_name",
+    "case_goal",
+    "solver_or_source_label",
+    "workflow_modes",
+    "allowed_agent_actions",
+    "forbidden_physical_modifications",
+    "required_telemetry",
+    "required_benchmark_artifacts",
+    "success_criteria",
+    "failure_conditions",
+    "human_review_checkpoints"
+  ],
+  "properties": {
+    "task_name": {
+      "type": "string"
+    },
+    "case_goal": {
+      "type": "string"
+    },
+    "solver_or_source_label": {
+      "type": "string"
+    },
+    "workflow_modes": {
+      "type": "array"
+    },
+    "allowed_agent_actions": {
+      "type": "array"
+    },
+    "forbidden_physical_modifications": {
+      "type": "array"
+    },
+    "required_telemetry": {
+      "type": "array"
+    },
+    "required_benchmark_artifacts": {
+      "type": "array"
+    },
+    "success_criteria": {
+      "type": "array"
+    },
+    "failure_conditions": {
+      "type": "array"
+    },
+    "human_review_checkpoints": {
+      "type": "array"
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "case",
+  "title": "历史修改版成功案例：短袖与脚踝裤，非官方版能力证明",
+  "statement": "20261109 short_ankle 在已开发专业路径完成新服装初始化、连续静置和 80 步人体动作。可参考的顺序是零重力反馈收拢、无清零检验、逐级重力、全重力无清零检验、连续静置、人体动作。人体与非邻接衣片交叉在全部 279 个审计样本为零；静置曾作废一个窗口后重新连续验证。保留该次具体数值供比较，不要求新任务返回相同参数。",
+  "modules": [
+    "initialization",
+    "seams_and_fit",
+    "geometry_coordinates",
+    "motion_and_time"
+  ],
+  "tags": [
+    "服装",
+    "成功",
+    "短袖",
+    "裤子",
+    "缝合",
+    "初始化",
+    "人体",
+    "garment",
+    "seam"
+  ],
+  "conditions": "此例使用历史修改版 native_v2，二进制 SHA256 bc25e52df8adfe32514739661219622de1c8df2a8a00fd1ec9474cacf78a54cd；加权接缝端点碰撞排除、Rayleigh 阻尼及 CG/停止行为与官方版不同。登记无头发人体、名义 10 mm 纸样网格、动态 3 mm 工程政策。其反馈控制顺序可参考，但数值和成功结论不得直接迁移到官方版。",
+  "limitations": "这是专业执行路径成功，不证明当前内部 Agent 已自主生成驱动；没有复审全部原始轨迹或认证物理正确性。原生系数不是跨求解器的通用 SI 刚度。 当前官方版没有据此取得接缝接触或服装全流程验收；不能用本例替代新适配器的实际测试。更早的另一成功短袖并无加权排除修正，所以该差异不是所有失败的唯一原因。",
+  "status": "observed",
+  "origin": {
+    "author": "unknown",
+    "description": "保留原导入作者未知；本次外部维护者提炼专业执行路径经验，不改称内部自由编程成功。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "historical_catalog",
+      "path": "20261109_catalog_nl_v3/short_ankle/result.json",
+      "sha256": "7389ffca422706142477fc827c440a53ea09003a374f21ada4aeea42acd22fad"
+    },
+    {
+      "dataset_id": "historical_catalog",
+      "path": "20261109_catalog_nl_v3/short_ankle/simulation/dynamics_audit.json",
+      "sha256": "1f204a96c852873eee9073c4ef0e2e7b45d8b72f119dd8bb67d10581888ff2be"
+    },
+    {
+      "dataset_id": "historical_catalog",
+      "path": "20261109_catalog_nl_v3/short_ankle/simulation/request.json",
+      "sha256": "af9c6cc832255455cfc3e73fae00f70cea7253ae66988eebd98bf7d01074d9fc"
+    },
+    {
+      "dataset_id": "historical_catalog",
+      "path": "20261109_catalog_nl_v3/short_ankle/simulation/command_0062.json",
+      "sha256": "915b495f2c3f586fa850c8a79c9db385ec14abe39a6455dd7564bb4417e063e3"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/implementation/sewn_hood_rumba80_20261108.md",
+      "sha256": "56ce421367a05c56a2157f8bc669fc615e9d1ac72803d5083f5ab69a208a96b6"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "historical_development",
+      "garment_curated_20261118",
+      "sewing_adaptation_20261124"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": {
+    "raw_status": "ACCEPTED",
+    "initialization_gate_passed": true,
+    "dynamics_gate_passed": true,
+    "errors": [],
+    "source_schema": "legacy_or_unspecified",
+    "evidence_scope": "原始结果、请求和逐步审计摘要核对；不重新生成轨迹，不将工程门通过提升为物理认证。"
+  },
+  "revision": {
+    "entry_id": "historical:f9912f189aa9e524f20e6400d5e4185816755498dab36e697b85bd909ec12e54",
+    "number": 3,
+    "supersedes": [
+      "1c3917d1fae5c8c3609f07e066d59de638d0835214ab09b5c08a9132176f6568"
+    ],
+    "conflicts_with": [],
+    "editor": "External maintainer: distinguish modified build dependencies; preserve historical result and original authorship."
+  },
+  "details": {
+    "observations": [
+      {
+        "name": "initial_seam_stiffness",
+        "value": 1,
+        "unit": "native coefficient",
+        "scope": "该次请求，不是统一推荐值",
+        "evidence_indices": [
+          2
+        ]
+      },
+      {
+        "name": "final_seam_stiffness",
+        "value": 100,
+        "unit": "native coefficient",
+        "scope": "初始化第62步原生读回",
+        "evidence_indices": [
+          3
+        ]
+      },
+      {
+        "name": "initialization_dt",
+        "value": 0.04,
+        "unit": "s",
+        "scope": "该次请求",
+        "evidence_indices": [
+          2
+        ]
+      },
+      {
+        "name": "gravity_increment",
+        "value": 0.25,
+        "unit": "fraction of target gravity",
+        "scope": "该次反馈策略",
+        "evidence_indices": [
+          2
+        ]
+      },
+      {
+        "name": "seam_max_motion",
+        "value": 0.002248258405438906,
+        "unit": "m",
+        "scope": "80个动作步审计峰值",
+        "evidence_indices": [
+          1
+        ]
+      },
+      {
+        "name": "accepted_static_duration",
+        "value": 5,
+        "unit": "s",
+        "scope": "连续有效窗口",
+        "evidence_indices": [
+          1
+        ]
+      },
+      {
+        "name": "motion_steps",
+        "value": 80,
+        "unit": "step",
+        "scope": "已完成动作而非初始化",
+        "evidence_indices": [
+          1
+        ]
+      }
+    ],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

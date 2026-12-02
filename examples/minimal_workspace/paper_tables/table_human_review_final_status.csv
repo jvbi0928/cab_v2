@@ -1,0 +1,3 @@
+case_name,review_item,agent_generated_recommendation,author_decision,final_status,manuscript_action,notes
+Demo Drag Case,confirm geometry proxy wording,benchmark-level demo drag artifact package,requires final author confirmation,requires final author confirmation,confirm wording before submission,not recorded
+Demo Drag Case,confirm no physical logic was modified,benchmark-level demo drag artifact package,requires final author confirmation,requires final author confirmation,confirm instrumentation boundary before submission,not recorded

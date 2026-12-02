@@ -1,0 +1,90 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "method",
+  "title": "诊断后返回主线：用证据说明修改如何处理已有失败",
+  "statement": "每个诊断回答一个与原任务相关的问题。保留已观察现象、可能原因、反例和下一步；再次提交正式候选前，明确这次变化针对哪条相关负面证据以及为什么值得验证。不能因为程序退出成功、某个末帧正常或换了作业编号，就认为原问题已经修复。",
+  "modules": [
+    "initialization",
+    "numerics",
+    "evidence_delivery"
+  ],
+  "tags": [
+    "修复",
+    "主线",
+    "反例",
+    "诊断",
+    "重复",
+    "repair",
+    "diagnostic",
+    "failed",
+    "rejected",
+    "evidence",
+    "target"
+  ],
+  "conditions": "存在前次失败或诊断结论时；复用已有记录，不要求为每次读文件新增表单或强制多跑一次。",
+  "limitations": "不能仅凭摘要自动判定因果或阻塞所有新实验。尚未解决的问题可以继续做明确目的的诊断；不把诊断成功当作完整任务通过。",
+  "status": "observed",
+  "origin": {
+    "author": "external_agent",
+    "description": "外部维护者从已留存开发实验与复核记录提炼预防/排错规范；不是内部 Agent 在线学习，也不是未见场景成功率证明。"
+  },
+  "evidence": [
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/development/repository_investigation_review_20261118.md",
+      "sha256": "87a664d583896aaad307a0a5c8882e2e1725fadc6a0b8267f288ea1e8e83b6de"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "output/tshirt_owner_handoff_20261119/findings.json",
+      "sha256": "c807c1a59c11531d9873eb0cc002f61bdfc22e3d5dff0ee405202eb51d2bff00"
+    },
+    {
+      "dataset_id": "framework_development_docs",
+      "path": "docs/development/general_engineering_knowledge_20261111.md",
+      "sha256": "5166913c0e6a83ed81e40889c1b246d13a4325129d8fd457df41ba68ab7c1fe6"
+    }
+  ],
+  "applicability": {
+    "stages": [
+      "PREPARING",
+      "READY",
+      "EVALUATING",
+      "REPAIRING"
+    ],
+    "source_groups": [
+      "prevention_repair_20261119"
+    ],
+    "runtime_identity_digest": null
+  },
+  "case_record": null,
+  "revision": {
+    "entry_id": "repair.evidence_closure",
+    "number": 1,
+    "supersedes": [],
+    "conflicts_with": [],
+    "editor": "external maintenance agent; explicit source and counterexample review"
+  },
+  "details": {
+    "observations": [],
+    "hypotheses": [],
+    "actions": [
+      {
+        "description": "预防：优先使用已有结果和专业摘要，列清本次最关键的不确定点。",
+        "tool": "现有任务状态、检查报告和知识检索。",
+        "parameters": [],
+        "preserved_conditions": "不离开原任务，不因知识条目建议而打开无关研究。",
+        "verification": "能够说明小测试具体覆盖什么、仍缺什么。"
+      },
+      {
+        "description": "修复：把修改与已知错误相联系，选择能区分假设的最小验证。",
+        "tool": "按需只读分析或有界诊断，不预设固定轮数。",
+        "parameters": [],
+        "preserved_conditions": "不覆盖失败、不重置共享预算、不把未测部分标为通过。",
+        "verification": "原问题证据得到回应后返回正式短跑；正常运行按计划等待，不反复中断。"
+      }
+    ],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

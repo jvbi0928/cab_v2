@@ -1,0 +1,39 @@
+{
+  "schema_version": "engineering-experience-v2",
+  "kind": "case",
+  "title": "内部自主短袖：短跑冻结后同状态完成20步动作",
+  "statement": "内部 Agent 用专业组件新生成短袖纸样和网格，自行调查、绑定并编写完整原生驱动。首个正式候选完成初始化33步、静态10步、动作20步；前5步动作的短跑通过后冻结，沿同一进程和状态续跑。独立审计完整检查64个状态，任务绑定与声明检查通过，动作接缝峰值约0.318毫米。此前有接口探测和路径修正，模型交接曾因时限中断并在同一会话恢复，不是一次毫无中断的完整流程。",
+  "modules": ["seams_and_fit", "initialization", "motion_and_time", "evidence_delivery"],
+  "tags": ["服装", "短袖", "自主", "短跑", "冻结", "同状态", "接缝", "动作", "案例"],
+  "conditions": "新生成4497顶点、8274三角形短袖，名义间距10毫米；默认人体和20姿态资源明确允许复用，每步0.04秒。记录依赖本次构建、模板、原生映射和检查范围，只供有条件比较，不要求后续照抄参数或驱动。",
+  "limitations": "只记录已完成的仿真与独立检查，不在此声称视频交付或完整物理认证。通用诊断保留3个初始化动能骤降提示；18和25步有清零记录，第9步没有，内部交接把全部归于清零的解释不成立。不能证明知识库贡献的因果效果、跨求解器成功率或任意服装能力；初始未闭合纸样的全阶段最大缝距不能冒充动作峰值。",
+  "status": "observed",
+  "origin": {"author": "internal_agent", "description": "驱动与试验由内部 Agent 执行；外部维护者从独立检查及逐步数据整理案例并另列交接解释错误，没有改写原运行或驱动。"},
+  "evidence": [
+    {"dataset_id": "workspace_development", "path": "20261118_knowledge_tshirt_v2/workspace/owner/scene_checks/job_0011/scene_check.json", "sha256": "8b498ffffe7836041b8b4d01a0329d3c1c5e1ac7f91ef51c0a38ffd0acdfa641"},
+    {"dataset_id": "workspace_development", "path": "20261118_knowledge_tshirt_v2/workspace/owner/scene_checks/job_0011/geometry/output/metrics.jsonl", "sha256": "65e1fc66656c6a006db68f9482efed6ed4b214e91764bd313962b5108a7dd17c"},
+    {"dataset_id": "workspace_development", "path": "20261118_knowledge_tshirt_v2/workspace/owner/jobs/job_0011/short_gate/frozen_candidate.json", "sha256": "f3e0de56999557f211e28e9b11c464042ba60c8c02db0e761f05ad12315ef1c8"},
+    {"dataset_id": "workspace_development", "path": "20261118_knowledge_tshirt_v2/workspace/work/handoff.md", "sha256": "2265cadba45a6c0cd6a07b1230db8dcfa0021c52647360662651c316a1d984c7"},
+    {"dataset_id": "workspace_development", "path": "20261118_knowledge_tshirt_v2/workspace/evidence/diagnostics_job_0011/summary.json", "sha256": "16a14e4a642bd98eedab84b0d41b2ffed391d11a7692009383dece9f741055bb"},
+    {"dataset_id": "workspace_development", "path": "20261118_knowledge_tshirt_v2/workspace/evidence/diagnostics_job_0011/metrics.jsonl", "sha256": "c315ff760ce8518a11c9f77fc189168c0c3835d7365cda8e2860af65d96ac0cb"},
+    {"dataset_id": "workspace_development", "path": "20261118_knowledge_tshirt_v2/workspace/owner/tasks/task_0001/result.json", "sha256": "b89a3e462ef81c5916c254287a229948958b5a062bd9f0320656211faa1e1a51"}
+  ],
+  "applicability": {"stages": ["PREPARING", "READY", "EVALUATING", "REPAIRING"], "source_groups": ["workspace_cases_20261119"], "runtime_identity_digest": null},
+  "case_record": {"raw_status": "TARGET_BINDING_VERIFIED", "initialization_gate_passed": null, "dynamics_gate_passed": null, "errors": [], "source_schema": "workspace scene_check with GARMENT_DECLARED_CHECKS_VERIFIED", "evidence_scope": "完整64状态的独立声明检查；来源没有单独的两个 gate 布尔字段，保留为未知。errors对应任务检查issues，不清除另存的诊断提示。"},
+  "revision": {"entry_id": "workspace.autonomous_tshirt_short_freeze_20261119", "number": 1, "supersedes": [], "conflicts_with": [], "editor": "external maintenance agent; independent evidence and author handoff reviewed separately"},
+  "details": {
+    "observations": [
+      {"name": "states", "value": 64, "unit": "states", "scope": "全部可用且实际独立审计的状态，含初态", "evidence_indices": [0, 1]},
+      {"name": "motion_steps", "value": 20, "unit": "steps", "scope": "真实动作积分，非初始化或视频重复帧", "evidence_indices": [0, 1]},
+      {"name": "motion_duration", "value": 0.8, "unit": "s", "scope": "20个姿态各积分0.04秒", "evidence_indices": [0, 1]},
+      {"name": "motion_seam_max", "value": 0.0003177530814725255, "unit": "m", "scope": "只取motion阶段的逐状态峰值", "evidence_indices": [1]},
+      {"name": "motion_body_error_max", "value": 0.00062481019023038, "unit": "m", "scope": "motion阶段人体顶点坐标跟随误差峰值", "evidence_indices": [1]},
+      {"name": "short_prefix_states", "value": 49, "unit": "states", "scope": "初始化和静态段加前5步动作，含初态", "evidence_indices": [2]},
+      {"name": "initialization_screen_flags", "value": 3, "unit": "events", "scope": "保留的筛查提示，不是三个已证实物理失败", "evidence_indices": [4, 5]}
+    ],
+    "hypotheses": [],
+    "actions": [],
+    "dependencies": []
+  },
+  "guidance_channel": "engineering_reference"
+}

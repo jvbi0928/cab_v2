@@ -1,0 +1,9 @@
+{
+  "latest_agent_run_dir": "examples/minimal_workspace/agent_runs/smoke_agent_run",
+  "mode": "plan",
+  "agent_backend": "codex",
+  "solver_repo": "/path/to/solver_repo",
+  "canonical_scene_spec": "unavailable",
+  "agent_task_bundle_created": "yes",
+  "agent_has_executed": "no"
+}
