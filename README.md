@@ -1,10 +1,10 @@
-# cba_v2 — ClothBenchAgent
+# cab_v2 — ClothBenchAgent
 
 ## Current code snapshot — 2026-12-02
 
 This repository preserves the current implementation before the next research
 and architecture review. Start with the
-[cba_v2 snapshot guide](docs/reviews/cba_v2_snapshot_20261202.md) for current entry
+[cab_v2 snapshot guide](docs/reviews/cba_v2_snapshot_20261202.md) for current entry
 points, tested scope, external dependencies and unresolved limitations.
 
 The latest initialization-coordination changes passed 466 related regression
